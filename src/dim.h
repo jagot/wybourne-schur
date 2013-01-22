@@ -7,8 +7,7 @@
 # define maxdim 200
 /* */
 # define maxdimqframe 102
-/* */
-# define maxlen 102
+
 /* initial max size of bignums */
 # define maxl 200
 
@@ -54,8 +53,8 @@
 # define lastlines 5
 /*# define maxelements maxdim*/
 
-/** it has to be less than maxdim */
-# define POLYMAXDEGREE (maxdim-1)  
+/** it has to be less than maxdim, at the begining of SCHUR it was 30 */
+# define POLYMAXDEGREE 90
 
 /** needed by all strings */
 # define MAXSTRING	bcol

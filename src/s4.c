@@ -665,7 +665,7 @@ expand (int startx, int stop, int a, barr * expansion)
 void
 divide (int lim, barr n, barr d, barr * res)
 {
-  arr nc;
+  barr nc;
   register int k;
   register int j;
 

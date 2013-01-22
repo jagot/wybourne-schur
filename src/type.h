@@ -36,12 +36,6 @@ typedef struct
   int A[maxdim + 1];
 } lbframe;
 
-/** \typedef arr*/
-typedef struct
-{
-  int A[maxlen + 1];
-} arr;
-
 /** \typedef barr*/
 typedef struct
 {

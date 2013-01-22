@@ -443,7 +443,7 @@ polybp (char ph, lbframe * ppoly)
       ppoly->A[i] = 0;
     }
   bp.A[0] = 1;
-  for (i = 1; i <= 29; i++)
+  for (i = 1; i <= POLYMAXDEGREE-1; i++)
     {
       for (j = i + 1; j <= POLYMAXDEGREE - i; j++)
 	{
@@ -469,7 +469,7 @@ polyn3 (char ph, lbframe * polyn)
     }
   bp.A[0] = 1;
   ap.A[0] = 1;
-  for (i = 1; i <= 29; i++)
+  for (i = 1; i <= POLYMAXDEGREE-1; i++)
     {
       for (j = i + 1; j <= POLYMAXDEGREE - i; j++)
 	{
