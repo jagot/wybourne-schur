@@ -1,0 +1,150 @@
+\titlepage{
+\hskip8cm{\inchhigh 0}
+
+{\titlefont
+\lineskip=3pt minus 1pt
+\centerline{Introducing}
+\centerline{SCHUR}
+\vskip3cm
+\centerline{What}
+\centerline{is}
+\centerline{SCHUR}
+\centerline{?}
+                }}
+
+
+
+
+\vfill\eject
+
+\pageno=1
+\def\lhead{Introducing \SCHUR\ }
+\def\rhead{What is \SCHUR\  ?}
+\bx{\bf 0.1 What is \SCHUR\  ?}
+
+\noindent \SCHURc  is an interactive package for calculating properties of
+representations of Lie groups  and yet it is much more. \SCHUR\  has been
+designed to answer
+questions of relevance to a wide range of problems of special interest to
+chemists, mathematicians and physicists. These include not only problems
+directly relating to Lie groups but also many properties of symmetric
+functions.
+
+As the name of the package suggests much of the structure of
+\SCHUR\hfill\break derives from the pioneering work of the mathematician
+Issai Schur
+on symmetric functions and the representation theory of matrix groups.
+Many persons find in their work they need specific knowledge relating to
+some aspect of Lie groups or symmetric functions and yet do not wish to
+be encumbered with complex algorithms. The objective of \SCHUR\   is to
+supply results with the complexity of the algorithms fortunately hidden
+from
+view. The user should not only be able to obtain results but should be
+able to  use \SCHUR\   effectively as a scratch pad, obtaining a result and
+then using that result to derive new results in a fully interactive manner.
+In using \SCHUR\   interactively the user should be able to exploit the many
+commands built into \SCHUR\   and to define his or her own command
+structures.
+The range of possible problems that can be attacked by \SCHUR\  is largely
+limited by the ingenuity of the user.
+
+\bx{\bf 0.2 What can \SCHUR\   \bf do ?}
+
+\noindent Among the many tasks amenable to attack by \SCHUR\   are
+the following:
+\item{1.} The calculation of Kronecker products for all the compact Lie
+groups
+and for the ordinary and spin representations of the symmetric group. Not
+only for individual \irreps\  but also lists of \irreps.  List handling
+is a general feature of \SCHUR.
+\item{2.} The calculation of branching rules with the ability to
+successively branch through a chain of nested groups.
+\item{3.} The calculation of the properties of \irreps\  such as dimensions,
+second-order Casimir and Dynkin invariants, the trace of the $n-$th order
+Casimir invariants and the conversion between partition and Dynkin
+labelling of \irreps.
+\item{4.} The handling of direct products of several groups.
+\item{5.} The computation of a wide range of properties related to Schur
+function operations such as the Littlewood-Richardson rule, inner products,
+skew products, and plethysms as well as the inclusion of commands for
+generating the terms in infinite series of Schur functions up to a user
+defined cutoff.
+\item{6.} The computation of the properties of the symmetric $Q-$functions
+with respect to operations such as the analogous Littlewood-Richardson
+rule, skew and inner products.
+\item{7.} The standardisation of non-standard representations of groups
+by the use of modification procedures.
+\item{8.} Calculation of properties of the classical symmetric functions
+including expansions between various types of symmetric functions.
+\item{9.} Kronecker products, plethysms and branching rules involving the non-compact groups $Mp(2n)$, $Sp(2n,R)$, $SO^\ast(2n)$ and $U(p,q)$.
+
+Among the special features of \SCHUR\   are:
+\item{1.} All operations can be made on lists of \irreps\  and not just single
+\irreps.
+\item{2.} Sequences of instructions may be set as functions (which may be
+saved on disk)  allowing easy extension of \SCHUR\   to implement user
+defined rules.
+\item{3.} Results of a session with \SCHUR\   may be saved as a logfile
+for future record or editing.
+\item{4.} Over 200 commands allow a wide variety of applications of
+\SCHUR.
+\item{5.} \SCHUR\   can be a valuable tool in the teaching of the properties
+of groups as students and teachers can readily create examples. Taken with
+this manual it can be used as a self-paced learning tool.
+\item{6.} \SCHUR\   can be used as a research tool in many studies.
+
+\bx{\bf 0.3 What has \SCHUR\   \bf done ? }
+
+\noindent \SCHUR\   has found important applications in diverse research
+topics such as,
+\item{a}. Constructing character tables for the Hecke algebras $H_{n}(q)$
+of type $A_{n-1}$.
+\item{b}. Symmetry properties of the Riemann tensor.
+\item{c}. Group properties of the Interacting Boson Model of nuclei.
+\item{d}. Non-compact group properties such as branching rules and
+Kronecker products.
+\item{e}. Problems in supersymmetry.
+\item{f}. Evaluation of the properties of one- and two-photon processes
+in rare earth ions.
+\item{g}. Symplectic models of nuclei.
+\item{i}. Studies of the mathematical properties of the exceptional Lie
+groups.
+\item{j}. Studies of the symmetric functions such as Schur functions,
+Q-functions and Hall-Littlewood polynomials.
+\item{k}. Expansion of powers of the Vandermonde determinant in the quantum
+Hall effect.
+\item{l}. Discovery of new $S-$function identities.
+\item{m}. Discovery of new identities for plethysms in the non-compact
+group $Sp(2n,R)$.
+
+\bx{\bf 0.4 Working through the Manual}
+
+\noindent Every user of a new software package is keen to get started even
+before reading the manual. \SCHUR\   is a relatively sophisticated package
+and to gain maximum benifit from the package it is absolutely essential
+that the intending user first read at least some relevant sections of the
+manual. Different users will come to \SCHUR\   with differing backgrounds
+and a uniform approach to the manual will not be suitable for all
+users. All users should make a careful reading of Chapter One on the
+important issues of Input/Output in \SCHUR. Those familiar with the
+concepts of partitions of integers should have no difficulties. Others
+may wish to first read relevant sections of Chapters Two and Three and
+then return to Chapter One. Only then should the user move on to the
+tutorials. These tutorials have been
+designed to take the user through  \SCHUR\   systematically starting
+with the easier sections first and ending up with  an advanced tutorial
+where the user constructs his or her own defined functions for carrying
+out complex tasks.
+
+
+\noindent
+\vskip5cm
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip4cm&\vtop{\parindent=0pt \hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl For every complex question there is a simple answer --- and
+it's wrong.}\cr
+&\rm --- H. L. Mencken\cr}
+\tabskip=0em
+\vfill\eject
+

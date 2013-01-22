@@ -1,0 +1,623 @@
+\titlepage{
+\hskip8cm{\inchhigh D}
+
+{\titlefont
+\lineskip=3pt minus 1pt
+\centerline{PRODUCING}
+\centerline{\TeX}
+\centerline{TABLES}
+  }}
+
+
+
+
+\vfill\eject
+
+
+%\pageno=215
+\tabskip=1em plus3em minus2em
+\def\lhead{Appendix D}
+\def\rhead{Introduction}
+\bx{\bf Introduction}
+
+\noindent In many cases the output from Schur is quite voluminous and without
+appropriate procedures the production of tabular information can be a very
+tedious process requiring much editing of saved logfiles. However SCHUR can
+produce tabular output that can almost immediately compiled for printing as
+a \TeX\ file. This is accomplished by issuing the following commands:-
+
+\bx{\bf Sb|_|T}exOutput
+\halign to\hsize{#\hfil&#\hfil&\vtop{\parindent=0pt\hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&\F&{\bf Sb|_|T} TRUE:FALSE\cr
+&\M&DPM, REP, SFN\cr
+&\D&Setting {\bf Sb|_|T} TRUE forces  output from all modes to be in \TeX\
+format. The default is {\bf Sb|_|T} FALSE which gives normal output.\cr}
+
+\bx{\bf Col}umns
+\halign to\hsize{#\hfil&#\hfil&\vtop{\parindent=0pt\hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&\F&{\bf Col}umns INTEGER\cr
+&\M&DPM, REP, SFN\cr
+&\D&{\bf Col}umns  allows the user to determine the number of columns in which to
+tabulate information. The default value is 5. The choice of INTEGER depends
+on the multiplicities and width of partitions involved. \cr}
+
+\bx{\bf Lines}
+\halign to\hsize{#\hfil&#\hfil&\vtop{\parindent=0pt\hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&\F&{\bf Lines} INTEGER\cr
+&\M&DPM, REP, SFN\cr
+&\D&{\bf Lines}  allows the user to determine the number of lines to be placed on
+a given page. The default value is 50. Every INTEGER lines printed leaves two
+blank lines.\cr}
+
+\bx{\bf Making a \TeX\ table}
+
+\noindent To produce a \TeX\ file the user first sets SCHUR for producing
+\TeX\ output by issuing the command {\bf Sb|_|T}ex TRUE and then, if desired,
+uses the commands {\bf Col}umns  and {\bf Lines} to set the number of columns
+and lines per page. All commands will now automatically produce \TeX\
+output. This output may be collected into a {\bf Log}file as discussed on
+page 153. A text editor can then be used to remove any extraneous information
+and to add any desired textual information. Any page of the \TeX\ output
+can now be converted into a \TeX\ box for printing by attaching, for example,
+the line
+
+\noindent|\|setbox1 = |\|hbox$\{$|\|vbox$\{$|\|settabs3|\|columns
+
+\noindent to the start of the \TeX\ page and at the bottom of the page the
+lines
+
+\noindent$\}\}$
+
+\noindent|$$\|box1|$$|
+
+\noindent|\|vfill|\|eject
+
+\noindent where it has been assumed the user has set the number of columns at
+3.
+
+\noindent As an example consider the following logfile created in SCHUR
+
+\verbatim{
+DP>
+->sb_tex true
+DP>
+->columns3
+DP>
+->gr u4
+Group is U(4)
+DP>
+->p[321],[321]
+\+$\{642\}$&$ + \ \{641^2\}$&$ + \ \{63^2\}$\cr
+\+$ + \ 2\{6321\}$&$ + \ \{62^3\}$&$ + \ \{5^22\}$\cr
+\+$ + \ \{5^21^2\}$&$ + \ 2\{543\}$&$ + \ 4\{5421\}$\cr
+\+$ + \ 3\{53^21\}$&$ + \ 3\{532^2\}$&$ + \ \{4^3\}$\cr
+\+$ + \ 3\{4^231\}$&$ + \ 2\{4^22^2\}$&$ + \ 3\{43^22\}$\cr
+\+$ + \ \{3^4\}$\cr
+DP>
+->end
+}
+
+\noindent Using a text editor we can produce a  \TeX box as
+\verbatim{
+\setbox1 = \hbox{\vbox{\settabs3\columns
+\+$\{642\}$&$ + \ \{641^2\}$&$ + \ \{63^2\}$\cr
+\+$ + \ 2\{6321\}$&$ + \ \{62^3\}$&$ + \ \{5^22\}$\cr
+\+$ + \ \{5^21^2\}$&$ + \ 2\{543\}$&$ + \ 4\{5421\}$\cr
+\+$ + \ 3\{53^21\}$&$ + \ 3\{532^2\}$&$ + \ \{4^3\}$\cr
+\+$ + \ 3\{4^231\}$&$ + \ 2\{4^22^2\}$&$ + \ 3\{43^22\}$\cr
+\+$ + \ \{3^4\}$\cr
+}}
+$$\box1$$
+}
+Which when \TeX compiled yields
+
+\setbox1 = \hbox{\vbox{\settabs3\columns
+\+$\{642\}$&$ + \ \{641^2\}$&$ + \ \{63^2\}$\cr
+\+$ + \ 2\{6321\}$&$ + \ \{62^3\}$&$ + \ \{5^22\}$\cr
+\+$ + \ \{5^21^2\}$&$ + \ 2\{543\}$&$ + \ 4\{5421\}$\cr
+\+$ + \ 3\{53^21\}$&$ + \ 3\{532^2\}$&$ + \ \{4^3\}$\cr
+\+$ + \ 3\{4^231\}$&$ + \ 2\{4^22^2\}$&$ + \ 3\{43^22\}$\cr
+\+$ + \ \{3^4\}$\cr
+
+}}
+$$\box1$$
+\vskip5mm
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip4cm&\vtop{\parindent=0pt \hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl I prefer the open landscape under a clear sky with its depth of
+perspective, where the wealth of sharply defined nearby details gradually
+fades away towards the horizon.}\cr
+&\rm --- H. Weyl, Classical Groups 1938\cr}
+\tabskip=0em
+
+\def\rhead{Appendix D}
+
+
+\vfill\eject
+
+
+
+\titlepage{\titlefont
+\lineskip=3pt minus 1pt
+\centerline{INDEX}
+\centerline{to}
+\centerline{the}
+\centerline{SCHUR}
+\centerline{user's}
+\centerline{Manual}}
+
+
+
+
+\vfill\eject
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\beginindex{\begingroup
+\parindent=1em \maxdepth=\maxdimen
+\def\par{\endgraf \futurelet\next\inxentry}
+\obeylines \everypar={\hangindent 2\parindent}
+\exhyphenpenalty=10000 \raggedright}
+\def\inxentry{\ifx\next\sub \let\next=\subentry
+\else\ifx\next\endindex \let\next=\vfill
+\else\let\next=\mainentry \fi\fi \next}
+\def\endindex{\mark{}\break\endgroup}
+\let\sub=\indent \newtoks\maintoks \newtoks\subtoks
+\def\mainentry#1,{\mark{}\noindent
+\maintoks={#1}\mark{\the\maintoks}#1,}
+\def\subentry\sub#1,{\mark{\the\maintoks}\indent
+\subtoks={#1}\mark{\the\maintoks\sub\the\subtoks}#1,}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\lhead{Index}
+\def\rhead{Index}
+\begindoublecolumns
+\beginindex
+abbreviations, 60
+\sub of commands, 60, 130
+{\bf Abs\rm}Value, 133
+{\bf Add\rm}, 133
+{\bf All\rm}skewsfn, 133
+alternating groups, 6, 39, 44
+ampersand \& , 5, 9
+associate representations, 37
+{\bf Assoc\rm}iate. 133
+{\bf At\rm}tachPartitionToSfn, 89, 134
+{\bf Au\rm}toOrIsoMorphisms, 76, 134
+automorphisms, 46
+
+\rm baryons, 107
+brackets, 5, 7, 37
+{\bf Br\rm}anch, 135
+branching rules, 47, 53, 137
+branching rule mode
+\sub tutorial, 72
+{\bf BRM\rm}ode, 8, 72, 136
+
+Capabilities of \SCHUR, 1
+Casimir invariants, 44
+{\bf Can\rm}celDatFile, 138
+carriage return, 5, 9
+{\bf CasimiG\rm}eneralNthTrace, 139
+{\bf Cas\rm}imirNthOrderTrace, 139
+characters
+\sub calculation of, 20, 81, 97, 193, 198
+\sub for {\cal S}$_4$, 81
+\sub for $H_4(q)$, 99
+\sub for Hecke algebras, 97
+{\bf Ch\_C\rm}oeffsToOneForSfns, 139
+{\bf Ch\_L\rm}abelForOn, 140
+{\bf Ch\_P\rm}haseOfSfns, 140
+{\bf Ch\_S\rm}pinIndex, 141
+{\bf Ch\_U\rm}OneReps, 141
+classical symmetric functions, 18
+{\bf Class\rm}, 142
+{\bf Col\rm}umns, 59, 142
+commands, 10, 60, 130
+commas in \SCHUR, 5
+{\bf Comp\rm}are, 81, 142
+{\bf Compl\rm}ement, 143
+{\bf Conj\rm}ugateSfnList, 143
+{\bf Consplit\rm}, 143
+{\bf Content}, 144
+continuing a line, 5
+{\bf Cont\rm}ractGroups, 77, 91, 145
+{\bf Contrag\rm}radientRep, 146
+{\bf Conv\_D\rm}prepToRep, 147
+{\bf Conv\_DprepToS\rm}fn, 147
+{\bf Conv\_R\rm}epToSfn, 148
+{\bf Conv\_S\rm}fnToRep, 67,70, 148
+{\bf CountC\rm}oeffsInList, 64, 149
+{\bf CountT\rm}ermsInList, 64, 149
+$<$CR$>$, 5,9
+
+dimension, 15, 17, 67, 150, 213
+{\bf Dim\rm}ensions, 150
+\sub examples of, 67, 77
+directories, setting up, 213
+DPMode
+\sub tutorial in, 75
+{\bf DPM\rm}ode, 7, 150
+{\bf DynkinI\rm}ndex, 67, 151
+Dynkin invariants, 44
+Dynkin labels, 41
+{\bf D\rm}ynkinToPartition, 151
+
+{\bf E\_To\_F\rm}SymmFn, 152
+{\bf E\_To\_H\rm}SymmFn, 152
+{\bf E\_To\_M\rm}SymmFn, 152
+{\bf E\_To\_S\rm}SymmFn, 152
+electronic states, 111
+\sub of the $N_2$ molecule, 111
+\sub of $d^n$ configurations, 79
+elementary symmetric functions, 19
+{\bf End\rm}, 153
+{\bf Ent\rm}erVar, 83, 90, 153
+{\bf Eq\rm}ualSfnList, 93, 153
+error messages, 213
+exceptional groups, 39
+exclamation mark ! , 5
+{\bf Exit\rm}Mode, 153
+{\bf Exp\rm}andSfnList, 153
+expressions, 10
+
+{\bf Firstp}art, 154
+{\bf Fn\rm}, 154
+{\bf F\_To\_E\rm}SymmFn, 155
+{\bf F\_To\_H\rm}SymmFn, 155
+{\bf F\_To\_M\rm}SymmFn, 155
+{\bf F\_To\_S\rm}SymmFn, 155
+
+
+frames, 13
+\sub skew, 14
+Frobenius notation, 14
+functions
+\sub tutorial, 83
+\sub user defined, 83
+\sub function files, 212
+fusion, 44
+{\bf Fus\rm}ion, 156
+
+{\bf GEN\rm}prod, 156
+Gordan's formula, 24
+{\bf Gr\rm}oup, 157
+\sub setting the, 66
+\sub maximum number allowed, 75, 213
+groupitem, 6
+groups
+\sub formats, 157
+\sub super Lie, 37
+\sub standard labels, 40
+{\bf GWT\rm}, 157
+
+{\bf H\_To\_E\rm}SymmFn, 158
+{\bf H\_To\_F\rm}SymmFn, 158
+{\bf H\_To\_M\rm}SymmFn, 158
+{\bf H\_To\_S\rm}SymmFn, 158
+{\bf Hall\rm}PolynomialProduct, 159
+Hall-Littlewood polynomials, 159
+{\bf Hecke\rm}, 159
+Hecke algebra, 97, 99
+Help files, 11, 210
+homogeneous symmetric functions, 19
+hooklength, 15, 207
+hypercharge, 107
+
+input of lists, 5
+{\bf I\_P\rm}lethysmRd, 88, 160
+{\bf I\_Q\rm}fnProduct, 160
+{\bf I\rm}\_SfnProduct, 161
+{\bf I\_SfnQ\rm}fnProduct, 161
+inner plethysm, 27, 88
+\sub products, 25
+\sub reduced, 25
+{\bf Index\rm}sequence, 161
+{\bf Ins\rm}ertPartitionIntoSfn, 89, 161
+{\bf Int\rm}egerDivideCoeffs, 162
+integral basis, 20
+{\bf Inv\rm}erseSeries, 162
+irreducible representations
+\sub associate, 37
+\sub contravariant, 37
+\sub covariant, 37
+\sub dimensions of, 44
+\sub double valued, 37
+\sub equivalent, 38
+\sub mixed tensor, 37
+\sub of exceptional groups, 39
+\sub of $Mp(2n)$, 51
+\sub of $O_n$, 37
+\sub of $SO_n$, 38
+\sub of $Sp_n$, 37
+\sub of $Sp(2n,R)$, 51
+\sub of $S_n$, 39
+\sub of $SU_n$, 38
+\sub of $U_n$, 37
+\sub self-associate, 38
+\sub spin, 37, 43
+\sub symplectic, 37
+\sub unitary group, 37
+isomorphisms, 46
+
+{\bf KINS\rm}ert, 163
+{\bf Km\rm}atrix, 163
+Kostka matrix, 20, 164
+{\bf K\rm}ostka, 164
+Kronecker products, 45, 56, 175
+
+label, 5
+{\bf Lab\rm}el, 164
+{\bf La\rm}stResult, 8, 164
+lattice permutation, 22
+{\bf Lat\rm}ticetest, 164
+leading diagonal, 14
+length, 13
+{\bf Len\rm}gthOfPartitionsSelect, 89, 165
+Lie groups
+\sub compact, 37
+\sub non-compact, 51
+\sub standard labels, 40
+\sub plethysms, 45, 58
+limitations, 214
+{\bf Lines\rm}, 165
+Littlewood-Richardson rule, 22
+{\bf Lo\rm}adFile, 165
+{\bf Log\rm}File, 166
+{\bf Lseq\rm}uence, 166
+
+
+{\bf M\_Ti\rm}mesSfnProduct, 166
+{\bf M\_To\_E\rm}SymmFn, 167
+{\bf M\_To\_F\rm}SymmFn, 167
+{\bf M\_To\_H\rm}SymmFn, 167
+{\bf M\_To\_S\rm}SymmFn, 167
+{\bf Mac\rm}series, 168
+{\bf Make\rm}WtOfSfnToN, 88, 168
+{\bf MaxC\rm}oeffInList, 169
+mesons, 107
+metaplectic groups, 51, 53
+\sub branching rules for, 53
+mixed notation, 37
+{\bf Mix\rm}edTensorReps, 169
+modes, 7
+modification rules, 21, 43
+\sub fusion, 44
+monomials, 18
+{\bf Mult\rm}\_CoeffByAnInt, 169
+multiplicity, 5
+{\bf Mult\_N\rm}Times, 170
+{\bf Mult\_P\rm}artsByAnInteger, 170
+{\bf Mult\_S\rm}electInList, 170
+{\bf Mult\_Sp\rm}litInToTwoLists, 171
+{\bf My\rm}ListOfSfns, 171
+
+negative parts, 6
+non-integral basis, 20
+{\bf NL\rm}ambda, 171
+{\bf NSTD\rm}ise, 171
+
+{\bf O\_P\rm}fnProduct, 171
+{\bf O\_Q\rm}fnProduct, 172
+{\bf O\_R\rm}estrict, 172
+{\bf O\_S\rm}fnProduct, 172
+outputitem, 7
+{\bf Onsc\rm}alar, 173
+orthogonal groups, 37
+\sub labels, 37
+\sub $S_n$ subgroup, 28
+output of lists, 7
+
+$P-$functions, 33
+{\bf P\_To\_S\rm}fnSymmFn, 176
+partition, 5, 13
+partitions
+\sub Frobenius notation, 14
+\sub leading diagonal, 14
+\sub negative parts, 5
+\sub rank, 14
+\sub reading, 6
+{\bf Parity\rm}, 173
+{\bf Pause\rm}, 174
+{\bf Plab}elToDlabel, 174
+plethysm, 26
+\sub and asymptopia, 115
+\sub in Lie groups, 45
+\sub in $Sp(2n,R$, 58
+\sub inner, 27
+\sub outer, 26
+\sub reduced, 28
+{\bf Pl\rm}ethysm, 174
+power sum symmetric functions, 19, 81, 97, 173, 188
+{\bf P\rm}roductKronecker, 175
+prefix, 5
+preset values, 213
+{\bf Prop\rm}ertyOfRepList, 176
+
+
+{\bf Qex\rm}pand, 176
+$Q-$functions, 31
+\sub non-standard, 33
+{\bf Qqex\rm}pandSpecialSeries, 177
+{\bf Qqse\rm}ries, 177
+{\bf Qse\rm}ries, 177
+quark model, 80, 107
+quantum chromodynamics, 80, 109
+
+{\bf Rac\rm}ahNotation, 178
+{\bf RaiseI\rm}nverseOp, 178
+{\bf Raise\rm}Op, 178
+{\bf Rd\_I\_Q\rm}fnProduct, 179
+{\bf Rd\_I\_S\rm}fnProduct, 179
+{\bf Rd\_RaiseI\rm}nverseOp, 179
+{\bf Rd\_R\rm}aiseOp, 180
+{\bf ReadF\rm}nFromDisk, 84, 180
+reduced notation, 25
+references, 120
+{\bf Rem\rm}ark, 180
+REPmode
+\sub exploring the, 66
+{\bf REP\rm}mode, 8, 181
+{\bf Ret\rm}urn, 181
+{\bf RiemannL\rm}ist, 181
+{\bf RiemannP\rm}lethList, 181
+{\bf RiemannS\rm}calarsOrderN, 181
+ring of symmetric functions, 18
+{\bf Rm\_EvenR\rm}kSfnsOnly, 182
+{\bf Rm\_EvenW\rm}tInList, 182
+{\bf Rm\_F\rm}irstPartOfSfn, 182
+{\bf Rm\_G\rm}roup, 78, 183
+{\bf RM\_NMP\rm}arts, 183
+{\bf Rm\_OddR\rm}kSfnsOnly, 183
+{\bf Rm\_OddW\rm}tInList, 183
+{\bf Rm\_P\rm}artitionFromSfn, 90, 183
+{\bf Rm\_Parts\rm}EqualN, 184
+{\bf Rm\_R\rm}epeatedPartsSfns, 184
+{\bf Rm\_SO\rm}nEvenLabel, 185
+{\bf Rm\_U\rm}oneWtOverMax, 185
+row-word, 22
+{\bf Router\rm}, 185
+{\bf Rp\_F\rm}irstPartBySpin, 185
+{\bf Rp\_R\rm}epOrSfnByWt, 186
+{\bf Rp\_S\rm}fnCoeffByInt, 186
+{\bf Rsame\rm}WtSfnList, 186
+Rule command
+\sub using the, 90, 187
+runtime errors, 213
+{\bf Rv\rm}ar, 187
+
+{\bf S\_To\_E\rm}SymmFn, 187
+{\bf S\_To\_F\rm}SymmFn, 187
+{\bf S\_To\_H\rm}SymmFn, 187
+{\bf S\_To\_M\rm}SymmFn, 188
+{\bf S\_To\_P\rm}SymmFn, 188
+{\bf S\_To\_Q\rm}SymmFn, 189
+{\bf Same\rm}WtSfnList, 189
+{\bf Save\rm}SetVar, 189
+{\bf Sb\_B\rm}ell, 189
+{\bf Sb\_Conj\rm}ecture, 57, 190
+{\bf Sb\_Cut\rm}, 190
+{\bf Sb\_D\rm}igits, 190
+{\bf Sb\_Dim\rm}ension, 191
+{\bf Sb\_M\rm}ore, 191
+{\bf Sb\_P\rm}owerNotation, 191
+{\bf Sb\_PROG\rm}ress, 191
+{\bf Sb\_Q\rm}fn, 192
+{\bf Sb\_Rd\rm}Notation, 192
+{\bf Sb\_Rev\rm}erseOrder, 59, 192
+{\bf Sb\_T\rm}exOutput, 58, 85, 98, 192, 215
+{\bf Schar\rm}, 193
+Schur functions
+\sub definition, 19
+\sub classical, 20
+\sub inner product, 25
+\sub non-standard, 21
+\sub outer product, 22
+\sub plethysm of, 26
+\sub series, 28
+\sub skew, 21
+Schur's $Q-$function, 31
+\sub definition of, 32
+\sub non-standard, 33
+\sub skew of, 33
+\sub exercise, 72
+{\bf SeriesT\rm}ermsThatSk, 193
+{\bf Ser\rm}iesToIntWt, 67, 89, 193
+{\bf Set\_pwt\rm}, 58, 194
+{\bf Setf\rm}n, 194
+{\bf Setlim\rm}it, 53, 194
+{\bf SetP\rm}roductVar, 195
+{\bf SetR\rm}epVar, 195
+{\bf SetS\rm}functionVariable, 195
+SFNmode
+\sub getting started, 62
+{\bf Sfn\rm}Mode, 8, 195
+shape, 13
+shifted tableaux, 32
+\sub skew, 33
+sign, 5
+signed sequences, 53, 89
+\sub content of, 89
+{\bf Signseq\rm}uence, 195
+skew frames, 14
+{\bf Sk\_P\rm}fn, 196
+{\bf Sk\_Q\rm}fn, 197
+{\bf Sk\_S\rm}fn, 197
+{\bf SMON\rm}, 197
+{\bf Sn\rm}char, 198
+{\bf Sp\rm}in, 199
+{\bf Spl\rm}itIntoSpinAndTensor, 199
+{\bf Sponm\rm}odify, 199
+{\bf Sprex\rm}tend, 200
+{\bf Spstar\rm}, 201
+{\bf Stat}usOfSchur, 201
+{\bf Std\rm}, 63, 202
+{\bf Std\_O\rm}neDprep, 202
+{\bf Std\_Q\rm}fn, 202
+{\bf Stop\rm}, 83, 203
+striplength, 43
+{\bf Sub\rm}tract, 203
+{\bf Sum\rm}, 95, 97, 203
+super Lie groups, 39
+{\bf Sup\rm}pressOutPutToScreen, 94, 203
+{\bf Sv\rm}ar, 204
+{\bf Swap\rm}groups, 204
+symbolic manipulation, 30
+symmetric functions
+\sub elementary, 19
+\sub forgotten, 19
+\sub homogeneous, 19
+\sub monomial, 18
+\sub multiplicative, 19
+\sub power sum, 19, 81
+\sub ring of, 18
+\sub Schur,19
+symplectic group, 37
+\sub non-compact, 51
+
+\TeX\rm output, 58, 99, 192, 215
+transition matrix, 20
+triality, 81
+
+unification models, 109
+unitary group, 24, 26
+\sub labels, 37
+{\bf UOneA\rm}ddInteger,  204
+{\bf UOneD\rm}ivInteger,  205
+{\bf UOneT\rm}race, 205
+
+Vandermonde determinant, 21
+{\bf V\rm}arForDpreps, 206
+{\bf VM\rm}ult, 206
+weight, 13
+{\bf WhatG\rm}roup, 206
+{\bf With\rm}, 206
+word
+\sub definition of, 22
+{\bf WrFnToD\rm}isk, 206
+{\bf Wr\rm}FnToScreen, 84, 207
+{\bf Wseq\rm}uence, 207
+{\bf Wt\rm}OfRepOrSfnSelect, 67, 207
+
+Young diagrams, 13
+{\bf YH\rm}ooklengths, 15, 207
+{\bf YO\rm}ungDiagrams, 13, 208
+Young tableaux, 15
+\sub and monomials, 18
+\sub content of, 23
+\sub semistandard, 17
+\sub shifted, 32
+\sub standard numbering, 15
+\sub unitary numbering, 16
+Young's raising operators, 34
+{\bf YS\rm}hapeSelect, 208
+
+{\bf Z\rm}ero, 208
+\endindex
+\enddoublecolumns
+
+\vfill\eject
+
+

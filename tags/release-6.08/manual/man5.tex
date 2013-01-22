@@ -1,0 +1,893 @@
+
+\titlepage{
+\hskip8cm{\inchhigh 5}
+
+{\titlefont
+\lineskip=3pt minus 1pt
+\centerline{Tutorials}
+\centerline{in}
+\centerline{using}
+\centerline{SCHUR}
+                }}
+
+
+
+
+\vfill\eject
+
+\tabskip=0pt
+\def\lhead{Chapter Five}
+\def\rhead{5.1 Introduction to Tutorials}
+\pageno=60
+\bx{\bf 5.1 Introduction to Tutorials}
+
+\noindent It is now time for the user to start seriously getting into
+\SCHUR. In this chapter we present four tutorials designed to assist
+the user in gaining familiarity with the many features of \SCHUR. It
+is highly desirable that the user work through the tutorials in the
+order they are presented. In Chapter Six we continue with two
+advanced tutorials which will fully demonstrate the versatility of
+\SCHUR. Finally in Chapter Seven we give some detailed examples drawn
+from various areas of physics, mathematics and chemistry.
+
+The individual commands of \SCHUR\ are described in detail in Appendix A
+and the novice will need to refer to the appropriate entries as he or
+she proceeds through the tutorial. In most cases the abbreviated forms
+of the commands are used.
+In order to shorten the length of commands a number of other abbreviations
+have been used. These are given in the table below.
+We also repeat here the table of commands as given
+in Appendix A, with the abbreviated forms being printed in boldface letters.
+
+\setbox1=\hbox{\vbox{
+\settabs3\columns
+\+ch = change,& conv = convert,& e = elementary \cr
+\+fn = function& grN = group number,& h = homogeneous \cr
+\+i = inner,& int = integer&m = monomial\cr
+\+o = outer,& op = operator,& p = power sum\cr
+\+p = pfn,& q = qfn ,& rd = reduce\cr
+\+rk = rank,& rm = remove&rp = replace\cr
+\+s = sfn,& sb = setboolean,& std = standardise\cr
+\+wr = write,& wt = weight\cr}}
+$$\boxit{\boxit{\box1}}$$
+\noindent{\bf Table A.1} All the commands in \SCHUR.
+\input AllCommands
+\dline
+
+\bx{\bf 5.2 Tutorial 1. : Getting Started in the SFNmode}
+
+\noindent The objective of this tutorial is to gain familiarity with
+input/output in \SCHUR\ and to explore features of the SFNmode.
+We assume you have loaded the files supplied into the appropriate
+directories. To start up a \SCHUR\ session simply go to the appropriate
+directory in your setup and enter the command {\bf SCHUR} to activate the
+SCHUR.EXE file. (You'll probably want to set up a SCHUR.BAT file to
+handle your start-up). Your screen should now be exhibiting information
+similar to that below with a flashing cursor below DP\>.
+\vskip2mm
+\setbox1=\hbox{\vbox{
+\verbatim{
+(If you wish to EXIT, enter 'END')
+(If you wish to obtain HELP, enter '?help')
+DPrep Mode (with function)
+DP>
+-}}}
+\boxit{\boxit{\box1}}
+
+\noindent Notice the very important message telling you how to exit \SCHUR\
+and how to obtain HELP information.  Let us put \SCHUR\ into the
+{\bf SFN}mode by entering the command {\bf SFN} followed by \CR\  to give:
+\def\rhead{5.2 Getting Started in the SFNmode}
+\vskip2mm
+\setbox2=\hbox{\vbox{
+\verbatim{
+sfn
+Schur Function Mode
+SFN>
+- }}}
+\boxit{\boxit{\box2}}
+
+
+\noindent \SCHUR\ is case independent so it matters not that we have entered
+the command in lower case. Now try and repeat the \Sa\ {\bf 1} input given
+on page 8 and follow it with the command {\bf la}stresult. Your screen
+output should look like:-
+\vfill\eject
+\setbox3=\hbox{\vbox{
+\verbatim{
+4321+21+621+54+341+1+4~321+0+71
+ {4321} + {21} + {621} + {54} + {341} + {1} + {4-321}
+ + {0} + {71}
+SFN>
+last
+ {71} + {621} + {54} + {4321} + {4-321} + {341} + {21}
+ + {1} + {0}
+SFN>
+std last
+ {71} + {621} + {54} + {4321} + {21} + {1} + {0}
+SFN>
+-}}}
+\boxit{\boxit{\box3}}
+
+Notice how even after the command  {\bf la}st produced a nice sorted list
+there remained two non-standard partitions ``4-321'' and ``341''. Use of
+the command sequence {\bf std last} results in a list that is correctly
+standardised. This is our first example of nested commands.
+Issue the command {\bf yo last} and we obtain:-
+\vskip2mm
+\setbox4=\hbox{\vbox{
+\verbatim{
+SFN>
+yo last
+
+  OOOOOOO   OOOOOO   OOOOO   OOOO  OO   O   .
+  O         OO       OOOO    OOO   O
+            O                OO    
+                             O
+
+SFN>
+-}}}
+\boxit{\boxit{\box4}}
+
+\noindent Do not ignore the important ``.'' which represents the empty
+Young diagram corresponding to $\{0\}$.
+
+\noindent An example of the Littlewood-Richardson rule is readily generated
+by entering the command ``o21,21''.If we wanted to see the Young diagrams
+drawn we could follow with the command ``yo last''. We could however
+get to the desired result by issuing the command sequence
+``yo o21,21'' to give
+
+\setbox5=\hbox{\vbox{
+\verbatim{
+SFN>
+yo o21,21
+                      2
+  OOOO   OOOO   OOO   OOO   OOO   OO   OO
+  OO     O      OOO   OO    O     OO   OO
+         O            O     O     OO   O
+                            O          O
+
+
+SFN>
+-}}}
+\boxit{\boxit{\box5}}
+
+\noindent Notice that the multiplicities other than +1 appear above the
+relevant Young diagram. The result of ``o21,21'' has not been lost as a return
+of ``last'' will quickly reveal. Entering the command ``countc last'' will
+show that the sum of the multiplicities is indeed 8. More dramatically,
+enter the command sequence ``countc o4321,4321'' and note the output is
+simply ``CoeffSum = 930'' meaning that the sum of the multiplicities is 930.
+How many distinct Young diagrams arise in that case? Simply enter
+``countt last'' and find out! The result of ``o4321,4321'' is still there as
+the command ``last'' will
+quickly fill the screen and the presence of ``more'' on the screen awaits
+your pressing a key to give another full screen and some more.
+
+By now you should be getting the idea of inputting into the SFNmode of
+\SCHUR. Appendix A gives many examples of the use of all the commands
+in \SCHUR. Try to reproduce some of these and then make up some examples
+of your own. Then try making sequences of nested commands. The following
+exercises are chosen to illustrate further use of \SCHUR.
+
+\item{2.1} Study the output produced successively from the following
+commands ``sk21,p'' , ``sk last,q'' and ''sk sk21,p,q'' and
+explain the final result.
+\item{2.2} Study the output produced successively from the following
+commands
+``i32,41'', ``rd|_|i2,1'' and ``makewt5,rd|_|i2,1''. Why is the
+output from the first and last command the same?
+\item{2.3} Consider the command sequence ``wt4,o ser4,p,ser4,q''.
+Before entering the command what output do you think will result? Now try it.
+\item{2.4} You want a list of all the partitions of all the integers up to
+$n$ where $n$ is not too large, say $n< 20$. Show that the command
+``ser n,f'' yields the desired result and that ``countc ser20,f'' shows
+that the total number of partitions for $n =0,1,\ldots,20$ is 2715.
+\item{2.5} Show that by issuing the command ``countc wt-20ser20,f''
+there are 627 partitions of the integer 20. NB. On installations that are
+short on memory you might want to consider smaller examples.
+\item{2.6} Show that the command sequence ``wt-105,ser105,t''
+generates just one partition. Why?
+\item{2.7} Try analysing the following command sequence
+$$\hbox{``wt4,pl,ser4,m,4''}$$
+and then try running it first as a single
+command and then try to reproduce the result by issuing a sequence of
+three separate commands. The above sequence is actually relevant to a
+problem involving the symplectic nuclear model.
+\item{2.8} Just to remind ourselves that \SCHUR\ handles lists of objects
+use \SCHUR\ to calculate the following: ``o21+3,21+4'',
+``i21+3,21+4'' and \hfill\break``pl21+3,21+4''. Think about the second result.
+\vfill\eject
+\def\rhead{5.3 Exploring the REPmode}
+\bx{\bf 5.3 Tutorial 2 : Exploring the REPmode}
+
+\noindent The {\bf REP}mode is primarily for calculating the properties
+associated with a particular group. Only operations that stay within the
+set group are permitted. That, for example, excludes branching rules that
+result in a change of the group. Entry into the {\bf REP}mode is made
+by issuing the command ``rep'' from either the SFNmode or the DPMode.
+The first action to be taken upon entering the {\bf REP}mode is to check
+if a group has been set. If a group is already set, perhaps from a previous
+excursion into the {\bf REP}mode, it will be obvious to the user because
+below the REP\> will be the statement ``The group is ...'' with the
+group name being given. If the group is not set then you
+{\it must} set it as described under the command {\bf GR}oup. For the
+purposes of this tutorial we shall set the group as $SO_8$ by issuing the
+command ``gr so8''.
+\vskip2mm
+\setbox6=\hbox{\vbox{
+\verbatim{
+DP>
+rep
+REP mode
+REP>
+gr so8
+Group is SO(8)
+REP>
+-}}}
+\boxit{\boxit{\box6}}
+
+\noindent At this stage try to repeat the input/output obtained in \Sa 4
+(Page 9). We can obtain information on the properties of an \irrep\ of
+$SO_8$ by using the command {\bf prop} followed by one or more \irreps\ .
+Thus for the \irrep\  $[21]$ we have:-
+\vskip2mm
+\setbox7=\hbox{\vbox{
+\verbatim{
+REP>
+prop21
+<dynkin label>(1100)
+dimension=160   48*2nd-casimir=84
+2nd-dynkin=60
+REP>
+-}}}
+\boxit{\boxit{\box7}}
+
+\noindent Now evaluate the Kronecker square of the \irrep\ [21] and then
+determine its properties as follows:-
+
+\setbox8=\hbox{\vbox{
+\verbatim{
+prod21,21
+      [42] + [41^2 ] + [4] + [3^2 ] + 2[321] + [31^3 ]+
+    + [31^3 ]- + 3[31] + [2^3 ] + [2^2 1^2 ]+ + [2^2 1^2 ]-
+    + 2[2^2 ] + 3[21^2 ] + 2[2] + [1^4 ]+ + [1^4 ]-
+    + 2[1^2 ] + [0]
+
+REP>
+prop last
+<dynkin label>(2200) + (3011) + (4000) + (0300) + 2(1111)
+            + (2020) + (2002) + 3(2100) + (0022) + (0120)
+            + (0102) + 2(0200) + 3(1011) + 2(2000)
+            + (0020) + (0002) + 2(0100) + (0000)
+dimension=25600   2nd-dynkin=19200
+REP>
+-}}}
+\boxit{\boxit{\box8}}
+
+\noindent We have two checks that indicate the calculation was correctly
+performed.
+\item{1.} The dimensional check
+$$Dim(\lambda \times \mu) = \sum_\nu c_{\lambda\mu}^\nu Dim(\nu)$$
+which in the above case we have $160^2 = 25600$ as expected.
+\item{2.} The 2nd-Dynkin index check that
+$$\eqalignno{I_2(\lambda \times \mu)& = I_2(\lambda)\times Dim(\mu)
+ + Dim(\lambda)\times I_2(\mu)\cr
+& = \sum_\nu c_{\lambda\mu}^\nu I_2(\nu)\cr}$$
+which in the above case gives $160\times60 + 60\times160 = 19200$.
+
+All the basic ideas found in the SFNmode tutorial of nesting commands
+carry over into the REPmode. Furthermore, the operations of the SFNmode
+may be used in the REPmode by making use of the command {\bf conv|_|s}. Thus
+if the group had been set as $S_{105}$ we could
+issue the command ``conv|_|s wt-105ser105,t'' followed by further
+commands to get the following
+\vfill\eject
+\setbox8=\hbox{\vbox{
+\verbatim{
+REP>
+gr s105
+Group is S(105)
+REP>
+conv_s wt-105ser105,t
+      {14 13 12 11 10 987654321}
+
+REP>
+dim last
+dimension=51378256858073195736701976780308532039663
+          2776099975918380865685412418054992691200
+REP>
+dim conv_s wt-105ser105,t
+dimension=51378256858073195736701976780308532039663
+          2776099975918380865685412418054992691200
+REP>}}}
+\boxit{\boxit{\box8}}
+
+\noindent Just to get a feeling for the above result spend a few moments
+imagining you have a supercomputer that calculates the diagonal matrix
+elements of the representation matrix for a single group element at
+$10^9$ elements/second. When will the computer finish its task? Would a
+$10^9$ times faster computer help?
+
+By now you should have gained sufficient experience to explore on your own
+the many commands associated with the REPmode mentioned in Appendix A.
+Let us try an exercise. We have set the group as $U_3$ and we want to
+determine the decomposition of the \irrep\ $\{31\}$ when the group is
+restricted to $U_2$. We already mentioned that branching rules are not
+part of the REPmode but let us see if we can get around that problem. We
+first set the group as $U_3$ and calculate the dimension of $\{31\}$ using
+the sequence:-
+\vskip2mm
+
+\setbox9=\hbox{\vbox{
+\verbatim{
+REP>
+gr u3
+Group is U(3)
+REP>
+dim 31
+dimension=15
+REP>
+-}}}
+\boxit{\boxit{\box9}}
+
+\noindent It follows from Eq. (2.56) that we need to evaluate $\{31/M\}$
+where $M$ is an $S-$function series. Here we can use the command
+{\bf conv|_|s}. Thus
+\vskip2mm
+\setbox10=\hbox{\vbox{
+\verbatim{
+REP>
+conv_s sk31,m
+      {31} + {3} + {21} + {2} + {1^2 } + {1}
+REP>
+dim last
+dimension=45
+REP>
+-}}}
+\boxit{\boxit{\box10}}
+
+\noindent In our enthusiasm we have gone ahead and computed the dimension
+to check the result and clearly got a wrong answer! We have not reset the
+group to $U_2$ which is now the relevant group. Let us fix that now:-
+\vskip2mm
+\setbox11=\hbox{\vbox{
+\verbatim{
+REP>
+gr u2
+Group is U(2)
+REP>
+dim last
+dimension=15
+REP>
+rem That is correct!!!
+REP>
+-}}}
+\boxit{\boxit{\box11}}
+
+\noindent Notice the use of the command {\bf rem}. Let us repeat the
+exercise
+but this time considering the group-subgroup combination
+$SU_3\supset SU_2$.
+Eq. (2.56) is still the relevant result.
+
+\setbox12=\hbox{\vbox{
+\verbatim{
+REP>
+gr su3
+Group is SU(3)
+REP>
+dim 31
+dimension=15
+REP>
+gr su2
+Group is SU(2)
+REP>
+conv_s sk31,m
+      {31} + {3} + {21} + {2} + {1^2 } + {1}
+REP>
+std last
+      {3} + 2{2} + 2{1} + {0}
+REP>
+dim last
+dimension=15
+REP>
+-}}}
+\boxit{\boxit{\box12}}
+
+\noindent Notice the introduction of the command {\bf std}. This has
+been
+introduced in $SU_2$ because standard \irreps\ of $SU_n$ have $n-1$ or
+fewer
+parts so that the two part \irreps\  $\{31\}$, $\{21\}$ and $\{1^2\}$ must
+be modified to produce a list of standard $SU_2$ \irreps\ . It is usually
+good
+practice to follow the use of {\bf conv|_|s} with the {\bf std} command
+just
+to be on the safe side. The above two examples involved the issuing of
+several
+commands to finally yield the result for a single \irrep. Clearly the
+same
+set of commands could have handled a string of \irreps\ such as $\{31\} +
+\{2^2\} + \{21\}$ or we could have repeated the commands each time we
+wanted
+the branching for a different \irrep. Later we shall learn how to
+encaspulate the set of commands in a user defined function that can be
+called whenever needed.
+
+Let us conclude this tutorial with some exercises.
+\item{3.1} The branching rule for the maximal embedding of $Sp_{2k}$ in
+$U_{2k}$ is given as $\{\lambda\} \downarrow \{\lambda/B\}$. Inversely,
+for $Sp_{2k} \uparrow U_{2k}$ we have $<\lambda> \uparrow \{\lambda/A\}$.
+\item\item{(a.)} Use \SCHUR\ to show that for $2k =8$
+$$<21> \uparrow \{21\} - \{1\}\quad\hbox{and}\quad
+\{21\} \downarrow <21> + <1>$$
+\item\item{(b.)} Use the knowledge gained in (a.) to write a {\it single}
+sequence of commands to evaluate the $Sp_8$ Kronecker product
+$<21> \times <21>$. Check that your result is dimensionally correct and
+compare your result with that obtained by simply setting the group as
+$Sp_8$ and using the command ``prod21,21''.
+\item{3.2} Read the information in Appendix A about the command {\bf au}
+and
+use the command to show that under the $SO_8$ automorphism
+$[1] \rightarrow [s;0]- \rightarrow [s;0]+$. Use that observation to
+obtain the content of the Kronecker products $[s;0]- \times\ [s;0]-$
+and $[s;0]+ \times\ [s;0]+$ from the result obtained from the command
+``prod1,1''.
+\item{3.3} Set the group as $Sp_8$ and use \SCHUR\ to calculate the
+Kronecker product $<321> \times <421>$. Now save the result by using the
+command ``setr1 last'' . Use the command ''zero''
+to eliminate ``last'' and then issue the command ``rv1'' and you should
+once again see the output of the Kronecker product. Now save the ``rvar''
+to a diskfile using the command ``save rvar 'filename' '' as described in
+Appendix A. If you now issue the command ``setr1 zero'' you will find on
+saying ``rvar 1'' the data for the Kronecker product has been lost and
+``rvar 1'' simply reports zero. All is not lost as we can reload, even
+days later, the saved ``rvar1'' using the command {\bf lo}ad  as described
+in Appendix A. Thus issuing the command ``load rvar'filename' '' followed
+by the command ``rv1'' will put to screen once again the Kronecker
+product. Note however, we must set the group as appropriate to that of the
+saved rvar.
+\vfill\eject
+\def\rhead{5.4 The Branching Rule Mode}
+\bx{\bf 5.4 Tutorial 3 : The Branching Rule Mode}
+
+\noindent The BRMode is called from the DPMode by the command {\bf BRM}ode.
+It allows the user to pick one of \SCHUR's predefined branching rules
+and evaluate it repeatedly for different \irreps\ or strings of \irreps\
+without having to reset the groups or the rule. However, the results of a
+calculation, unlike in all other modes of \SCHUR, cannot be further
+processed. \SCHUR\ considers 55 different group-subgroup structures as
+shown in Table A.2 of Appendix A. In each case the embedding chosen is
+defined
+by that of the vector \irrep\ of the group. The user may scroll through the
+contents of Table A.2 in an active session using the helpfile command {\bf ?tab}.
+A simple example of the use of the BRMode has already been
+given in Appendix A which the beginning user should now consult and repeat.
+Let us begin by switching to the BRMode to give:-
+\vskip2mm
+\setbox13=\hbox{\vbox{
+\verbatim{
+DP>
+brm
+Branch Mode
+enter branching & rule numbers>}}}
+\boxit{\boxit{\box13}}
+
+\noindent Our response is to decide on the rule we wish to invoke and then
+enter the rule number and the group numbers. Thus to evaluate decompositions
+for $SO_9 \rightarrow SO_4 \times SO_5$ the rule number is 27 and the group
+numbers would be 4 and 5. This information is entered as follows:-
+\vskip2mm
+\setbox14=\hbox{\vbox{
+\verbatim{
+27,4,5
+SO(9) to SO(4) * SO(5)
+BRM>
+-}}}
+\boxit{\boxit{\box14}}
+
+\noindent Note the commas that have been used to separate the numbers. Spaces
+could have been equally well used. To obtain branching rules we now simply
+enter \irreps\ or strings of \irreps\ of the group $SO_9$. For example:-
+
+\setbox15=\hbox{\vbox{
+\verbatim{
+BRM>
+1
+      [1][0] + [0][1]
+
+BRM>
+21
+      [21]+[0] + [21]-[0] + [2][1] + [1^2 ]+[1]
+       + [1^2 ]-[1] + [1][2] + [1][1^2 ] + [1][0]
+       + [0][21] + [0][1]
+BRM>
+21+1
+      [21]+[0] + [21]-[0] + [2][1] + [1^2 ]+[1]
+       + [1^2 ]-[1] + [1][2] + [1][1^2 ] + 2[1][0]
+       + [0][21] + 2[0][1]
+BRM>
+s2
+      [s;2]+[s;0] + [s;2]-[s;0] + [s;1]+[s;1] + [s;1]+[s;0]
+    + [s;1]-[s;1] + [s;1]-[s;0] + [s;0]+[s;2] + [s;0]+[s;1]
+    + [s;0]+[s;0] + [s;0]-[s;2] + [s;0]-[s;1] + [s;0]-[s;0]
+BRM>
+-}}}
+\boxit{\boxit{\box15}}
+
+\noindent Note the appearance of the auxilliary $\pm$ labels associated
+with two-part tensor \irreps\ and all the spin \irreps\ of the subgroup
+$SO_4$. Also note the example of using several \irreps\ at once. There is
+nothing to stop you entering multiple copies of \irreps\ as for example
+``2.21 + 5.321 + s21''. Let us now change the rule to obtain some
+decompositions for the super Lie group chain
+$$SU_{7/11} \rightarrow U_1 \times SU_{4/5} \times SU_{3/6}$$
+In this case the relevant rule number is 33 and the group numbers 4,3,5,6 .
+But first we must issue the command ``stop'' to change the rule leading
+to:-
+\vfill\eject
+\setbox16=\hbox{\vbox{
+\verbatim{
+BRM>
+stop
+enter branching & rule numbers>
+33,4,5,3,6
+SU(7/11) to U(1) * SU(4/5) * SU(3/6)
+BRM>
+21
+      {3}{0}{21} + {-1}{1}{2} + {-1}{1}{1^2 }
+       + {-5}{2}{1} + {-5}{1^2 }{1} + {-9}{21}{0}
+BRM>
+-}}}
+\boxit{\boxit{\box16}}
+
+\noindent In the case of rules 40 to 55 the group-subgroup structures
+are fixed and it suffices to enter just the rule number. Thus we have,
+for example,
+\vskip2mm
+\setbox17=\hbox{\vbox{
+\verbatim{
+BRM>
+stop
+enter branching & rule numbers>
+52
+E(8) to SU(3) * E(6)
+BRM>
+21
+      {2^2 }(1:1^5 ) + {21}(2:0) + {21}(0:0) + {2}(1:1)
+       + {1^2 }(2:1^4 ) + {1^2 }(1:1) + {1}(2:1^2 )
+       + {1}(1:1^5 ) + {0}(2:21^4 ) + {0}(0:0)
+BRM>
+exit
+DPrep Mode (with function)
+DP>
+-}}}
+\boxit{\boxit{\box17}}
+
+\noindent Issuing the command ``exit'' takes us back to the DPMode the
+subject of our next tutorial. In this tutorial you should have not only
+gained some experience in using the BRMode but also noted the frequent
+occurrence of direct products of groups and that in invoking branching
+rules the set groups change.
+\vfill\eject
+\def\rhead{5.5 Introduction to the DPMode}
+\bx{\bf 5.5 Tutorial 4. : Introduction to the DPMode}
+
+\noindent In many respects the DPMode is the most important of all the
+modes of \SCHUR. The data created in all the other modes can be accessed
+in the DPMode and much more. This is the mode for handling all those
+situations where more than one group is involved and where certain
+operations
+lead to a change in the set groups. It is also the mode in which the user
+can define his or her own functions and use the important command
+{\bf rule}.
+These two uses are discussed in the two advanced tutorials given in Chapter
+Six.
+
+As with the REPmode it is usually necessary to first set the groups. Note
+the use of the plural as here we may set products of up to eight groups. The
+setting of the groups follows use of the command {\bf gr}oups described in
+Appendix A and following the formats specified in Table A.3. The entry of
+the
+direct product \irreps, commonly herein referred to as DPreps, follows
+that of \Sa\ 5 on page 9. It is important to note that most operations
+in the DPMode act on a particular group and it is necessary to indicate
+the number of the group being acted upon. The action of some operations
+will be to change the group to another group, or even groups, and as a
+result
+the order of the groups may change. After any group changing operation
+\SCHUR\ will indicate the new setting of the groups. Where a product of
+several groups has been set the user needs to be aware that often seemingly
+simple operations on relatively modest \irreps\ may generate a very large
+output possibly exhausting the available heap space result in a runtime
+error being produced.
+
+To illustrate some of the preceding matters let us start in the DPMode by
+setting the groups as $SU_3 \times Sp_4 \times SO_6$.
+\vskip2mm
+\setbox18=\hbox{\vbox{
+\verbatim{
+DP>
+gr3su3sp4so6
+Groups are   SU(3) * Sp(4) * SO(6)
+DP>
+-}}}
+\boxit{\boxit{\box18}}
+
+\noindent Now work through the following sequences of commands:-
+\vskip2mm
+\setbox19=\hbox{\vbox{
+\verbatim{
+DP>
+[1*1*1]
+      {1}<1>[1]
+DP>
+dim last
+Dimension = 72
+DP>
+prod last,last
+     {2}<2>[2] + {2}<2>[1^2 ] + {2}<2>[0] + {2}<1^2 >[2]
+     + {2}<1^2 >[1^2 ] + {2}<1^2 >[0] + {2}<0>[2]
+     + {2}<0>[1^2 ] + {2}<0>[0] + {1^2 }<2>[2]
+     + {1^2 }<2>[1^2 ] + {1^2 }<2>[0] + {1^2 }<1^2 >[2]
+     + {1^2 }<1^2 >[1^2 ] + {1^2 }<1^2 >[0] + {1^2 }<0>[2]
+     + {1^2 }<0>[1^2 ] + {1^2 }<0>[0]
+DP>
+dim last
+Dimension = 5184}}}
+\boxit{\boxit{\box19}}
+
+\noindent The group $Sp_4$ is locally isomorphic to $SO_5$ and hence we
+should be able to use the command {\bf au} to replace the $Sp_4$
+\irreps\
+by the corresponding $SO_5$ \irreps\ by issuing the command ``au gr2,so5''
+to produce:-
+\vskip2mm
+\setbox20=\hbox{\vbox{
+\verbatim{
+DP>
+au gr2,so5,last
+Groups are   SU(3) * SO(5) * SO(6)
+   {2}[1^2 ][2] + {2}[1^2 ][1^2 ] + {2}[1^2 ][0]
+   + {2}[1][2] + {2}[1][1^2 ] + {2}[1][0] + {2}[0][2]
+   + {2}[0][1^2 ] + {2}[0][0] + {1^2 }[1^2 ][2]
+   + {1^2 }[1^2 ][1^2 ] + {1^2 }[1^2 ][0] + {1^2 }[1][2]
+   + {1^2 }[1][1^2 ] + {1^2 }[1][0] + {1^2 }[0][2]
+   + {1^2 }[0][1^2 ] + {1^2 }[0][0]
+DP>
+dim last
+Dimension = 5184}}}
+\boxit{\boxit{\box20}}
+
+\noindent Note that the groups have been changed but as expected the
+dimension of the result is unchanged.
+Let us now branch the group $SO_6 \rightarrow
+U_1 \times SU_3$ noting Table A.2 of Appendix A. We obtain:-
+\vskip2mm
+\setbox21=\hbox{\vbox{
+\verbatim{
+DP>
+br26,6gr3last
+Groups are   SU(3) * SO(5) * U(1) * SU(3)
+      {2}[1^2 ]{4}{2} + {2}[1^2 ]{4}{1^2 }
+       + 2{2}[1^2 ]{0}{21} + 2{2}[1^2 ]{0}{0}
+       + {2}[1^2 ]{-4}{2^2 } + {2}[1^2 ]{-4}{1}
+       + {2}[1]{4}{2} + {2}[1]{4}{1^2 }
+       + 2{2}[1]{0}{21} + 2{2}[1]{0}{0}
+       + {2}[1]{-4}{2^2 } + {2}[1]{-4}{1}
+       + {2}[0]{4}{2} + {2}[0]{4}{1^2 }
+       + 2{2}[0]{0}{21} + 2{2}[0]{0}{0}
+       + {2}[0]{-4}{2^2 } + {2}[0]{-4}{1}
+       + {1^2 }[1^2 ]{4}{2} + {1^2 }[1^2 ]{4}{1^2 }
+       + 2{1^2 }[1^2 ]{0}{21} + 2{1^2 }[1^2 ]{0}{0}
+       + {1^2 }[1^2 ]{-4}{2^2 } + {1^2 }[1^2 ]{-4}{1}
+       + {1^2 }[1]{4}{2} + {1^2 }[1]{4}{1^2 }
+       + 2{1^2 }[1]{0}{21} + 2{1^2 }[1]{0}{0}
+       + {1^2 }[1]{-4}{2^2 } + {1^2 }[1]{-4}{1}
+       + {1^2 }[0]{4}{2} + {1^2 }[0]{4}{1^2 }
+       + 2{1^2 }[0]{0}{21} + 2{1^2 }[0]{0}{0}
+       + {1^2 }[0]{-4}{2^2 } + {1^2 }[0]{-4}{1}
+
+DP>
+dim last
+Dimension = 5184}}}
+\boxit{\boxit{\box21}}
+
+\noindent Let us now use the command {\bf Cont}ractGroups, described in
+Appendix A,
+to combine the two $SU_3$ groups under the Kronecker product as follows:-
+\vskip2mm
+\setbox22=\hbox{\vbox{
+\verbatim{
+DP>
+cont1,4,last
+Groups are   SU(3) * SO(5) * U(1)
+      {42}[1^2 ]{-4} + {42}[1]{-4} + {42}[0]{-4}
+       + 2{41}[1^2 ]{0} + 2{41}[1]{0} + 2{41}[0]{0}
+       + {4}[1^2 ]{4} + {4}[1]{4} + {4}[0]{4}
+       + {3^2 }[1^2 ]{-4} + {3^2 }[1]{-4} + {3^2 }[0]{-4}
+       + 4{32}[1^2 ]{0} + 4{32}[1]{0} + 4{32}[0]{0}
+       + 3{31}[1^2 ]{4} + 3{31}[1]{4} + 3{31}[0]{4}
+       + {3}[1^2 ]{-4} + {3}[1]{-4} + {3}[0]{-4}
+       + 2{2^2 }[1^2 ]{4} + 2{2^2 }[1]{4} + 2{2^2 }[0]{4}
+       + 4{21}[1^2 ]{-4} + 4{21}[1]{-4} + 4{21}[0]{-4}
+       + 6{2}[1^2 ]{0} + 6{2}[1]{0} + 6{2}[0]{0}
+       + 6{1^2 }[1^2 ]{0} + 6{1^2 }[1]{0} + 6{1^2 }[0]{0}
+       + 3{1}[1^2 ]{4} + 3{1}[1]{4} + 3{1}[0]{4}
+       + 2{0}[1^2 ]{-4} + 2{0}[1]{-4} + 2{0}[0]{-4}}}}
+\boxit{\boxit{\box22}}
+
+\noindent Finally let us remove the group $U_1$ by use of the command
+{\bf rm|_|g}roup :-
+\vskip2mm
+\setbox1=\hbox{\vbox{
+\verbatim{
+DP>
+rm_g3,last
+Groups are   SU(3) * SO(5)
+      {42}[1^2 ] + {42}[1] + {42}[0] + 2{41}[1^2 ]
+       + 2{41}[1] + 2{41}[0] + {4}[1^2 ] + {4}[1] + {4}[0]
+       + {3^2 }[1^2 ] + {3^2 }[1] + {3^2 }[0] + 4{32}[1^2 ]
+       + 4{32}[1] + 4{32}[0] + 3{31}[1^2 ] + 3{31}[1]
+       + 3{31}[0] + {3}[1^2 ] + {3}[1] + {3}[0]
+       + 2{2^2 }[1^2 ] + 2{2^2 }[1] + 2{2^2 }[0]
+       + 4{21}[1^2 ] + 4{21}[1] + 4{21}[0] + 6{2}[1^2 ]
+       + 6{2}[1]  + 6{2}[0] + 6{1^2 }[1^2 ] + 6{1^2 }[1]
+       + 6{1^2 }[0] + 3{1}[1^2 ] + 3{1}[1] + 3{1}[0]
+       + 2{0}[1^2 ] + 2{0}[1] + 2{0}[0]
+DP>
+dim last
+Dimension = 5184}}}
+\boxit{\boxit{\box1}}
+
+\noindent Note our frequent use of the dimensional check. It is a good
+habit.
+It helps avoid mistakes of input etc, or more likely, to indicate mistakes.
+The
+preceding examples illustrate some of the rich features of the DPMode. Note
+that the REPmode command {\bf conv|_|s} may be also used in the DPMode by
+the
+simple expedience of enclosing the expression in square brackets ``[ , ]''.
+In a similar fashion rvars can be imported into the DPMode. This feature
+can often be of use in writing functions as discussed in the next chapter.
+
+\noindent{\bf 5.6 Exercises}
+
+\noindent The following exercises illustrate some problems you should now
+be able to tackle using \SCHUR.
+
+\item{1.} The states of the $d^n$ electron configuration may be classified
+by the following chain of groups leading, finally, to the spectroscopic terms
+$^{2S + 1}L$. Use \SCHUR\ to establish the results of Table 5.1 for the
+spectroscopic terms of the $d^5$ configuration
+$$U_{10}\supset Sp_{10} \supset SU_2 \times SO_5 \supset SU_2 \times SO_3 \sim
+ SO^S_3 \times SO^L_3 \equiv ^{2S + 1}L$$
+\def\rhead{5.6 Exercises}
+
+\noindent{\bf Table 5.1} Spectroscopic terms of the $d^5$ electron configuration.
+\vskip2mm
+\setbox1=\hbox{\vbox{
+\settabs\+XXX&XXXX&XXXXX&XXX&XX&XXX&XXX&XX&XXX&XXXX&XX&XXXX&XXXXXXX\cr
+\+Dim&$SU_{10}$&$Sp_{10}$&$SU_2$&$\times$&$SO_5$&$SU_2$&$\times$&$SO_3$&$ SO_3^S\quad$&$\times$&$SO_3^L$&$^{2S+1}L$\cr
+\+252&$\{1^5\}$&$<1^5>$&$\{5\}$&$\times$&$[0]$&$\{5\}$&$\times$&$[0]$&$[\Delta;2]\quad$ &$\times$&$[0]$&$^6S$\cr
+\+&&&$\{3\}$&$\times$&$[2]$&$\{3\}$&$\times$&$[4]$&$[\Delta;1]\quad$ &$\times$&$[4]$&$^4G$\cr
+\+&&&       &        &     &       &        &$[2]$&            &        &$[2]$&$^4D$\cr
+\+&&&$\{1\}$&$\times$&$[2^2]$&$\{1\}$&$\times$&$[6]$&$[\Delta;0]\quad$ &$\times$&$[6]$&$^2I$\cr
+\+&&&       &        &      &      &          &$[4]$&            &        &$[4]$&$^2G$\cr
+\+&&&       &        &      &      &          &$[3]$&            &        &$[3]$&$^2F$\cr
+\+&&&       &        &      &      &          &$[2]$&            &        &$[2]$&$^2D$\cr
+\+&&&       &        &      &      &          &$[0]$&            &        &$[0]$&$^2S$\cr
+\+&&$<1^3>$&$\{3\}$&$\times$&$[1^2]$&$\{3\}$&$\times$&$[3]$&$[\Delta;1]\quad$ &$\times$&$[3]$&$^4F$\cr
+\+&&&       &      &        &       &       & $[1]$&            &        &$[1]$&$^4P$\cr
+\+&&&       $\{1\}$&$\times$&$[21]$&$\{1\}$&$\times$&$[5]$&$[\Delta;0]\quad$ &$\times$&$[5]$&$^2H$\cr
+\+&&&              &        &      &        &       &$[4]$&            &        &$[4]$&$^2G$\cr
+\+&&&              &        &      &        &       &$[3]$&            &        &$[3]$&$^2F$\cr
+\+&&&              &        &      &        &       &$[2]$&            &        &$[2]$&$^2D$\cr
+\+&&&              &        &      &        &       &$[1]$&            &        &$[1]$&$^2P$\cr
+\+&&$<1>$&$\{1\}$&$\times$&$[1]$&$\{1\}$&$\times$&$[2]$&$[\Delta;0]\quad$ &$\times$&$[2]$&$^2D$\cr
+}}
+\boxit{\boxit{\box1}}
+
+\item{2.} If two sets of states of
+a $d^n$ configuration  transform under $SO_5$ as the \irreps\ $[\lambda]$ and
+$[\mu]$ respectively  their matrix elements of an operator transforming as
+$[\nu]$ will certainly vanish unless
+$$[\lambda] \times [\mu] \supset [\nu]$$
+The Coulomb interaction within the $d^n$ configuration can be
+expanded in terms of operators symmetrised with respect to the same groups
+used to classify the states. One of the relevant operators transforms as
+$[2^2]$ under $SO_5$. Let $c([\lambda][\mu][2^2])$ be the number of times
+$[2^2]$ occurs in the $SO_5$ Kronecker product $[\lambda] \times [\mu]$.
+Use \SCHUR\ to construct the entries given in Table 5.2 for  the numbers
+$c([\lambda][\mu][2^2])$.
+
+\noindent{\bf Table 5.2} The numbers $c([\lambda][\mu][2^2])$ for \irreps\
+of $SO_5$\hfill\break appropriate to the states of the $d^n$ configurations.
+\vskip2mm
+\setbox2=\hbox{\vbox{
+\settabs7\columns
+\+      &$[0]$&$[1]$&$[1^2]$&$[2]$&$[21]$&$[2^2]$\cr
+\+$[0]$ &--   &--     &--   &--   &--    &1\cr
+\+$[1]$ &--   &--     &--   &--   &1     &1\cr
+\+$[1^2]$&--  &--     &1    &--   &1     &1\cr
+\+$[2]$  &--  &--     &--   &1    &1     &1\cr
+\+$[21]$ &--  &1      &1    &1    &2     &1\cr
+\+$[2^2]$&1   &1      &1    &1    &1     &1\cr
+}}
+\boxit{\boxit{\box2}}
+
+\item{3.} Show that for $SO_5$ the \irrep\ $[2^2]$ occurs once in the
+symmetric part of the Kronecker square of the \irrep\ $[2^2]$ and once
+in the antisymmetric part.
+
+\item{5.} In the simple $SU_3$ quark model of baryons and mesons the
+$(u,d,s)$ quarks span the three-dimensional $SU_3$ \irrep\ $\{1\}$ while
+the corresponding antiquarks $(\overline{u},\overline{d},\overline{s})$
+span the three-dimensional $SU_3$ \irrep\ $\{1^2\}$. The $SU_3$ group
+is sometimes referred to as the {\it flavour} group $SU_3^{fl}$.
+\item\item{a.} Show that combining quarks with antiquarks leads to an
+octet and singlet of mesons.
+\item\item{b.} Show that combining a triple product of quarks leads to
+a baryon singlet and two baryon octets.
+\item{5.} A student tries to unite the lowest lying baryons into a single
+\irrep\ of a Lie group {\cal G}. Noting that the baryon octet has spin
+$J^p = {1\over2}^+$ and the decuplet spin $J^p = {3\over2}^+$ identify
+{\cal G} and the relevant \irrep\ she found.
+\item{6.} Assume that you have the group $SU_3^{fl}$, as in exercise 5.
+Your quarks are now also endowed with spin ($SU_2^{s}$) and {\it color}
+($SU_3^c$). The total of 18 single quark states span the vector \irrep\
+$\{1\}$ of  $SU_{18}$ and you have the chain of groups
+$$SU_{18} \supset SU_3^{fl} \times
+\left(SU_6^{cs} \supset SU_2^s \times SU_3^c\right)$$
+Assume that each quark is in an $S-$state and that the states of the six
+quark configuration $q^6$, span the totally antisymmetric \irrep\ $\{1^6\}$
+of $SU_{18}$.  In terms of QCD (Quantum ChromoDynamics) physical states
+correspond to color singlets i.e. states transforming as $\{0\}$ under
+$SU_3^c$. With respect to the color-spin group $SU_6^{cs}$ this can only
+happen if the weight $w_\lambda$ of the partition $\lambda$ labelling the \irrep\
+$\{\lambda\}$ of $SU_6^{cs}$ is divisible by three. That is for \irreps\
+of null triality.
+\item\item{a.} Determine the \irreps\ of $SU_3^{fl} \times SU_6^{cs}$
+contained in $\{1^6\}$ of $SU_{18}$ that have null triality.
+\item\item{b.} Determine the spin content of each $SU_6^{cs}$ found in (a).
+\item\item{c.} Which of the multi-quark configurations $q^7$, $q^8$ and
+$q^9$ might you expect to contain color singlet states?
+\item\item{d.} In the MIT bag model of multi-quark states there is an
+energy term proportional to the eigenvalues of the second-order Casimir
+operator of the color-spin group. Show that the eigenvalues for the \irreps\
+$\{21^4\}$, $\{2^3\}$ and $\{3^2\}$ are in the ratio 1:2:3.
+\item{7.} Use the command {\bf p|_|to|_|s} to construct the character
+table of the symmetric group ${\cal S}_4$.
+\item{8.} Show that the command sequence
+$$\hbox{{\bf comp}are}\ \lambda,\hbox{\bf p|_|to|_|s}\ \rho\quad
+\lambda,\rho \vdash n$$
+brings to the screen the value of the characteristic $\chi_\rho^\lambda$
+of ${\cal S}_n$.
+\item{9.} A person wishes to be able to form the product of
+two $S-$functions $\lambda$ and $\mu$ using the Littlewood-Richardson rule
+retaining only terms whose first part is $\leq n$. Show that the command
+sequence
+$$\hbox{\bf conj\ len\ n\ conj\ o}\ \lambda,\mu$$
+will achieve the desired result.
+\item{10.} Repeat (9.) for the combination of $Q-$functions.
+
+
+\vskip5mm
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip4cm&\vtop{\parindent=0pt \hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl --- and many a man lives a long life through, thinking he believes
+certain universally received and well established things and yet never suspects
+that if he were confronted by those things once, he would discover he did
+not really believe them before, but only thought he believed them}\cr
+&{\rm --- Mark Twain,} {\it Roughing it, 1872}\cr}
+\tabskip=0pt
+\vfill\eject
+
+
+
+
+
+

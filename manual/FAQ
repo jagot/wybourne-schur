@@ -1,0 +1,7 @@
+1° How to add a new command in SCHUR ?
+
+We plan to make it easier in the future but for the moment you need
+- create an help file (the syntax is quite simple) 
+- add lines in s8.c to make SCHUR know what is the full name of the command to find the help file
+- add lines in ... (getsfn() (g.c) for sfn mode) to check input and call your function
+- if there is examples in your help file, they may be checked (see Makefile.am in test directory)

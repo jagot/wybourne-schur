@@ -1,0 +1,77 @@
+%define name schur
+%define version @VERSION@
+
+Summary: An interactive prog. for calculating properties of Lie groups and symmetric functions
+Name: %{name}
+Version: %{version}
+Release: 1
+Source: http://sourceforge.net/projects/schur/%{name}-%{version}.tar.gz
+Vendor: Franck Butelle & Frédéric Toumazet - LIPN - Universite Paris 13
+Packager: Franck Butelle <Franck.Butelle@lipn.fr>
+URL: http://www-lipn.univ-paris13.fr/schur
+License: GPLv2+
+Group: Sciences/Other
+BuildRoot:      %{_tmppath}/%{name}-%{version}
+BuildRequires: readline-devel flex
+
+%description
+Schur is a stand alone C program for interactively calculating
+properties of Lie groups and symmetric functions. Schur has been designed
+to answer questions of relevance to a wide range of problems of special
+interest to chemists, mathematicians and physicists - particularly for
+persons who need specific knowledge relating to some aspect of Lie groups
+or symmetric functions and yet do not wish to be encumbered with complex
+algorithms. The objective of Schur is to supply results with the complexity
+of the algorithms hidden from view so that the user can effectively use
+Schur as a scratch pad, obtaining a result and then using that result to
+derive new results in a fully interactive manner. Schur can be used as a
+tool for calculating branching rules, Kronecker products, Casimir invariants,
+dimensions, plethysms, S-function operations, Young diagrams and their hook
+lengths etc.
+
+%prep
+%setup -q
+
+%build
+%configure
+%make
+
+%install
+rm -rf $RPM_BUILD_ROOT
+%makeinstall
+
+%clean
+rm -rf $RPM_BUILD_ROOT
+
+%files
+%defattr(-,root,root)
+%doc AUTHORS ChangeLog COPYING NEWS README TODO readme.html
+%doc readme_files
+%doc manual/schur_manual.pdf
+%{_bindir}/*
+%{_datadir}/%{name}/dat
+%{_datadir}/%{name}/help
+%{_mandir}/man1/schur.1*
+
+
+%changelog
+  * Sat Jan 12 2012 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+	- version 6.08 (some more bug corrections)
+  * Sun Feb 12 2012 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+	- version 6.07 (some bug corrections, 64 bits version)
+  * Sun Jun 22 2008 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+	- change official source to sourceforge, bug corrections
+  * Fri Apr 30 2006 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+	- manual.pdf -> schur_manual.pdf
+  * Fri Apr 10 2006 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+	- manual.ps -> manual.pdf
+  * Fri Feb 10 2006 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+  	- readline5 corrected in readline
+  * Wed Jan 25 2006 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+  	- add readline5 instead of readline4
+  * Wed Jan 24 2006 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+  	- add Requires...
+  * Sat Jan 14 2006 F. BUTELLE <Franck.Butelle@lipn.univ-paris13.fr>
+	 - First draft of the spec file
+
+

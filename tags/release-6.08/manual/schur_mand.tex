@@ -1,0 +1,135 @@
+\chapter[PRODUCING \TeX\ TABLES]{
+{\titlefont
+\centerline{PRODUCING}
+\centerline{\TeX}
+\centerline{TABLES}
+}}
+
+%
+\section{Introduction}
+
+\noindent In many cases the output from Schur is quite voluminous and without
+appropriate procedures the production of tabular information can be a very
+tedious process requiring much editing of saved logfiles. However SCHUR can
+produce tabular output that can almost immediately compiled for printing as
+a \TeX\ file. This is accomplished by issuing the following commands:-
+
+\section{{\bf Sb\_T}exOutput}
+\halign to\hsize{#\hfil&#\hfil&\vtop{\parindent=0pt\hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&\F&{\bf Sb\_T} TRUE:FALSE\cr
+&\M&DPM, REP, SFN\cr
+&\D&Setting {\bf Sb\_T} TRUE forces  output from all modes to be in \TeX\
+format. The default is {\bf Sb\_T} FALSE which gives normal output.\cr}
+
+{\bf Col}umns
+\halign to\hsize{#\hfil&#\hfil&\vtop{\parindent=0pt\hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&\F&{\bf Col}umns INTEGER\cr
+&\M&DPM, REP, SFN\cr
+&\D&{\bf Col}umns  allows the user to determine the number of columns in which to
+tabulate information. The default value is 5. The choice of INTEGER depends
+on the multiplicities and width of partitions involved. \cr}
+
+{\bf Lines}
+\halign to\hsize{#\hfil&#\hfil&\vtop{\parindent=0pt\hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&\F&{\bf Lines} INTEGER\cr
+&\M&DPM, REP, SFN\cr
+&\D&{\bf Lines}  allows the user to determine the number of lines to be placed on
+a given page. The default value is 50. Every INTEGER lines printed leaves two
+blank lines.\cr}
+
+\section{ Making a \TeX\ table}
+
+\noindent To produce a \TeX\ file the user first sets SCHUR for producing
+\TeX\ output by issuing the command {\bf Sb\_T}ex TRUE and then, if desired,
+uses the commands {\bf Col}umns  and {\bf Lines} to set the number of columns
+and lines per page. All commands will now automatically produce \TeX\
+output. This output may be collected into a {\bf Log}file as discussed on
+page 153. A text editor can then be used to remove any extraneous information
+and to add any desired textual information. Any page of the \TeX\ output
+can now be converted into a \TeX\ box for printing by attaching, for example,
+the line
+
+%\noindent\verb|\|setbox1 = \verb|\|hbox$\{$\verb|\|vbox$\{$\verb|\|settabs3\verb|\|columns
+
+\noindent to the start of the \TeX\ page and at the bottom of the page the
+lines
+
+\noindent$\}\}$
+
+\noindent\verb|$$\|box1\verb|$$|
+
+
+\noindent where it has been assumed the user has set the number of columns at
+3.
+
+\noindent As an example consider the following logfile created in SCHUR
+
+\begin{verbatim}
+DP>
+->sb_tex true
+DP>
+->columns3
+DP>
+->gr u4
+Group is U(4)
+DP>
+->p[321],[321]
+\+$\{642\}$&$ + \ \{641^2\}$&$ + \ \{63^2\}$\cr
+\+$ + \ 2\{6321\}$&$ + \ \{62^3\}$&$ + \ \{5^22\}$\cr
+\+$ + \ \{5^21^2\}$&$ + \ 2\{543\}$&$ + \ 4\{5421\}$\cr
+\+$ + \ 3\{53^21\}$&$ + \ 3\{532^2\}$&$ + \ \{4^3\}$\cr
+\+$ + \ 3\{4^231\}$&$ + \ 2\{4^22^2\}$&$ + \ 3\{43^22\}$\cr
+\+$ + \ \{3^4\}$\cr
+DP>
+->end
+\end{verbatim}
+
+\noindent Using a text editor we can produce a  \TeX box as
+\begin{verbatim}
+\setbox1 = \hbox{\vbox{\settabs3\columns
+\+$\{642\}$&$ + \ \{641^2\}$&$ + \ \{63^2\}$\cr
+\+$ + \ 2\{6321\}$&$ + \ \{62^3\}$&$ + \ \{5^22\}$\cr
+\+$ + \ \{5^21^2\}$&$ + \ 2\{543\}$&$ + \ 4\{5421\}$\cr
+\+$ + \ 3\{53^21\}$&$ + \ 3\{532^2\}$&$ + \ \{4^3\}$\cr
+\+$ + \ 3\{4^231\}$&$ + \ 2\{4^22^2\}$&$ + \ 3\{43^22\}$\cr
+\+$ + \ \{3^4\}$\cr
+\end{verbatim}
+
+Which when \TeX compiled yields
+
+\begin{tabular}{ccc}
+$\{642\}$&$ + \ \{641^2\}$&$ + \ \{63^2\}$\cr
+$ + \ 2\{6321\}$&$ + \ \{62^3\}$&$ + \ \{5^22\}$\cr
+$ + \ \{5^21^2\}$&$ + \ 2\{543\}$&$ + \ 4\{5421\}$\cr
+$ + \ 3\{53^21\}$&$ + \ 3\{532^2\}$&$ + \ \{4^3\}$\cr
+$ + \ 3\{4^231\}$&$ + \ 2\{4^22^2\}$&$ + \ 3\{43^22\}$\cr
+$ + \ \{3^4\}$\cr
+\end{tabular}
+
+\vskip5mm
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip4cm&\vtop{\parindent=0pt \hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl I prefer the open landscape under a clear sky with its depth of
+perspective, where the wealth of sharply defined nearby details gradually
+fades away towards the horizon.}\cr
+&\rm --- H. Weyl, Classical Groups 1938\cr}
+\tabskip=0em
+
+%------------------------------------------------------------------
+\chapter[INDEX]{\titlefont
+\centerline{INDEX}
+\centerline{to}
+\centerline{the}
+\centerline{SCHUR}
+\centerline{user's}
+\centerline{Manual}}
+
+
+
+
+
+

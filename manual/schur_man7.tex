@@ -1,0 +1,949 @@
+\chapter[Advanced Tutorials]{
+{\titlefont
+\centerline{Advanced Tutorials}
+\centerline{in}
+\centerline{using}
+\centerline{SCHUR}
+}}
+
+\section{Introduction}
+
+\noindent It is the purpose of this chapter to introduce the user to the
+task of writing user defined functions and using the command {\bf Rule}.
+These two tutorials are at a more advanced level and assume that the user
+has already worked through the earlier tutorials gaining some familiarity
+with most of the available commands. A number of technical points will
+arise which assume the user is familiar with much of the material in
+chapters
+Two and Three. In the first tutorial the writing of relatively simple
+user defined functions is considered. The second tutorial is at a still
+more
+advanced level leading into research applications. For some of these
+applications the user may wish to consult the reading list in Chapter
+Eight.
+
+\section{Advanced Tutorial 1 : Writing User Defined Functions}
+
+\noindent The objective of writing user defined functions is to be able to
+create sequences of commands that can be encaspulated into a single
+function
+which maybe repeatedly called upon to carry out the same sequences of
+commands.
+In the early stages the user will want the function to write to screen
+every
+line of output and make frequent dimensional checks until fully convinced
+that the function fulfils its tasks correctly. At that stage the output can
+be restricted to final results and some of the checking procedures removed.
+
+While it is entirely possible to write functions using the \SCHUR\ command
+{\bf SetF}nVar it is usually preferable to use a text
+editor to write the function line-by-line and then read it into \SCHUR\
+using the command {\bf ReadF}nFromDisk.
+
+As a first exercise let us write a simple function that reads in two
+lists of $S-$functions forms their outer product, writes out the number
+distinct partitions and the sum of the multiplicities as well as the
+resultant list of $S-$functions.
+
+Our objective can be attained by writing the following function:-
+
+\begin{myverbatim}
+rem This forms outer products of S-functions
+sfn
+sup false
+enter sv1
+enter sv2
+o sv1,sv2
+countt last
+countc last
+stop
+\end{myverbatim}
+
+\noindent We shall assume you have saved this function to your \SCHUR\
+directory
+with the filename `test.fn'. This function deserves a line-by-line comment.
+The first line is
+a remark that will not appear in the output. The second
+line ``sfn'' puts \SCHUR\ into the SFNmode. The command ``sup false''
+ensures that every line of output will go to the screen. The next two lines
+will lead to \SCHUR\ instructing the user to enter two lists of
+$S-$functions.
+The next line ``o sv1,sv2'' combines the two lists using the
+Littlewood-Richardson rule. The next line counts the number of distinct
+terms or partitions
+while the pentultimate line reports the sum of the coefficients or
+multiplicities. The final line ``stop''
+(with a \CR\ ) marks the end of the function. The function is loaded in the
+DPMode by issuing the command ``readf1'test.fn' ''. Notice the single
+quotes
+about the filename. Failure to include them will result in an error
+message.
+We have designated that this function be loaded as function 1. Let us now
+see the function in use:
+
+\begin{myverbatim}
+DP>
+readf1'test.fn'
+=-
+=-
+=-
+=-
+=-
+=-
+=-
+=-
+=-
+
+DP>
+wrfn1
+rem This forms outer products of S-functions
+sfn
+sup false
+enter sv1
+enter sv2
+o sv1,sv2
+countt last
+countm last
+DP>
+\end{myverbatim}
+
+\noindent Having read the function in we can inspect it in the DPMode at
+anytime by issuing the command ``wrfn1''. To run the function we simply
+enter the command ``fn1'' and then respond to \SCHUR's requests as shown
+on the next page.
+
+\begin{myverbatim}
+DP>
+fn1
+Schur Function Mode
+
+enter sv1
+21
+
+enter sv2
+31
+   {52} + {51^2 } + {43} + 2{421} + {41^3 } + {3^2 1}
+ + {32^2 } + {321^2 }
+
+TermSum  = 8
+CoeffSum = 9
+SFN>
+\end{myverbatim}
+
+\noindent Note that after finishing its task \SCHUR\ has remained in the
+SFNmode. We could have made \SCHUR\ return to the DPMode by putting the
+command ``exit'' as the pentultimate line in the function. However if we
+wish to use the function repeatedly we may as well stay in the SFNmode as
+the function can be accessed directly within the SFNmode as seen in the
+following:
+
+\begin{myverbatim}
+SFN>
+fn1
+
+enter sv1
+2+1
+
+enter sv2
+2+3
+  {5} + {41} + 2{4} + {32} + 2{31} + {3} + {2^2 } + {21}
+
+TermSum  = 8
+CoeffSum = 10
+SFN>
+\end{myverbatim}
+
+As a second exercise suppose we wished to construct a table of
+$O_6 \rightarrow S_6$ branching rules, obtaining the dimension of
+the inputted $O_6$ \irrep\ and with the output in \TeX. We could
+construct a function `o6s6.fn` of the form:-
+
+\begin{myverbatim}
+gr o6
+sb_tex true
+enter rv1
+sup false
+dim[rv1]
+br18,6gr1[rv1]
+dim last
+sb_tex false
+stop
+\end{myverbatim}
+
+\noindent Note that before ending the function we restore sb\_tex to its
+default setting.
+The entry of the \irrep\ has been given appropriate to the
+REPmode even though all the action is taking place in the DPMode. The rvar
+is encased in square brackets. If we load this new function as fn1 it will
+overwrite the earlier fn1 otherwise we may load it as say fn2 and we may
+then access either fn1 or fn2. We shall choose to load it as fn2 and run it
+as follows:-
+
+\begin{myverbatim}
+DP>
+readf2'o6s6.fn'
+=-
+=-
+=-
+=-
+=-
+=-
+=-
+=-
+DP>
+fn2
+Group is O(6)
+enter rv1
+21
+Dimension = 64
+Group is S(6)
+      2\{51\} + 2\{42\} + 2\{41^2 \} + \{321\}
+Dimension = 64
+DP>
+fn2
+Group is O(6)
+enter rv1
+s21
+Dimension = 280
+Group is S(6)
+  2\{\Delta;21\}_+ + 2\{\Delta;21\}_- + 8\{\Delta;2\}
+  + 6\{\Delta;1\} + \{\Delta;0\}_+ + \{\Delta;0\}_-
+Dimension = 280
+\end{myverbatim}
+
+
+As a third example we consider the use of the reduced notation introduced
+in~\S\ref{section:ReducedInnerProduct}
+for giving an $n-$independent treatment of the
+$O_n \downarrow S_n$
+branching rules for tensor type representations $[\lambda]$ of $O_n$. Salam
+and Wybourne ({\sl J. Phys. A:Math. Gen. \bf 22} ,3771 (1989) ) have shown
+that the branching rule
+can be succintly written as
+\begin{equation}
+[\lambda] \downarrow <1> \otimes \{\lambda/G\}\label{eq:6.1}
+\end{equation}
+where we note the skew operation with the $S-$function series $G$ described
+in~\S\ref{section:SFunctionSeries}
+and the use of the inner plethysm operation described
+in~\S\ref{section:InnerPlethysm}.
+We propose to write a function acting in the SFNmode that inputs a
+$\lambda$
+as an svar and outputs a list of $S_n$ \irreps\ in reduced notation. This
+can be accomplished by the following function:-
+
+\begin{myverbatim}
+sfn
+enter sv1
+i_pl sk sv1,g
+stop
+\end{myverbatim}
+
+Notice how the two operations `sk' and `i\_pl' have been combined into
+a one line statement. Let us run the function for $\lambda = 321$.
+
+\begin{myverbatim}
+DP>
+fn1
+Schur Function Mode
+enter sv1
+321
+      <41> + 2<4> + <321> + 3<32> + 3<31^2 > + 9<31> + 6<3>
+       + 3<2^2 1> + 7<2^2 > + <21^3 > + 9<21^2 > + 15<21>
+       + 6<2> + 2<1^4 > + 6<1^3 > + 6<1^2 > + 2<1>
+SFN>
+\end{myverbatim}
+
+For an application of this function to the nuclear symplectic shell model
+see:
+\begin{itemize}
+\item B. G. Wybourne, {\sl The representation space of the nuclear
+symplectic
+$Sp(6,R)$ shell model}, J. Phys. A: Math. Gen. {\bf 25} 4389-98 (1992).
+\end{itemize}
+
+The above function is quite general, making no reference to a particular
+value
+of $n$. Had we wanted results for a specific value of $n$ we could have
+followed the function with the command ``{\bf Make}WtOfSfnToN'' indicating
+the value of the integer $n$.
+
+As the fourth example we consider the writing of a function to evaluate
+signed
+sequences for the groups $O_N$ and $Sp_{2k}$. In practical applications
+it is
+sometimes necessary to determine what sequence of non-standard labels will,
+upon application of the appropriate modification rules yield a given
+standard
+$[\lambda]$ or $[\lambda]^*$ of $O_N$ or $<\lambda>$ of $Sp_{2k}$.
+(See, for example, D. J. Rowe, B. G. Wybourne and P. H. Butler,
+{\sl Unitary
+representations, branching rules and matrix elements for the non-compact
+symplectic groups} J. Phys. A: Math. Gen. {\bf 18} 939--953 (1985).)
+For the group $O_{2k}$ the modification rules can be written in the form
+\begin{eqnarray}
+{[}\lambda_1 \lambda_2\ldots\lambda_k(C^o) ] & = & 
+{[}\lambda_1 \lambda_2\ldots\lambda_k ]^* \label{eq:6.2a}\\
+{[}\lambda_1 \lambda_2\ldots\lambda_k(C^e) ] & = & 
+{[}\lambda_1 \lambda_2\ldots\lambda_k ]\label{eq:6.2b}
+\end{eqnarray}
+with all other partitions having more than $k$ parts vanishing.
+The series $C^o$ and $C^e$ are restricted to members of the $C$ series
+with $C^o$ containing only
+partitions of {\it odd} Frobenius rank and $C^e$ of {\it even} rank.
+
+The corresponding rules for $O_{2k+1}$ are
+\begin{eqnarray}
+{[}\lambda_1\lambda_2\ldots\lambda_k(G^o)]&
+= &[\lambda_1\lambda_2\ldots\lambda_k]^*\label{eq:6.3a}\\
+{[}\lambda_1\lambda_2\ldots\lambda_k(G^e)]&
+= &[\lambda_1\lambda_2\ldots\lambda_k]\label{eq:6.3b}
+\end{eqnarray}
+with all other partitions having more than $k$ parts vanishing.
+The series $G^o$ and $G^e$ are restricted to members of the $G$ series
+parts with $G^o$ containing only
+partitions of {\it odd} weight and $G^e$ of {\it even} weight.
+
+For the symplectic group $Sp_{2k}$ the rule is
+\begin{eqnarray}
+<\lambda_1\lambda_2\ldots\lambda_k(A)>
+&= &<\lambda_1\lambda_2\ldots\lambda_k>\label{eq:6.4}
+\end{eqnarray}
+
+with all other partitions having more than $k$ parts vanishing and here
+the $A$ series is used. This last case is the simplest and exposes most of
+the essential features that will arise in writing functions for the other
+signed sequences.
+
+It is crucially important to note that in Eq.~\ref{eq:6.3a}, 
+\ref{eq:6.3b} and~\ref{eq:6.4} the
+partitions $(\lambda)$ may have fewer than $k$ vanishing parts and hence
+may involve the trailing zeroes referred to in Chapter One.
+
+Since we are dealing with a single group that will stay constant we should
+work in the REPmode. This will be done by making the first line of our
+function the command `rep'. The second line must set the group which we
+will
+here choose as `gr sp10'. For reasons that will shortly become apparent, we
+will enter the standard tensor \irrep\ as an svar and hence will write the
+third line as `enter svar 1'. So as to initially see every line of output
+let us make the fourth line `sup false'. That completes the preamble.
+
+The next step is to generate the terms in the appropriate series up to a
+prescribed cutoff in the weight and length of the partitions. This maybe
+done
+by use of the two commands `{\bf Len}gth' and `{\bf Ser}iesToIntWt' . For
+example we might use
+the command sequence `len10 ser20,a' which would generate all the terms
+of the $A-$series up to weight 20 and length 10. These must then have the
+partition $(\lambda)$ {\bf INS}erted in front of them as in Eq.~\ref{eq:6.4}. If
+$\ell_\lambda < k$ then there will be trailing zeroes.
+ This problem can be overcome if before issuing the {\bf INS}ert
+command we {\bf AT}tach the partition $(1^k)$ to `svar1'. This will ensure
+there are no trailing zeros and later we can remove the partition $(1^k)$
+using the command {\bf rm\_P}artitionFromSfn. Thus we have for $Sp_{10}$ the
+command sequence
+$$\hbox{ins at svar1 1\myhat 5 len10ser20,a}$$
+We can now safely remove the partition $1^5$ which will result in a
+list of non-standard $S-$functions which must be made standard by use of
+the command {\bf std} resulting in a list of now standard $S-$functions which
+must be converted into \irreps\ using the {\bf conv\_s} command.
+Thus we could accomplish all of this paragraph by issuing the single command sequence
+$$\hbox{conv\_s std rm\_p1\myhat 5  ins at svar1 1\myhat 5 len10 ser 20,a}$$
+We can check the result by applying the modification rules to the output
+by again using the command {\bf std} and
+we should obtain the inputted \irrep\ with a multiplicity equal to the
+number of terms in the outputted signed sequence.
+
+Thus the final function could be written as:-
+
+\begin{myverbatim}
+rep
+gr sp10
+enter sv1
+sup false
+conv_s std rm_p1^5 ins at svar1 1^5 len10 ser20,a
+std last
+stop
+\end{myverbatim}
+
+Running this function leads to the output:-
+
+\begin{myverbatim}
+DP>
+fn1
+REP mode
+Group is Sp(10)
+enter sv1
+1
+   <421^13 > - <321^12 > + <2^2 1^11 > - <1^11 > + <1>
+
+   5<1>
+REP>
+\end{myverbatim}
+
+The above example illustrates the way in which quite complex sets of
+commands can be written as a single sequence. By now the user should be
+able to write simple functions with some facility and should be able to
+write functions for each of Eq.~\ref{eq:6.2a} -- Eq.~\ref{eq:6.3b}. (You will need
+to use commands such as {\bf Rm\_EvenR}kSfnsOnly.). See also {\bf SIGNSEQ}uence.
+
+\section{Advanced Tutorial 2 : Using the Rule Command}
+
+\noindent So far all the functions we have written involved the setting of,
+at most, a single group. There are many cases where we might wish to
+consider
+direct product groups or to evaluate quite complex expressions say for
+example
+$$[\lambda] \rightarrow \sum_\zeta <\{\{\lambda/C\}\circ \zeta\}/B> \times
+<\zeta/B>\label{eq:6.5}$$
+which is the  $O_{4mn}\rightarrow Sp_{2m} \times Sp_{2n}$ branching rule
+for
+tensor \irreps. As we shall see shortly such expressions can be evaluated
+readily using the {\bf Rule} command.
+To start with using {\bf Rule} let us consider the formula for evaluating
+the Kronecker product of two \irreps\ of $Sp_{2k}$
+$$<\lambda> \times <\mu> = \sum_\zeta <\lambda/\zeta\cdot \mu/\zeta>
+\label{eq:6.6}$$
+where the $\cdot$ signifies outer $S-$function multiplication and we have
+to sum over all $S-$functions $\zeta$ that will simultaneously skew with
+both $\lambda$ and $\mu$. We can anticipate that the outer $S-$function
+multiplication will be accomplished by the command {\bf Cont}ract which
+will change the number of groups set. This suggests we should start by
+setting
+two identical symplectic groups. A possible function could read:-
+
+\begin{myverbatim}
+enter group sp(n)*sp(n)
+enter rv1
+enter rv2
+dim[rv1*rv2]
+sup false
+rule[rv1*rv2]sum sk1sk2
+cont1,2 o last
+std last
+dim last
+stop
+\end{myverbatim}
+
+Study each line carefully and see if you can determine its action. Note
+that
+the function runs in the DPmode and $\lambda$ and $\mu$ are entered as
+rv1 and
+rv2 and then the dimension of their product calculated for checking
+purposes.
+The summation with respect to $\zeta$ is done using {\bf Rule} with the 1
+and 2
+referring to the \irreps\ of groups 1 and 2. {\bf Cont}ract is used after
+{\bf Rule} to
+evaluate the outer $S-$function products. At that stage we cannot gaurantee
+that all of the resulting partitions will correspond to standard labelled
+\irreps\ of $Sp_{2k}$ and hence we should apply {\bf std} to the output.
+Finally
+we should make a dimensional check of the result. Now run the function:-
+
+\begin{myverbatim}
+fn1
+enter group sp(n)*sp(n)
+2sp6sp6
+Groups are   Sp(6) * Sp(6)
+enter rv1
+21
+enter rv2
+31
+Dimension = 12096
+ <21><31> + <2><3> + <2><21> + <1^2 ><3> + <1^2 ><21>
+  + 2<1><2> + <1><1^2 > + <0><1>
+Group is Sp(6)
+  <52> + <51^2 > + <5> + <43> + 2<421> + <41^3 > + 3<41>
+ + <3^2 1> + <32^2 > + <321^2 > + 3<32> + 3<31^2 > + 2<3>
+ + 2<2^2 1> + <21^3 > + 3<21> + <1^3 > + <1>
+
+  <52> + <51^2 > + <5> + <43> + 2<421> + 3<41> + <3^2 1>
+ + <32^2 > + 3<32> + 3<31^2 > + 2<3> + 2<2^2 1> + 3<21>
+ + <1^3 > + <1>
+Dimension = 12096
+DP>
+\end{myverbatim}
+
+Notice that in replying to the request to `enter group sp(n)*sp(n)' the
+reply includes the number of groups but {\it not} the prefix {\bf gr}oup.
+The first lot of output has given the
+result of the skew operations while the second lot of output has come
+from the contraction with the consequential reduction in the number of
+groups
+set. The action of the {\bf std} command has modified the non-standard
+\irreps\ involving partitions into more than three parts.
+
+Let us return to the evaluation of Eq.~\ref{eq:6.5}. To begin we need to set
+the initial group $O_{4mn}$ and then enter the desired \irrep\ as an rvar.
+We should then compute its dimension for checking purposes. We are now
+finished with the group $O_{4mn}$ and must change the group setting to
+$Sp_{2m} \times Sp_{2n}$. We now have set the direct product of two groups
+and our starting \irrep\ will be of the form $[rv1 * 0]$. The first
+task
+is to skew rv1 with the $C-$series. This can be done by the Rule
+command `rule [rv1*0] sk1 with c'. This gives a number of \irreps\ of
+$Sp_{2m} \times Sp_{2n}$ which may be referred to as `last'. We need
+to sum over all $S-$functions $\zeta$ that can form an inner product with
+the terms in $\{\lambda/C\}$ and at the same time associate the same value
+of $\zeta$ with the second group, $Sp_{2n}$. This may be accomplished by
+the Rule command `rule last sum i1 eq2'. At this stage we have calculated the
+terms in
+$$\sum_{\zeta}<\{\{\lambda/C\}\circ \zeta\}> \times<\zeta>\label{eq:6.7}$$
+It remains now only to skew the \irreps\ of each group separately with the
+compatible members of the $B-$series and then to modify the resulting list
+of \irreps\ of $Sp_{2m} \times Sp_{2n}$ and make a dimensional check. All
+the above can be encaspulated in the function given below:-
+
+\begin{myverbatim}
+enter group o4mn
+enter rv1
+dim[rv1]
+enter group sp2m*sp2n
+rule[rv1*0]sk1with c
+rule last sum i1eq2
+rule last sk1with b
+rule last sk2with b
+sup false
+std last
+dim last
+stop
+\end{myverbatim}
+
+Notice where we have inserted the `sup false' command. We have agreed
+to
+suppress all output bar that of the last two commands. Had we omitted it
+the only output would be that of the last commmand. Had we
+placed
+`sup false' after the third line all the intermediate steps of the
+calculation would have been sent to the screen. Let us now run the
+function:-
+
+\begin{myverbatim}
+fn1
+enter group o4mn
+o32
+Group is O(32)
+enter rv1
+21
+Dimension = 10880
+enter group sp2m*sp2n
+2sp8sp4
+Groups are   Sp(8) * Sp(4)
+    <3><21> + <3><1> + <21><3> + <21><21> + 2<21><1>
+    + <1^3 ><21> + <1^3 ><1> + <1><3> + 2<1><21> + 2<1><1>
+Dimension = 10880
+DP>
+\end{myverbatim}
+
+Notice the function was written so that we could choose the groups
+$O_{4mn}$
+and $Sp_{2m} * Sp_{2n}$. Had we wished to obtain results for many different
+\irreps\ for say $O_{32} \rightarrow Sp_8 \times Sp_4$ then we might have
+written the function as:-
+
+\begin{myverbatim}
+group o32
+enter rv1
+dim[rv1]
+group2sp8sp4
+rule[rv1*0]sk1with c
+rule last sum i1eq2
+rule last sk1with b
+rule last sk2with b
+sup false
+std last
+dim last
+stop
+\end{myverbatim}
+
+\noindent As a further example of writing functions, this time using both
+{\bf Rule} and {\bf Cont}ract, let us consider writing a function to
+evaluate the branching rule $SO_7 \downarrow SU_2\times SU_2 \times SU_2$
+first for tensor \irreps\ $[\lambda]$ and then for spin \irreps\
+$[s;\lambda]$. We first note that the vector \irrep\ $[1]$ decomposes as
+$$[1] \downarrow \{1\}\{1\}\{0\} + \{0\}\{0\}\{2\}$$
+An arbitrary tensor \irrep\ $[\lambda]$ of $SO_7$ decomposes as
+$$[\lambda] \downarrow \sum_{\rho,\tau} \{\lambda/C\rho\}\circ\{\tau\}\cdot
+\{\tau\}\cdot\{2\}\otimes\{\rho\}\label{eq:6.8}$$
+The above result follows from using Eqs.~\ref{eq:2.34a}--\ref{eq:2.34f} to evaluate the plethysm
+$$(\{1\}\{1\}\{0\} + \{0\}\{0\}\{2\}) \otimes [\lambda]$$
+and making the observation that under $SO_7 \uparrow SU_7$
+$$[\lambda] \uparrow \{\lambda/C\}$$
+We note from Eq.~\ref{eq:6.8} that the operations skew, inner and plethysm must be
+used as well as the modification rules for $SU_2$. The following function
+may be constructed to do the job:-
+
+\begin{myverbatim}
+gr so7
+enter rv1
+dim[rv1]
+gr4su2su2su2su2
+rule[rv1*0*2*0]sk1 with C
+rule last sum sk1 eq4
+cont3,4 pl last
+std_o gr3,last
+rule last sum i1eq2
+std last
+sup false
+last
+dim last
+stop
+\end{myverbatim}
+
+\noindent This function deserves close attention as it illustrates a number
+of new features. First note that 4 $SU_2$ groups have been set, this is so
+that we can perform the necessary plethysm and then contract the last two
+$SU_2$ groups to a single $SU_2$ group. Second note the use of the
+operation
+{\bf Eq}ual and {\bf SUM} being used together. Third note that after
+performing the contraction the resulting $SU_2$ \irreps\ have been modified
+using {\bf std\_o}. This has been done to reduce the number of intermediate
+terms and hence memory requirements. The modification could have been left
+to the end using {\bf std} but larger examples will readily exhaust the
+available heap space. The reduction in the number of intermediate terms
+can be seen by moving the command 'supoutpt false' to just below the fourth
+line and entering rv1 as '221' and then repeating the example with the
+command
+line 'std\_o gr3,last'.
+
+To obtain the corresponding result for the spin \irreps\ $[\Delta;\lambda]$
+of $SO_7$ we first note that
+$$[\Delta;\lambda] = \Delta\cdot[\lambda/P] = \Delta\cdot\{\lambda/PC\}
+= \Delta\cdot\{\lambda/E\}\label{eq:6.9}$$
+and that under $SO_7 \downarrow SU_2\times SU_2 \times SU_2$
+$$\Delta \downarrow \{0\}\{1\}\{1\} + \{0\}\{0\}\{2\}\label{eq:6.10}$$
+Noting Eq.~\ref{eq:6.8} we then obtain the branching rule
+$$[\Delta;\lambda]\downarrow \Delta\cdot
+\sum_{\rho,\tau} \{\lambda/E\rho\}\circ\{\tau\}\cdot
+\{\tau\}\cdot\{2\}\otimes\{\rho\}\label{eq:6.11}$$
+leading us to write the function as
+
+\begin{myverbatim}
+gr so7
+enter rv1
+dim[rv1]
+setr1ch_s rv1
+gr4su2su2su2su2
+rule[rv1*0*2*0]sk1 with e
+rule last sum sk1eq4
+cont3,4,pl,last
+std_o gr3,last
+rule last sum i1eq2
+std last
+p last,[0*1*1]+[1*0*1]
+sup false
+last
+dim last
+stop
+\end{myverbatim}
+
+\noindent In this case rv1 is entered as a spin \irrep\ and its dimension
+determined. The command line 'setr1ch\_s rv1' removes the spin index and
+the
+function follows closely the previous case, apart from changing the skew
+series
+from C to E. Finally the whole result is multiplied by the result of
+Eq.~\ref{eq:6.10}.
+
+\section{\texorpdfstring{The $U_1$ trick in \SCHUR}{The U1 trick in SCHUR}}
+
+\noindent The unitary group in one dimension has one dimensional \irreps\ .
+Kronecker multiplication is accomplished by simple addition of the
+\irrep\ labels. This simple observation allows the \SCHUR\ user to employ
+a simple  trick to get information that might be thought to be outside the
+scope of \SCHUR. We illustrate this by an application to the calculation
+of the characters of the Hecke algebras $H_n(q)$ of type $A_{n-1}$ as
+outlined by King and Wybourne ({\sl J. Phys. A: Math.Gen.
+\bf23} L1193--l1197 (1990). Basically they give a generalised power sum expansion
+$$p_r(q;\hbox{t}) = \sum_{{a,b = 0}\atop{a+b+1=r}}^{r-1} (-1)^b q^a
+s_{(a+1,1^b)}(\hbox{t})\label{eq:6.12}$$
+where $q$ is an
+arbitrary but fixed complex parameter, {\bf t} $= (t_1,t_2,\ldots)$
+an arbitrary
+set of indeterminates and the $S-$functions $s_\lambda$ are all
+single hooks. For $\rho = (\rho_1,\rho_2,\ldots)$ they let
+$$p_\rho(q;\hbox{\bf t}) =
+p_{\rho_1}(q;\hbox{\bf t}),p_{\rho_2}(q;\hbox{\bf t}),
+\ldots\label{eq:6.13}$$
+and establish the relationship
+$$p_\rho(q;\hbox{\bf t}) = \sum_\lambda \chi_\rho^\lambda(q) s_\lambda
+(\hbox{\bf t})\label{eq:6.14}$$
+where the $\chi_\rho^\lambda(q)$ are characters of $H_n(q)$ for the
+representation
+$\pi_\lambda$ for the conjugacy class $\rho$.
+
+As an example, consider the case of calculating the characters
+$\chi_\rho^\lambda(q)$
+for the conjugacy class $(321)$ for $H_6(q)$. We have from Eq.~\ref{eq:6.12} that
+\begin{eqnarray}
+p_3(q)& =& q^2s_3 - q s_{21} + s_{1^3}\nonumber\\
+             p_2(q)& =& q s_2 - s_{1^2}\nonumber\\
+             p_1(q)& =& s_1\label{eq:6.15}
+\end{eqnarray}
+where for
+typographical convenience we have suppressed the variables {\bf t}.
+It follows from Eq.~\ref{eq:6.13} that
+$$p_{(321)}(q) =
+(q^2s_3 - q s_{21} + s_{1^3})(q s_2 - s_{1^2})s_1\label{eq:6.16}$$
+Thus to calculate the desired characters we need to multiply out the
+right-hand-side
+of Eq.~\ref{eq:6.16} and then gather together the polynomials in $q$ associated
+with each $s_\lambda$. This may be done in \SCHUR\ as follows.
+\begin{enumerate}
+\item Set the groups in the DPMode as $U_6 \times U_1$.
+\item Set three variables var1, var2, and var3 for the three terms in
+Eq.~\ref{eq:6.15} with the $S-$function as an \irrep\ of $U_6$ and its associated
+$q$ exponent as the $U_1$ \irrep.
+\item Now multiply the
+three vars together using the command 'p var1,p var2,var3'.
+\item Each \irrep\ $\{a\}$ of $U_1$ is associated with a $q$ exponent
+$a$.
+\end{enumerate}
+
+The whole procedure can be viewed as:-
+
+\begin{myverbatim}
+DP>
+group 2 u6u1
+Groups are   U(6) * U(1)
+DP>
+setvp1[3*2]-[21*1]+[1^3*0]
+DP>
+setvp2[2*1]-[1^2*0]
+DP>
+setvp3[1*0]
+DP>
+p var1,p var2,var3
+      {6}{3} + 2{51}{3} - 2{51}{2} + 2{42}{3} - 3{42}{2}
+       + {42}{1} + {41^2 }{3} - 4{41^2 }{2} + 2{41^2 }{1}
+       + {3^2 }{3} - {3^2 }{2} + {3^2 }{1} + {321}{3}
+       - 4{321}{2} + 4{321}{1} - {321}{0} - 2{31^3 }{2}
+       + 4{31^3 }{1} - {31^3 }{0} - {2^3 }{2} + {2^3 }{1}
+       - {2^3 }{0} - {2^2 1^2 }{2} + 3{2^2 1^2 }{1}
+       - 2{2^2 1^2 }{0} + 2{21^4 }{1} - 2{21^4 }{0}
+       - {1^6 }{0}
+DP>
+\end{myverbatim}
+
+leading to the \TeX output:-
+
+\begin{myverbatim}
+sb_tex true
+DP>
+last
+\{6\}\{3\} + 2\{51\}\{3\} - 2\{51\}\{2\} + 2\{42\}\{3\}
+ - 3\{42\}\{2\} + \{42\}\{1\} + \{41^2 \}\{3\}
+ - 4\{41^2 \}\{2\} + 2\{41^2 \}\{1\} + \{3^2 \}\{3\}
+ - \{3^2 \}\{2\} + \{3^2 \}\{1\} + \{321\}\{3\}
+ - 4\{321\}\{2\} + 4\{321\}\{1\} - \{321\}\{0\}
+ - 2\{31^3 \}\{2\} + 4\{31^3 \}\{1\} - \{31^3 \}\{0\}
+ - \{2^3 \}\{2\} + \{2^3 \}\{1\} - \{2^3 \}\{0\}
+ - \{2^2 1^2 \}\{2\} + 3\{2^2 1^2 \}\{1\}
+ - 2\{2^2 1^2 \}\{0\} + 2\{21^4 \}\{1\} - 2\{21^4 \}\{0\}
+ - \{1^6 \}\{0\}
+DP>
+\end{myverbatim}
+
+\begin{verbatim}
+\{6\}q^3 + \{51\}(2q^3-2q^2) + \{42\}(2q^3-3q^2+q) + \{41^2\}(q^3-4q^2+2q)
+ + \{3^2\}(q^3-q^2+q) + \{321\}(q^3-4q^2+4q-1) +\{31^3\}(-2q^2+4q-1)
+ + \{2^3\}(-q^2+q-1) + \{2^2 1^2\}(-q^2+3q-2) + \{21^4\}(2q-1)- \{1^6 \}
+\end{verbatim}
+
+\noindent where the
+last segment was obtained by use of a text editor to produce
+a result for direct incorporation into \TeX\ for publication purposes.
+\begin{eqnarray*}
+&\{6\}q^3 + \{51\}(2q^3-2q^2) + \{42\}(2q^3-3q^2+q) + \{41^2\}(q^3-4q^2+2q)\cr
+& + \{3^2\}(q^3-q^2+q) + \{321\}(q^3-4q^2+4q-1) +\{31^3\}(-2q^2+4q-1)\cr
+& + \{2^3\}(-q^2+q-1) +
+\{2^2 1^2\}(-q^2+3q-2) + \{21^4\}(2q-1)- \{1^6 \}
+\end{eqnarray*}
+
+{\bf Exercise}
+
+\noindent Establish the following character table for the Hecke algebra $H_4(q)$ of
+type $A_3$ and show that if $q\rightarrow1$ the character table for the
+symmetric group ${\cal S}_4$ is recovered:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|rrrrr|}
+\hline
+ &$(1^4)$&$(21^2)$&$(2^2)$&$(31)$&$(4)$\\
+\hline
+$\{4\}$ &$1$&$q$&$q^2$&$q^2$&$q^3$\\
+$\{31\}$ &$3$&$2q-1$&$q^2-2q$&$q^2-q$&$q^2$\\
+$\{2^2\}$ &$2$&$q-1$&$q^2+1$&$q$&$0$\\
+$\{21^2\}$ &$3$&$q-2$&$-2q^2+1$&$-q+1$&$q$\\
+$\{1^4\}$ &$1$&$-1$&$1$&$1$&$-1$\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{The Final Test}
+
+As a final test for the user we suggest the following exercises. The person
+who completes this test without looking at the answers will indeed be
+qualified as a Master of \SCHUR.
+
+\begin{enumerate}
+\item Use \SCHUR\ to confirm the following three results in reduced
+notation:-
+\begin{eqnarray*}
+<2> & = &<1>^2 - <1^2> - <1> - <0>\nonumber\\
+<21> & = &<1^2><1> - <1^3> - <1>^2 + <0>\nonumber\\
+<3> & = &<1>^3 + <1^3> - 2<1^2><1> - <1>^2 + <0>%\label{eq:6.17}
+\end{eqnarray*}
+
+\item Show that for the group $S_n$ the dimensions $f_n^{<\mu>}$ of
+the \irreps\  $<2>$, $<21>$ and $<3>$ are as follows:-
+\begin{eqnarray}
+f_n^{<2>} & = &{{n(n - 3)}\over2}\label{eq:6.18a}\\
+f_n^{<21>} & =& {{n(n - 2)(n - 4)}\over3}\label{eq:6.18b}\\
+f_n^{<3>}  & = &{{n(n - 1)(n - 5)}\over6}\label{eq:6.18c}
+\end{eqnarray}
+
+\item Show that if under $U_{{n(n - 3)}\over2}\rightarrow S_n$
+$\qquad\{1\} \rightarrow <2>$ then for an arbitrary \irrep\  $\{\lambda\}$
+we have
+\begin{equation}
+\{\lambda\} \rightarrow
+ <1> \otimes \left[\sum_{\rho,\mu,\nu}(-1)^{\omega_\rho}
+\{\lambda/\rho \circ \mu\}\cdot \{\mu\}\cdot
+(\{1^2\}\otimes \{\tilde\rho/\nu\})\cdot\{\nu/M\}\right]\label{eq:6.19}
+\end{equation}
+
+\item Let $x = f_n^{<21>}$. Show that if under $U_x \rightarrow S_n$
+$\qquad\{1\} \rightarrow <21>$ then for an arbitrary \irrep\
+$\{\lambda\}$ we have
+
+\vskip 0.5cm 
+
+$\{\lambda\} \rightarrow $
+
+\vskip -0.9cm
+\begin{equation}
+<1> \otimes \sum_{\rho,\mu,\nu,\tau}(-1)^{\omega_\rho}
+(\{1^2\} \otimes \{\lambda/M\rho \circ \mu\}\cdot \{\mu\})
+\cdot(\{1^3\} \otimes \{\tilde\rho/\tau\})\cdot \{\tau \circ \nu\}
+\cdot \{\nu\}\label{eq:6.20}
+\end{equation}
+
+\item Write a function to obtain the branching rule for Eq.~\ref{eq:6.19} for
+$n = 8$ and obtain the decomposition for the $\{21\}$ \irrep\ for
+$U_{20} \rightarrow S_8$.\label{item:6.5}
+\item Write a function to obtain the branching rule for Eq.~\ref{eq:6.20} for
+$n = 8$ and obtain the decomposition for the $\{21\}$ \irrep\  for
+$U_{64} \rightarrow S_8$.\label{item:6.6}
+\end{enumerate}
+
+Possible answers to exercises~\ref{item:6.5} and~\ref{item:6.6} are now given:-\\
+\noindent{\bf Answer to~\ref{item:6.5}.} The function could be defined as:
+
+\begin{myverbatim}
+gr u20
+enter rv1
+dim[rv1]
+gr5u8u8u8u8u8
+rule[rv1*0*1^2*0*0]sum sk1conj4
+rule last ch_phase4
+rule last sum i1eq2
+cont1,2o,last
+rule last sum sk3eq4
+cont2,3pl last
+cont1,2,o,last
+rule last sk2,with m
+cont1,2,o,last
+gr s8
+rule last i_pl1
+sup false
+rule last make1,8
+dim last
+stop
+\end{myverbatim}
+
+\noindent Running the above function gives:
+
+\begin{myverbatim}
+DP>
+->fn1
+Group is U(20)
+->21
+Dimension = 2660
+Groups are   U(8) * U(8) * U(8) * U(8) * U(8)
+Groups are   U(8) * U(8) * U(8) * U(8)
+Groups are   U(8) * U(8) * U(8)
+Groups are   U(8) * U(8)
+Group is U(8)
+Group is S(8)
+      2{71} + 5{62} + 4{61^2 } + 4{53} + 9{521} + 3{51^3 }
+       + 2{4^2 } + 6{431} + 5{42^2 } + 5{421^2 } + {41^4 }
+       + 2{3^2 2} + 3{3^2 1^2 } + 2{32^2 1} + {321^3 }
+Dimension = 2660
+\end{myverbatim}
+
+\noindent {\bf Answer to~\ref{item:6.6}.} The function could be defined as:
+
+\begin{myverbatim}
+gr u64
+enter rv1                                                                       
+dim[rv1]                                                                        
+gr7u8u8u8u8u8u8u8                                                               
+rule[1^2*rv1*0*1^3*0*0*0]sk2with m
+rule last sum sk2conj5
+rule last ch_phase5
+rule last sum i2eq3
+cont1,2pl last
+cont1,2last
+rule last sum sk3eq4
+cont2,3pl last
+cont1,2last
+rule last sum i2eq3
+cont1,2last
+cont1,2last
+gr s8
+rule last i_pl1
+sup false
+rule last make1,8
+dim last
+stop
+DP>
+\end{myverbatim}
+
+\noindent Running the above function gives the answer:
+
+\begin{myverbatim}
+->fn1                                                                             
+Group is U(64)
+->21
+Dimension = 87360
+Groups are   U(8) * U(8) * U(8) * U(8) * U(8) * U(8) * U(8)
+Groups are   U(8) * U(8) * U(8) * U(8) * U(8) * U(8)
+Groups are   U(8) * U(8) * U(8) * U(8) * U(8)
+Groups are   U(8) * U(8) * U(8) * U(8)
+Groups are   U(8) * U(8) * U(8)
+Groups are   U(8) * U(8)
+Group is U(8)
+Group is S(8)
+  2{8} + 19{71} + 53{62} + 54{61^2 } + 69{53} + 156{521}
+ + 79{51^3 } + 33{4^2 } + 160{431} + 126{42^2 }
+ + 195{421^2 } + 70{41^4 } + 91{3^2 2} + 118{3^2 1^2 }
+ + 142{32^2 1} + 124{321^3 } + 37{31^5 } + 25{2^4 }
+ + 51{2^3 1^2 } + 35{2^2 1^4 } + 10{21^6 } + {1^8 }
+Dimension = 87360
+\end{myverbatim}
+
+\vskip5cm
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip4cm&\vtop{\parindent=0pt \hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl People have now a-days, got a strange opinion that everything should
+be taught by lectures. Now, I cannot see that lectures can do so much good
+as reading the books from which the lectures are taken. I know nothing that
+can be best taught by lectures, except where experiments are to be shewn.
+You may teach chymistry by lectures. You might teach the making of shoes
+by lectures!}\cr
+&{\rm --- Samuel Johnson 1766}\cr}

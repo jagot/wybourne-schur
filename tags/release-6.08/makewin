@@ -1,0 +1,22 @@
+destdir=/cygdrive/c/__tmp_SCHUR
+./configure --prefix="$destdir"
+make clean
+make
+# make manual/schur_manual.pdf
+make install
+cp Windows/*.dll $destdir/bin
+mkdir $destdir/doc
+cp manual/schur_manual.pdf debian/schur.1 $destdir/doc
+cp help/LICENSE $destdir/doc
+mkdir -p $destdir/usr/share/terminfo
+cp -a /usr/share/terminfo/* $destdir/usr/share/terminfo
+cp Windows/schur.ico $destdir
+
+VERSION=`grep PACKAGE_VERSION config.h |cut -d '"' -f 2`
+
+cp schur.iss $destdir
+cd $destdir
+/cygdrive/c/Program\ Files/Inno\ Setup\ 5/ISCC schur.iss
+mv SCHUR*.exe /
+rm -rf $destdir
+

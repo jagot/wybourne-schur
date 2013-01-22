@@ -1,0 +1,39 @@
+#!/bin/sh 
+
+export SCHURLIB=..
+SCHUR=../src/schur
+
+#if [ "A$1" == "A" ]; then
+#	echo "usage : $0 rep            where rep contains help files to check/validate"
+#	exit 1
+#fi
+declare -i count=0
+
+for i in `ls help_src_validated/*`; do
+	j=`basename $i`;
+	echo -n $j
+	if  [ `grep -c 'Example' $i` -eq 0  ]; then
+	  echo no example found
+	else  
+  	  ./extract_example  $i $j.cmds $j.exp
+  	  ${SCHUR} < $j.cmds  | ./trim > $j.res
+	  if diff -w $j.exp $j.res >$j.diff ; then
+	    /bin/rm $j.{cmds,res,exp,diff}
+	    echo -n ","
+	    count=$count+1
+	  else
+	      echo ": "`grep '<' $j.diff | wc -l`' differences (?)'
+	  fi
+	  if [ -e filename ]; then # file name used in examples
+	    /bin/rm filename
+	  fi
+	  if [ -e testfile.tst ]; then # file name used in examples
+	    /bin/rm testfile.tst
+	  fi
+	fi
+done
+
+echo
+if [ `ls help_src_validated/* |wc -l ` -gt $count ]; then
+  exit -1
+fi

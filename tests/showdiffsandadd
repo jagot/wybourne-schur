@@ -1,0 +1,33 @@
+#!/bin/sh 
+
+EXTRACT=./extract_example
+TRIM=./trim
+SRC=../help/
+SCHUR=../src/schur
+export SCHURLIB=..
+
+while [ "A$1" != "A" ]; do
+  	echo $1
+      fic=${SRC}$1
+      if  [ `grep -c 'Example' $fic` -eq 0  ]; then
+	 echo no example found
+	else  
+	  $EXTRACT $fic $1.cmds $1.exp
+  	  ${SCHUR} < $1.cmds  | $TRIM > $1.res
+	  if  diff -b $1.exp $1.res > $1.diff ; then
+	    echo nodiffs
+	    /bin/rm $1.{cmds,res,exp,diff}
+	  else
+	      diff -b $1.exp $1.res
+	      read -p "valid [y]es (default) [n] skip ?" answer
+	      echo $answer
+	      if  [ "A$answer" == "A" ]; then
+		if [ ! -e help_src_validated/$1 ]; then
+		  ln -s $fic help_src_validated/$1
+		fi
+	      fi
+	      /bin/rm $1.{cmds,res,exp,diff}
+	  fi
+	fi
+	shift
+done

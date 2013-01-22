@@ -1,0 +1,51 @@
+%This file creates the complete SCHUR manual as a single MANUAL.DVI file.
+\documentclass[a4paper,10pt,twoside]{book}
+\usepackage{pslatex}
+\usepackage{color}
+\definecolor{rltred}{rgb}{0.75,0,0}
+\definecolor{rltgreen}{rgb}{0,0.5,0}
+\definecolor{rltblue}{rgb}{0,0,0.75}
+\usepackage[pdftex,a4paper=true,
+         pdfstartview=FitV,
+         colorlinks=true,
+         urlcolor=rltblue,       % \href{...}{...} external (URL)
+         filecolor=rltgreen,     % \href{...} local file
+         linkcolor=rltred,       % \ref{...} and \pageref{...}
+ 	 citecolor=blue,
+	pdfstartpage=3,   % tableofcontents
+         pdftitle={SCHUR manual},
+         %pdfauthor={Your Name},
+         pdfsubject={SCHUR manual},
+         %pdfkeywords={test testing testable},
+         %pagebackref=true,
+         bookmarks=true,
+ 	 pdfborder= {0 0 10},
+         bookmarksopen=false]{hyperref}
+%\usepackage[pdftex]{graphicx}
+%\usepackage{rotating}
+\usepackage{makeidx}
+\usepackage{longtable}
+\usepackage{moreverb} % for boxedverbatim
+\usepackage{cite} % for references compression e.g. 1-6
+\input schur_mandef
+\makeindex
+
+\begin{document}
+\input schur_manf
+\tableofcontents
+
+\input schur_man1
+\input schur_man2
+\input schur_man3
+\input schur_man4
+\input schur_man5
+\input schur_man6
+\input schur_man7
+\input schur_man8
+\input schur_man9
+\appendix
+\input schur_mana
+\input schur_manb
+\input schur_mand
+\printindex
+\end{document}

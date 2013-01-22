@@ -1,0 +1,1 @@
+COLUMNS=67 ../src/schur < specialTest.cmds |./trim > specialTest.expected

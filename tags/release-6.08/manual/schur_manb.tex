@@ -1,0 +1,103 @@
+\chapter[Help Files]{
+{\titlefont
+\centerline{The}
+\centerline{SCHUR}
+\centerline{Help Files}
+}}
+
+\section{Help Files}
+
+\noindent Most of the information given in Appendix A can be obtained
+online by inputting the command ?filename where the minimal filename is the
+set of boldface uppercase letters associated with the command name as
+indicated in the table below. The user may input the filename in upper,
+lower, or mixed case using letters up to the full command name. Thus the
+commands ?abs, ?AbS, ?AbSoLuTeV  will all result in a display on the screen
+of the
+helpfile associated with the command ABSoluteValue. The helpfiles are pure
+ASCII files and hence the user may add helpfiles of his/her own provided
+these are placed in the {\tt help} directory and their filenames do not conflict
+with existing filenames.
+
+\input AllCommandsLaTeX
+
+%\section{Function Files}
+%
+%\noindent Included with the package \SCHUR   is a complete set of files
+%for every function described in this manual. These files have the extension
+%.fn and are prefixed by p\# where \# is the page number in the manual where
+%the given function is described. The user may call upon any of these function
+%files by issuing the command "readfn1'filename'" (e.g. readfn1'p83.fn') and
+%then issuing the command "fn1" to run the function.
+
+%\vskip4mm
+\vfill
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip2cm&\vtop{\parindent=0pt \hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl He p$\bar{\hbox{u}}$reirei whakamatatanga\rm}\cr
+&{\hskip5mm(Ancient M$\bar{\hbox{a}}$ori proverb)}\cr}
+\tabskip=0pt
+
+%--------------------------------------------------------------------------------
+\chapter[Practical Details]{
+{\titlefont
+\centerline{Practical}
+\centerline{Details}
+}}
+
+\section{Introduction}
+
+\noindent In this appendix we outline some practical details in running
+\SCHUR.
+
+\section{Setting up directories}
+
+\noindent Installing \SCHUR,  three directory structures will be
+created on your system. These should be named SCHUR, HELP and
+DAT. The executable file SCHUR.EXE should be placed in the
+directory SCHUR while the files *.DAT are placed in the directory
+DAT. The HELP files are then placed in the directory HELP.
+\SCHUR\  normally expects to find any userdefined functions of your creation
+in the directory SCHUR. If you choose to place them in a separate directory
+such as UFN then when you use the commands relating to functions
+you will need to give the path e.g. {\bf readfn1'\bs UFN\bs myfn.fn'}. A
+similar situation holds for loading and saving with the commands
+{\bf save} and {\bf load}.
+
+\section{Limitations and set dimensions}
+
+\noindent \SCHUR\  has preset values for a number of quantities. In particular
+\begin{itemize}
+\item Maximum number of groups that may be set in DP mode (maxprod) = 10.
+\item Maximum number of functions that may be set (maxfn) = 50.
+\item Maximum number of svar (SFN mode) that may be set (svarlimit) = 50.
+\item Maximum number of rvar (REP mode) that may be set (rvarlimit) = 50.
+\item Maximum number of pvar (DP mode) that may be set (pvarlimit) = 50.
+\item Maximum size of a part of a partition (maxdim -1) = 199.
+\item Maximum size of a coefficient in an expression = MaxInt (may depends on processor architecture).
+\item Maximum length for the dimension of a representation (2*maxl) = 400 decimal digits.
+\end{itemize}
+
+The above settings may be modified in {\tt dim.h} but 
+most users are likely to find the preset values as optimum values. 
+
+\section{Error messages and runtime errors}
+
+\noindent Considerable effort has been devoted to the avoidance of fatal
+runtime errors. Many errors, especially those associated with input
+errors, are trapped and reported to the screen. The error messages are
+usually self-explanatory. Results that appear beneath an error message
+should be ignored. Errors associated with exhaustion of memory
+are not trapped and as such will result in a fatal runtime error.
+
+\vfill
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip3.8cm&\vtop{\parindent=0pt \hsize=7.8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl No man is wise enough to think of all the ideas that can occur
+to a fool}\cr
+&\cr
+&{\rm ---Rudolph Peierls} {\it Bird of Passage, Princeton 1985}\cr}
+\tabskip=0pt
+\vfill

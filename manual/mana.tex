@@ -1,0 +1,92 @@
+\titlepage{
+\hskip8cm{\inchhigh A}
+
+{\titlefont
+\lineskip=3pt minus 1pt
+\centerline{An Appendix}
+\centerline{in}
+\centerline{which}
+\centerline{every command in}
+\centerline{SCHUR}
+\centerline{is}
+\centerline{explained}
+                }}
+
+
+
+
+\vfill\supereject
+
+
+\tabskip=1em plus3em minus2em
+\def\lhead{Appendix A}
+\def\rhead{Introduction}
+\pageno=129
+\bx{\bf Introduction}
+
+\noindent This appendix seeks to give a brief description of each \SCHUR\
+command. The commands are listed alphabetically. The format for explaining
+a command is as follows:
+
+\noindent{\bf COM}mand
+\item{}\F
+\item{}\M
+\item{}\D
+%\item{}\O
+\item{}\Es
+
+\noindent The boldface letters of the command are the minimal letters required by
+\SCHUR . To respond correctly, they may be entered as either lower case or upper
+case letters.
+
+\noindent{\bf Format:} gives a general format for entry of the command
+appropriate to the relevant modes. EXPR in a format line is any expression
+appropriate to the modes, e.g. it may be a list of Sfns, reps or Dreps, or
+even a set of nested commands.
+
+\noindent{\bf Modes:} lists the modes of \SCHUR\  in which the command may be
+used (SFN, REP, DPM, BRM).
+
+\noindent{\bf Description:} gives a brief description of the \SCHUR\
+command.
+
+%\noindent{\bf Operation:} where this title appears there is a description
+%of the various operations that act on EXPR.
+
+\noindent{\bf Examples:} here one or more simple examples of the command
+are
+given. User input is indicated by an arrow $\Rightarrow$. All other entries
+represent responses from \SCHUR . Throughout the examples the abbreviated
+forms of the commands are used. Occasionally, optional brackets are
+used to clarify heavily nested sequences of commands.
+
+
+
+In order to shorten the length of commands a number of abbreviations have
+been used. These are given in the table below.
+\setbox1=\hbox{\vbox{
+\settabs3\columns
+\+ch = change,& conv = convert,& e = elementary \cr
+\+fn = function& grN = group number,& h = homogeneous \cr
+\+i = inner,& int = integer&m = monomial\cr
+\+o = outer,& op = operator,& p = power sum\cr
+\+p = pfn,& q = qfn ,& rd = reduce\cr
+\+rk = rank,& rm = remove&rp = replace\cr
+\+s = sfn,& sb = setboolean,& std = standardise\cr
+\+wr = write,& wt = weight\cr}}
+$$\boxit{\boxit{\box1}}$$
+A complete list of all the commands in \SCHUR\  is given in Table A.1.
+
+
+\vfill\eject
+\def\rhead{Table A.1}
+\noindent{\bf Table A.1} All the commands in \SCHUR.
+\input AllCommands
+\dline
+
+\vfill\eject
+
+\input helpFiles
+
+\tabskip=0pt
+\vfill\eject

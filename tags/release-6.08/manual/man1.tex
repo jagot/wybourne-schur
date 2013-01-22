@@ -1,0 +1,372 @@
+\titlepage{
+\hskip8cm{\inchhigh 1}
+
+{\titlefont
+\lineskip=3pt minus 1pt
+\centerline{Basics}
+\centerline{of}
+\centerline{SCHUR}
+\vskip3cm
+\centerline{Input}
+\centerline{and}
+\centerline{Output}
+                }}
+
+
+
+
+\vfill\eject
+
+\pageno=5
+\tabskip=0pt
+\def\lhead{Chapter One}
+\def\rhead{1.1 Input of Lists to \SCHUR }
+\bx{\bf Introduction}
+
+\noindent In this chapter we discuss the basic structure of \SCHUR\
+especially in regard to input and output issues. It is essential that the
+user becomes familiar with the integer notation and general syntax used in
+\SCHUR. A careful reading of this chapter should be made before
+attempting
+to use \SCHUR.  The user who has patience, and who resists the temptation
+to start using \SCHUR\ without reading the manual, will be well rewarded.
+
+\bx{\bf 1.1 Input of Lists to \SCHUR\ }
+
+\noindent The input of \SCHUR\ consists of commands and integers while the
+output consists of written statements and integers enclosed in a variety of
+brackets. \SCHUR\ is case independent so that upper and lower case letters
+may be freely used in all input statements. Spaces have no significance and
+may be inserted anywhere for the sake of clarity. Spaces, or commas, are
+mandatory between entries of the same type as for example between two
+commands or two numbers. Nevertheless spaces are forbidden inside an
+entity.
+For example, within a command or a number. A line of input is up to 120
+characters long. The ampersand ``\&'' is reserved for use as a sign of a
+continued line so in practice input may be continued over as many lines as
+desired. Every line of input is followed by a carriage return (henceforth
+indicated as \CR\ ). Up until \CR\ the line may be edited but after \CR\
+no further editing is possible. The user is free to use brackets chosen
+from the set ``$\{$, $\}$, $($, $)$, $<$, $>$'' in any desired order or
+combination, to clarify input which can be convenient in deeply nested
+command sequences however \SCHUR\ does no checking on inputted brackets
+and treats them in a completely neutral manner. The brackets ``$[$, $]$''
+are reserved for use in the DPMode and may not be used otherwise.
+
+\SCHUR\ knows only of the existence of integers and hence all
+input and output of numbers is in the form of integers. Most frequently
+input into \SCHUR\ involves lists of numbers. Each item in a list will
+normally involve up to five distinct sub-items entered in the prescribed
+order
+$$sign\quad multiplicity \quad prefix \quad partition \quad label$$
+
+The {\it sign} will always be ``+'' or ``$-$''. If the item is the
+{\it first}
+item in the list then the ``+'' is discretionary whereas ``$-$'' is always
+compulsory.
+
+The {\it multiplicity} is the multiplier associated with the item
+and is always a positive integer. If  {\it multiplicity} = 1 then it is
+discretionary and would normally be omitted. In normal usage if
+{\it multiplicity} $\geq 10$ the multiplicity should be {\it preceded}
+by an
+exclamation mark ``!'' (e.g. !137). If the multiplicity is present it {\it
+must always} be terminated with a period ``.'' (e.g. !137.).
+
+The {\it prefix} will normally be used only in the case of indicating spin
+representations for which the letter ``s'' is used.
+
+The {\it partition} is one of the most important objects in \SCHUR.  Users
+unfamiliar with the concepts of partitions of integers should read \S2.1
+before proceeding further. In reading in partitions \SCHUR\ is unconcerned
+as to the order of the integers making up the partition. In normal usage
+\SCHUR\ assumes that most
+partitions inputted will have parts $\leq 9$ in which cases the integers
+may be simply entered together with no spaces required. Thus the partition
+``9 4 3 2 1'' could be entered simply as 94321. A partition containing a
+negative part, say ``$9 -\,4 3 2 1$'', is entered with a ``|~|''
+replacing the
+``$-$'' (i.e. as 9|~|4321). If a part of a partition is $\geq 10$ it is
+entered prefixed with the exclamation sign and the part terminated by a
+space or a non-digit. Thus "137 29 10 9 4 1" could be entered as
+$!137!29!10\ \ 941$, note the important space separating the 10
+from the 941 .
+Frequently the user will encounter partitions involving several equal
+parts. In these cases the user has the option to either enter the repeated
+parts or if say the integer $i$ occurs $n$ times ($n \leq 9)$ it may be
+entered as $i$|^|$n$. The partition ``9 9 9 9 4 4 3 3 3 3 3 3 2 2 1 1''
+could be entered either as 9999443333332211 or as
+9|^|44|^|23|^|62|^|21|^|2 or
+perhaps with greater clarity as 9|^|4 4|^|2 3|^|4 2|^|2 1|^|2. In a
+similar manner the partition ``12 12 12 11 11 999921'' could be entered as
+!12|^|3!11|^|29|^|421 or for clarity as !12|^|3 !11|^|2 9|^|4 21 . In rare
+cases the user may need to input a partition having a part $i$ which is
+repeated $n \geq 10$ times. In that case the parts $i$ may be entered as
+$i$|^|!n . Thus the partition ``9 9 9 9 9 9 9 9 9 9 9 9 2 2 2 1'' would be
+entered as 9|^|!12  2|^|3 1 , note the important space following the
+number !12 . Finally we note that inputting !12|^|!13 !10|^|!31 9|^|3 21
+would correspond to the partition $12^{13}10^{31}9^321$. \SCHUR\ accepts
+partitions into a maximum of 100 parts
+
+In reading in partitions \SCHUR\ is unconcerned as to the order of the
+integers making up the partition with one exception - it expects that for
+partitions have more than one part the last part will be non-zero. Thus
+entering 3202001 and 3202001000 will both be seen by \SCHUR\ as 3202001.
+In other
+words trailing zeroes are ignored but not zeroes followed by a non-zero
+integer. A particular application involving trailing zeroes is discussed in
+Chapter Five.
+
+The {\it label} is a single character, most commonly a ``+'', ``$-$'' or a
+``|#|''. They are normally discretionary and would be omitted in
+constructing an item. They become compulsory only in the case of certain
+representations of the orthogonal, special orthogonal, symmetric and
+alternating groups.
+
+As mentioned earlier lines of input are limited to 120 characters and the
+ampersand |&| is used to continue lines. The ampersand is placed
+{\it after}
+the {\it sign} ({\it not} after a {\it label}) ``+'' or ``$-$'' of the
+item that is to appear on the next line after making the \CR\ .
+
+Input normally requires no use of brackets. The exception is in the
+inputting of lists in the DPMode of \SCHUR\ where square brackets
+``[ ]'' are compulsory for enclosing items belonging to lists. In the
+DPMode the items of a list are of the form
+$$sign\quad multiplicity[groupitem\ast groupitem\ast \ldots \ast groupitem]$$
+where the {\it sign} and {\it multiplicity} are exactly as earlier
+described
+with the exception that {\it if} the {\it multiplicity} is placed prior to the
+``['' bracket then it may take the form of any integer up to up to
+{\it MaxInt} and must not be preceded by ``!'' nor followed by either a
+ ``.'' or a space `` ''. The number of {\it groupitems} is
+equal to the number of groups set with each {\it groupitem} being separated
+by a compulsory ``\a''. Each {\it groupitem} is characterised by a:-
+$$prefix\quad partition \quad label$$
+with each sub-item defined and specified exactly as before.
+
+\bx{\bf 1.2 Output of Lists from \SCHUR }
+
+\noindent The usual action of \SCHUR  following the input of a set of
+commands either generating a list or acting upon a list, or lists, is
+to produce an output to screen involving an echoing of the input and
+output statements and a new list. The new list is output in a
+manner fitting with the types of groups set or functions that are indexed
+by partitions. The output list may involve many items spanning many
+lines. The items in the output list will normally be of the form:-
+$$sign\quad multiplicity\quad letter\quad bracket\quad outputitem \quad
+bracket\quad label$$
+The {\it sign, multiplicity} and {\it label} have the same meanings as for
+the input except that the multiplicity always appears as an integer of
+any magnitude up to the {\it MaxInt} of the installation. The {\it letter}
+(m, e, f, h, p, Q or P) only appears when monomial$-$, elementary$-$,
+forgotten$-$, homogeneous$-$, power sum$-$, $Q-$ or $P-$symmetric functions are 
+being output.
+
+The {\it outputitem} normally involves a possible {\it prefix} and a
+{\it partition} both as described earlier. The partitions will normally
+be output in power notation with appropriate spaces with no need for
+exclamation marks to indicate integers $\geq 10$. The {\it outputitem} is
+enclosed in brackets appropriate to the nature of the {\it outputitem}. The
+brackets used to enclose particular types of {\it outputitems} are specified
+in Table 1.1.
+
+\noindent{\bf Table 1.1} Brackets used in the output of lists by \SCHUR.
+\setbox1=\hbox{\vbox{
+\settabs\+bracketsxx&xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxx\cr
+\+Brackets&\hskip1cmOutput items\cr
+\+$\{\ \}$&$U_n,\ SU_n,\ U_{m/n},\ SU_{m/n},\ S_n,\ A_n,\
+S-functions$\cr
+\+$[ \ ]$&$O_n,\ SO_n$\cr
+\+$< \ >$&$Sp_{2k},\ S_n (reduced)$\cr
+\+$[ \ >$&$OSp_{m/n}$\cr
+\+$( \ )$&$G_2,\ F_4.\ E_6,\ E_7,\ E_8$\cr
+}}
+$$\boxit{\boxit{\box1}}$$
+The precise form of the output depends on the MODE in which \SCHUR\ is
+operating. We now give an introduction to these modes and will then be
+able to give sample lines of input and output for the user to study.
+\def\rhead{1.2 Output of Lists from \SCHUR\ }
+
+\bx{\bf 1.3 The \SCHUR\ Modes}
+
+\noindent \SCHUR\ operates within four distinct modes that perform distinct
+tasks, these are the DPMode, REPmode, BRMode and SFNmode. The brief
+features of
+each mode are as follows:-
+
+{\bf DPMode:}
+\item{}This mode handles direct products of groups and all those operations,
+such as branching rules where the number, and type, of the groups set
+change. Direct products involving up to six different groups may be set. This
+is also the natural mode to use when setting up functions and using the very
+important command {\bf Rule}. The direct product representations used in this mode
+are referred to as DPreps.
+
+{\bf REPmode:}
+\item{}This mode executes operations involving the representations (frequently
+referred to as ``reps'') of a single group and does not permit operations that
+change the group. It yields more information on the properties of reps
+than does the DPMode and has a simpler input.
+
+{\bf BRMode:}
+\item{}This mode only executes branching rules and is useful when a given
+branching rule is used repeatedly such as when constructing tables. No
+other operations are permitted in this mode and data cannot be transported
+from this mode to other modes.
+
+{\bf SFNmode:}
+\item{}This is the natural mode to use when carrying out operations on
+lists of symmetric functions such as the $S-$ or $Q-$functions. This is the
+mode that should be explored first by novice users.
+\def\rhead{1.4 Sample Input and Output Lists}
+
+\noindent Each of the four modes is the subject of a separate tutorial and
+the intending user is strongly advised to systematically follow through
+the tutorials in their given sequence.
+
+\bx{\bf 1.4 Sample Input and Output Lists}
+
+\noindent The input of a list of items without any command to act on the
+list results in \SCHUR\ producing an output list with each item in
+a form appropriate to the current group settings and \SCHUR\ mode but
+with no action on the items in the list and no attempt to order or
+standardise items in the list. Following the output list by the command
+{\bf LA}st results in the most recently output list being re-echoed but
+with the items in the list presented as a sorted and ordered list.
+
+
+We now illustrate these features of \SCHUR\ by giving some examples of
+typical input lists, the lists as echoed by \SCHUR\  and finally the sorted
+and ordered list re-echoed by \SCHUR\ following the issuing of the command
+{\bf LA}st. The first examples all take place in the SFNmode and hence the
+output {\it outputitems} are enclosed in $\{ \ \}$ brackets.
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hfil&\vtop{\parindent=0pt\hsize=10cm
+\hangindent.5em\strut#\strut}\cr
+\Sa&{\bf 1}\cr
+\I&4321+21+621+54+341+1+321+4|~|321+0+71\cr
+\O&$\{4321\} + \{21\} + \{621\} + \{54\} + \{341\} + \{1\} + \{321\}
+ + \{4-321\}$\cr
+&$  + \{0\} + \{71\}$\cr
+\L&$\{71\} + \{621\} + \{54\} + \{4321\} + \{4-321\} + \{341\} + \{321\}
+  + \{21\}$\cr
+&$  + \{1\} + \{0\}$\cr}
+
+\noindent Notice that in the \I\ list no attempt has been made to order
+the items and two non-standard partitions have been included. The \O\
+list has faithfully echoed the \I\ list except for enclosing the items in
+the appropriate brackets. The \L\ list has ordered the items in the list
+with the partition with largest first part heading the list.
+
+\halign to\hsize{#\hfil&\vtop{\parindent=0pt\hsize=10cm
+\hangindent.5em\strut#\strut}\cr
+\Sa&{\bf 2}\cr
+\I&!12.321+4|^|32|^|21$-$2.4|^|32|^|21+3|^|!12 21|^|6+2.!13!11 721\cr
+\O&$12\{321\} + \{4\hbox{|^|}3\ 2\hbox{|^|}2\ 1\}
+ - 2\{4\hbox{|^|}3\ 2\hbox{|^|}2\ 1\} + \{3\hbox{|^|}12\ 21\hbox{|^|}6\ \}
+       + 2\{13\ 11\ 721\}$\cr
+\L&$2\{13\ 11\ 721\} - \{4\hbox{|^|}3\ 2\hbox{|^|}2\ 1\}
+ + \{3\hbox{|^|}12\ 21\hbox{|^|}6\ \} + 12\{321\}$\cr}
+\noindent Notice that in this sample the
+segment 4|^|32|^|21$-$2.4|^|32|^|21
+occurs in both the \I\ and \O\ lists and the obvious cancellation is made
+in the \L\ list.
+
+\halign to\hsize{#\hfil&\vtop{\parindent=0pt\hsize=10cm
+\hangindent.5em\strut#\strut}\cr
+\Sa&{\bf 3}\cr
+\I&!1371.321+21$-$31|^|6+2|^|!12+31+41+61+71$-$|&|\cr
+&8321+421\cr
+\O&$1371\{321\} + \{21\} - \{31\hbox{|^|}6\ \} + \{2\hbox{|^|}12\ \}
+ + \{31\}
+ + \{41\} + \{61\} + \{71\} - \{8321\} + \{421\}$\cr
+\L&$ - \{8321\} + \{71\} + \{61\} + \{421\} + \{41\} + 1371\{321\}
+       - \{31\hbox{|^|}6\ \} + \{31\} + \{2\hbox{|^|}12\ \} + \{21\}$\cr}
+\noindent This sample illustrates the use of the ampersand ``|&|'' to
+continue a line. Immediately after the |&| a \CR\ was issued and then
+the next line of input written and the final \CR\ issued and \SCHUR\
+responded with the \O\ list. Note carefully the placement of the |&|
+{\it after} the ``$-$'' in the \I\ list.
+
+We now turn to a sample constructed in the REPmode where the group has
+been set as SO(8). This sample illustrates the input of {\it prefix} and
+{\it label} and in \L\ the normal ordering adopted for \irreps\
+such as those for SO(8) by \SCHUR.
+\halign to\hsize{#\hfil&\vtop{\parindent=0pt\hsize=10cm
+\hangindent.5em\strut#\strut}\cr
+\Sa&{\bf 4}\cr
+\I&1111++s0$-$+21+s21++3111$-$+3111++s2111$-$+0\cr
+\O&$[1\hbox{|^|}4\ ]+\ +\ [s;0]-\ +\ [21]\ +\ [s;21]+\
+ +\ [31\hbox{|^|}3\ ]-\ +\ [31\hbox{|^|}3\ ]+\ +\ [s;21\hbox{|^|}3\ ]-\
+ +\ [0]$\cr
+\L&$[31\hbox{|^|}3\ ]+\ +\ [31\hbox{|^|}3\ ]-\ +\ [s;21\hbox{|^|}3\ ]-\
+\ +\ [s;21]+\ +\ [21]\ + [1\hbox{|^|}4\ ]+\ +\ [s;0]-\ +\ [0]$\cr}
+\noindent Notice the very compact input used. For clarity spaces could
+have been inserted. Nevertheless \SCHUR\ has been able to correctly display
+the items and in \L\ produce an orderly looking list.
+
+As a final sample we consider a case from the DPMode where
+three groups have been set as SU(3) \a Sp(4) \a SO(6).
+\halign to\hsize{#\hfil&\vtop{\parindent=0pt\hsize=10cm
+\hangindent.5em\strut#\strut}\cr
+\Sa&{\bf 5}\cr
+\I&13[21\a2\a31]+[31\a42\a321+]+2[42\a31\a s21$-$]$-$6[21\a21\a21]\cr
+\O&$2\{42\}<31>[s;21]-\ +\ \{31\}<42>[321]+$\cr
+&$\ -\ 6\{21\}<21>[21]\ +\ 13\{21\}<2>[31]$\cr
+\L&$2\{42\}<31>[s;21]-\ +\ \{31\}<42>[321]+$\cr
+&$\ -\ 6\{21\}<21>[21]\ +\ 13\{21\}<2>[31]$\cr}
+\noindent Notice that in the DPMode \SCHUR\ echoes the \O\ list as an
+{\it ordered} list exactly as in the \L\ list. Notice also the ordering that
+\SCHUR\ has adopted, the first group in the list of direct product groups
+takes precedence and so on. Changing the order of the groups will change the
+order of the output list.
+
+\bx{\bf 1.5 Commands and Expressions}
+
+\noindent In \S1.2 to \S1.4 the input and output of lists of items was
+considered. \SCHUR\ can create lists in response to the input of
+commands. Commands can also act on lists to produce new lists. We shall
+frequently use the ambiguous term EXPRession {usually abbreviated to just
+EXPR} to stand for a list or a command or a series of commands that finally
+produces a list. This usage reflects the interactive nature of \SCHUR, it
+allows the user to act on the output to create new output. In many cases
+a user may nest commands inside commands with only the final output being
+displayed by \SCHUR\ with all the intermediate output being suppressed.
+Thus, for example, COMmand1,COMmand2,EXPR would have the action of
+COMmand2 acting on EXPR to produce a new EXPR which would then be acted
+on by COMmand1 to produce a final EXPR which would be ported to the screen.
+It is just this feature that makes \SCHUR\ so versatile. Given a large set
+of basic commands the user is free to combine them in a multitude of
+different ways to achieve the desired results. These features are most
+strongly exploited in the possibility of user defined functions that the
+user can create for particular tasks. These are fully described in the
+appropriate tutorials.
+
+
+\bx{\bf 1.6 Accessing Help Files}
+
+\noindent \SCHUR\ contains a large number of Help files that may be
+accessed
+within \SCHUR.   A complete listing is given in Appendix B. These are pure
+ASCII files and the user is free to modify them and indeed add his or her
+own help files.
+\def\rhead{}
+\vskip8cm
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip4cm&\vtop{\parindent=0pt \hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl Ah, he thought, the truth bursting on him suddenly, nobody grows up.
+Everyone carries around all the selves that they have ever been, intact,
+waiting to be activated in moments of pain, of fear, of danger.
+Everything is retrievable, every shock, every hurt. But perhaps it becomes
+a duty to abandon the stock of time that carries within oneself, to discard
+it in favour of the present, so that one's embrace may be turned outwards to
+the world in which one has made one's home (page 210)}\cr
+&{\rm --- Anita Brookner,} {\it Latecomers}\cr}
+\tabskip=0pt
+\vfill\eject
+
+
+

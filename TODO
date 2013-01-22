@@ -1,0 +1,27 @@
+* Q-functions: bug in o_q ?
+
+* add more examples/description/ tests 
+
+* Create a new 26 branching rule.
+
+* Code cleaning:
+	- still some variable declarations in blocks
+	- still some memory leak (some may be detected by heapstatus and some not)
+
+* trap signal 
+	- to interrupt long calculation and be able to save current state...
+
+* add a tool to search into the help files a kind of "apropos"
+
+* SB_LISToutput must be reworked to be able to save variables with context
+
+* TeX / LaTeX output 
+	- For the moment there is a boolean : TeX output or not, 
+	it must be changed in a variable (normal, TeX, LaTeX) - so the command 
+	may become something like SET_OUTput normal|TeX|LaTeX|List... the last one will
+	then remove the need for the SB_LISToutput command.
+
+* Convert the manual bibliography into BibTeX format.
+
+* include manual directory into autoconf system 
+	- not important

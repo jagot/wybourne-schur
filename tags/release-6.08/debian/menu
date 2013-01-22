@@ -1,0 +1,2 @@
+?package(schur):needs="text" section="Apps/Science"\
+  title="schur" command="/usr/bin/schur"

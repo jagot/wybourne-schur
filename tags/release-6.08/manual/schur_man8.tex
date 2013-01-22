@@ -1,0 +1,596 @@
+\chapter[Examples in Physics, Chemistry and Mathematics]{
+{\titlefont
+\centerline{Examples}
+\centerline{of}
+\centerline{SCHUR}
+\centerline{in}
+\centerline{Physics, Chemistry}
+\centerline{and}
+\centerline{Mathematics}
+}}
+
+
+\section{Introduction}
+
+\noindent In this chapter we give some detailed examples of using \SCHUR\
+in the fields of physics, chemistry and mathematics. In physics we illustrate
+the use of \SCHUR\ in studying group aspects of the Standard Model and its
+extensions in particle physics while for chemistry we look at some aspects
+of the electronic states of the nitrogen molecule, $N_2$.
+Finally we look at the problem
+of the asymptotic behaviour of certain group-subgroup decompositions and
+unimodal distributions. The examples in this chapter should also indicate
+some of the potential of \SCHUR\ in pedagogical as well as research
+situations.
+
+\section{The Simple \texorpdfstring{$SU_3$}{SU3} Quark Model of Baryons and Mesons}
+
+\noindent The simple quark model of the low energy baryons and mesons was
+based upon the group structure $SU_3 \supset U_1^Y \times SU_2^I$ where
+$Y$ is the hypercharge and $I$ the isospin. Using \SCHUR\ in the REPmode
+with the group set as $SU_3$ we find that there are two \irreps\ of
+dimension 3 corresponding to the vector representation $\{1\}$ and its
+conjugate $\{1^2\}$. In the literature these are often designated as
+{\bf 3} and ${\overline{\hbox{\bf 3}}}$. Now to find the subgroup content
+of these two \irreps. We return to the DPMode and thence to the BRMode
+and set the branching rule numbers to 16 1 2 and see that the groups are
+set as SU(3) to U(1) * SU(2). Entering the first \irrep, $\{1\}$ gives
+the result
+\begin{equation}
+\{1\} \rightarrow \{1\}\{1\} + \{-2\}\{0\}\label{eq:7.1}
+\end{equation}
+while entering $\{1^2\}$ gives
+\begin{equation}
+\{1^2\} \rightarrow \{2\}\{0\} + \{-1\}\{1\}\label{eq:7.2}
+\end{equation}
+
+Now to determine the hypercharge Y and isospin I for each \irrep.
+The \irreps\ of the isospin
+group $SU_2^I$ are labelled by a single part partitions, $\{m\}$. Recalling
+the local isomorphism between $SO_3$ and $SU_2$ with $SU_2$ being the
+covering group of $SU_2$ we obtain the usual isospin quantum number $I$ by
+dividing $m$ by 2. i.e. $\{m\} \sim [{m\over 2}]$. In normalising the $U_1$
+\irreps\  for $SU_n \rightarrow U_1 \times SU_{n-1}$ \SCHUR\ ensures that
+they come as integers and satisfy the usual
+tracelessness condition for a $U_1$ group that occurs in a direct product.
+The normalisation is fixed so that the weight of the label of the $U_1$
+\irrep\ associated with the vector \irrep\  $\{1\}$ of $SU_{n-1}$ is of
+unit magnitude.With these remarks in view, the hypercharge $Y$ is one third
+of the $U_1$ weight reported by \SCHUR. Thus in terms of the hypercharge
+$Y$ and the isospin $I$ we could rewrite Eq.~\ref{eq:7.1} and Eq.~\ref{eq:7.2} as
+
+\begin{equation}
+\{1\} \rightarrow (\textstyle{{1\over3},{1\over2}})
+ + (\textstyle{- {2\over3},0})\label{7.1prime}
+ \end{equation}
+and
+\begin{equation}
+\{1^2\} \rightarrow (\textstyle{{2\over3},0})
+ + (\textstyle{- {1\over3},{1\over2}})\label{7.2prime}
+\end{equation}
+
+where the quantum number pairs $Y$ and $I$ are given in curved brackets as
+$(Y,I)$. These quantum numbers are exactly those associated with the
+$(u,d,s)$ quarks and $(\overline{u},\overline{d},\overline{s})$ antiquarks
+respectively. The charges $Q$ of these objects can be deduced from the
+relationship (in units of e)
+
+\begin{equation}
+Q = I_3 + {\textstyle{Y\over2}}\label{eq:7.3}
+\end{equation}
+
+leading to
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}[c]{|c|c|c|c|c|c|}
+\hline
+$SU_3$&quark&$I$&$I_z$&$Y$&$Q$\cr
+\hline
+& $u$& &${1\over2}$&&${2\over3}$\cr
+\cline{2-6}
+&     &&${1\over2}$& &${1\over3}$\cr
+\cline{2-6}
+$\{1\}$&$d$& &$-{1\over2}$& &$-{1\over3}$\cr
+\cline{2-6}
+&$s$&$0$&$0$&$-{2\over3}$&$-{1\over3}$\cr
+\hline
+&  $\bar{u}$& &$-{1\over2}$&&$-{2\over3}$\cr
+\cline{2-6}
+&     &${1\over2}$& &$-{1\over3}$&\cr
+\cline{2-6}
+$\{1^2\}$&$\bar{d}$& &${1\over2}$& &${1\over3}$\cr
+\cline{2-6}
+&$\bar{s}$&$0$&$0$&${2\over3}$&${1\over3}$\cr
+\hline
+\end{tabular}
+\end{center}
+
+Mesons are built from quark-antiquark $(q\overline{q})$ pairs. Returning
+to the REPmode with the group set as for $SU_3$ we find that
+\begin{equation}\{1\} \times \{1^2\} = \{21\} + \{0\}\label{eq:7.4}\end{equation}
+The \irrep\ $\{21\}$ is found to be of dimension 8 and hence we obtain an
+octet and a singlet of mesons. The quantum numbers (Y,I) to be associated
+with members of the octet follow by determination of the
+$SU_3 \rightarrow U_1 \times SU_2$ branching rule in either the DPMode or
+BRMode to give
+
+\begin{equation}
+\{21\} \rightarrow \{3\}\{1\} + \{0\}\{2\} + \{0\}\{0\} + \{-3\}\{1\}
+\label{eq:7.5}
+\end{equation}
+and hence the $(Y,I)$ quantum numbers
+
+\begin{equation}
+\{21\} \rightarrow (1,\textstyle{1\over2}) + (0,1) + (0,0) + (-1,\textstyle{1\over2})\label{eq:7.6}
+\end{equation}
+The meson charges may be determined from Eq.~\ref{eq:7.3} and it is left as an
+exercise to plot out the numbers $(I_3,Y)$ to obtain the familiar display
+of the meson nonet (octet + singlet).
+
+The baryons are built from triple products of quarks (qqq). Evaluating
+the triple product in the REPmode with the group set as for $SU_3$ and
+using the nested command ``prod1,prod1,1'' leads to
+\begin{equation}
+\{1\} \times \{1\} \times \{1\} = \{3\} + 2\{21\} + \{0\}\label{eq:7.7}
+\end{equation}
+
+The \irrep\ $\{3\}$ is of dimension 10 and thus we have obtained
+the \irreps\ associated with a decuplet ($\{3\})$, two octets $(\{21\})$ and
+a singlet ($\{0\}$) of baryons. The $(Y,I)$ quantum numbers associated with
+the baryon octets are exactly the same as those found for the meson octet
+found in Eq.~\ref{eq:7.6}. Those for the decuplet follow from the
+$SU_3 \rightarrow U_1 \times SU_2$ branching rule with \SCHUR\ readily
+yielding
+
+\begin{equation}
+\{3\} \rightarrow \{3\}\{3\} + \{0\}\{2\} + \{-3\}\{1\} + \{-6\}\{0\}
+\label{eq:7.8}
+\end{equation}
+and hence the $(Y,I)$ quantum numbers
+
+\begin{equation}
+\{3\} \rightarrow (1,\textstyle{3\over2}) + (0,1)
+ + (-1,\textstyle{1\over2}) + (-2,0)\label{eq:7.9}
+\end{equation}
+
+Again it is left as an exercise to make the familiar $(I_3,Y)$ plot for the
+baryon decuplet.
+
+The above gives an introduction to using \SCHUR\ as a tool for learning about
+the simple $SU_3$ model of the low energy mesons and baryons. The \SCHUR\
+user should now have enough skill to be able to look at models involving
+additional quarks such as, for example, the charmed quark $(c)$ in $SU_4$.
+\def\rhead{7.2 Unification Models and QCD}
+
+\section{Unification Models and QCD}
+
+\noindent Many attempts have been made to unify the weak and strong
+interactions. Here we use \SCHUR\ to give the group content of some
+well-known examples. The simplest model is that associated with the
+group structure
+
+\begin{equation}
+SU_5 \supset U_1^{Y_{wk}} \times SU_2^{I_{wk}} \times SU_3^c\label{eq:7.10}
+\end{equation}
+
+where the $U_1^{Y_{wk}} \times SU_2^{I_{wk}}$ group is that associated
+with electroweak theory and $SU_3^c$ is the color group of quantum
+chromodynamics (QCD), the theory of strong interactions. For this study it is
+convenient to write the short \SCHUR\ function:
+
+\begin{myverbatim}
+setfn1
+group su5
+enter rv1
+dim [rv1]
+br8 2 3gr1[rv1]
+stop
+\end{myverbatim}
+
+\noindent and to run the function fn1 for the 
+$SU_5$ \irreps\ $\{1\}$, $\{1^4\}$,
+$\{1^2\}$, $\{1^3\}$ and $\{21^3\}$ to yield the following results:
+
+\begin{eqnarray}
+\hbox{\bf 5}\ \{1\}&\rightarrow&
+\{3\}\{1\}\{0\} + \{-2\}\{0\}\{1\} \label{eq:7.11a}\\
+\overline{\hbox{\bf 5}}\ \{1^4\}&\rightarrow&
+\{2\}\{0\}\{1^2 \} + \{-3\}\{1\}\{0\}\label{eq:7.11b}\\
+\hbox{\bf 10}\ \{1^2\}&\rightarrow&
+\{6\}\{0\}\{0\} + \{-1\}\{1\}\{1\} +  \{-4\}\{0\}\{1^2 \}\label{eq:7.11c}\cr
+\overline{\hbox{\bf 10}} \{1^3\}&\rightarrow&
+\{4\}\{0\}\{1\} + \{-1\}\{1\}\{1^2 \} + \{-6\}\{0\}\{0\}\label{eq:7.11d}\cr
+\hbox{\bf 24}\ \{21^3\}&\rightarrow&
+\{5\}\{1\}\{1^2 \} + \{0\}\{2\}\{0\} + \{0\}\{0\}\{21\} + \{0\}\{0\}\{0\}\cr
+&&  + \{-5\}\{1\}\{1\}\label{eq:7.11e}
+\end{eqnarray}
+
+The above results can be rewritten in terms of the quantum numbers
+$(Y^{wk},I^{wk})$ and  the dimensions of the $SU_3^c$ \irreps\ as
+\begin{eqnarray}
+\hbox{\bf 5}\ \{1\}&\rightarrow&
+(1,\textstyle{1\over2},\hbox{\bf 1}^c)
++ (\textstyle{-{2\over3}},0,\hbox{\bf 3}^c)\label{eq:7.12a}\\
+\overline{\hbox{\bf 5}}\ \{1^4\}&\rightarrow&
+(\textstyle{{2\over3}},0,\overline{\hbox{\bf 3}}^c)
+ + (-1,\textstyle{1\over2},\hbox{\bf 1}^c)\label{eq:7.12b}\\
+\hbox{\bf 10}\ \{1^2\}&\rightarrow&
+(2,0,\hbox{\bf 1}^c)
+ + (\textstyle{{1\over3}},{1\over2},\hbox{\bf 3}^c)
+ + (\textstyle{-{4\over3}},0,\overline{\hbox{\bf 3}}^c)\label{eq:7.12c}\\
+\overline{\hbox{\bf 10}} \{1^3\}&\rightarrow&
+(\textstyle{{4\over3}},0,\hbox{\bf 3}^c)
+ + (\textstyle{-{1\over3}},{1\over2},\overline{\hbox{\bf 3}}^c)
+ + (-2,0,\hbox{\bf 1}^c)\label{eq:7.12d}\\
+\hbox{\bf 24}\ \{21^3\}&\rightarrow&
+(\textstyle{{5\over3},{1\over2},}\overline{\hbox{\bf 3}}^c)
+ + (0,1,\hbox{\bf 1}^c) + (0,0,\hbox{\bf 8}^c) + (0,0,\hbox{\bf 1}^c)
+ + (\textstyle{-{5\over3},{1\over2},}\hbox{\bf 3}^c) \label{eq:7.12e}
+\end{eqnarray}
+
+We can associate a family of fermions with the 15 dimensional reducible
+representation
+$\{1^4\} + \{1^2\} \sim \overline{\hbox{5}} + \hbox{\bf 10}$ of
+$SU_5 \supset U_1 \times SU_2 \times SU_3^c$ and a set of 24 bosons with
+the adjoint representation $\{21^3\} \sim \hbox{\bf 24}$. The relevant
+$(Y,I,I_3,Q)$ follow exactly as before to give for the 15 fermions:-
+
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$SU_5$	&	fermion&$I$	&$I_z$	&$Y$	&$Q$	&color\\
+\hline
+      	&	$\nu_L$&	&${1\over2}$&	&$0$	&\\
+$\bar{\hbox{\bf5}}$&        &${1\over2}$&        &$-1$&      &$\hbox{\bf1}^c$\\
+	&$e_L$& 	&$-{1\over2}$&   &$-1$	&\\
+	&$d_L^c$&$0$&$0$&${2\over3}$&${1\over3}$&$\bar{\hbox{\bf3}}^c$\\
+\hline
+	&  $u_L$& &${1\over2}$&	&${2\over3}$	&	\\
+	&	  &${1\over2}$& &${1\over3}$	&	&	$\hbox{\bf3}^c$\\
+${\hbox{\bf10}}$&  $d_L$& &$-{1\over2}$&&$-{1\over3}$	&	\\
+	&$u_L^c$&$0$&$0$&$-{4\over3}$&$-{2\over3}$&$\bar{\hbox{\bf3}}^c$\\
+  	&$e_L^c$&$0$&$0$&$2$&$1$&$\hbox{\bf1}^c$\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent These are precisely the quantum numbers of the first family of 15 fermions
+of the $SU_5$ Grand Unification Theory.
+
+The quantum numbers for the 24 gauge
+bosons follow from Eq.~\ref{eq:7.12e} in a similar manner . Thus
+$(0,0,\hbox{\bf 1}^c)$
+yields the quantum numbers of the photon, $(0,1,\hbox{\bf 1}^c)$ those of
+the $W^\pm$ weakons, with their $Z^0$ partner coming from
+$(0,0,\hbox{\bf 1}^c)$ and $(0,0,\hbox{\bf 8}^c)$ leads to the quantum numbers
+of the eight gluons of QCD.
+
+A disappointing feature of this model is the
+occurence of the fermions in a reducible representation. One might wish to
+search for a group having a single \irrep\ that can be spanned by an entire
+fermion family. Returning to \SCHUR\ and looking at the dimensions of
+rank 5 Lie groups we find there is no suitable group with an appropriate
+15 dimensional \irrep. Setting the group for $SO_{10}$ we find that the
+two basic spin \irreps\ $\Delta_\pm$ are of dimension 16 and decompose
+under $SO_{10} \rightarrow U_1 \times SU_5$ (using branching rule 11 with
+$n = 10$) as
+\begin{eqnarray}
+\Delta_+ &\rightarrow&
+\{3\}\{1^4\} + \{-1\}\{1^2\} + \{-5\}\{0\}\label{eq:7.13a}\\
+\Delta_- &\rightarrow&
+\{5\}\{0\} + \{1\}\{1^3\} + \{-3\}\{1\}\label{eq:7.13b}
+\end{eqnarray}
+
+The decomposition of the $\Delta_+$ \irrep\ of $SO_{10}$ yields the
+$\overline{\hbox{\bf 5}} + \hbox{\bf 10}$ reducible representation of
+$SU_5$ but contains one additional fermion having the quantum numbers of
+a right-handed neutrino.
+
+The above examples should suffice for the user to explore other structures
+in particle physics using \SCHUR.
+
+\section{Electronic States of the \texorpdfstring{$N_2$}{N2} Molecule}
+
+The following example illustrates a number of aspects of applying \SCHUR\
+to the problem of enumerating the electronic states of the nitrogen
+molecule, $N_2$, and at the same time should give the user additional
+insights into using \SCHUR\ and the need, sometimes, to adopt particular
+strategies.
+
+The nitrogen molecule has 14 electrons that we shall consider to be
+distributed among the ten atomic orbitals $(1s, 2s$ and $2p)$. The atomic
+orbitals can be considered as forming a basis for the vector \irrep\
+$\{1\}$ of $SU_{10}$. The two spin states $(m_s = \pm \textstyle{1\over2})$
+give a basis for the vector \irrep\ $\{1\}$ of $SU_2$. The total wavefunction
+should be antisymmetric. For a single particle, combining the spin part
+of the wavefunction with the orbital part leads to a basis for the vector
+\irrep\ $\{1\}$ of the group $U_{20}$. The complete set of antisymmetric
+states formed by the 14 electrons in $N_2$ distributed over the ten
+atomic orbitals will span the $\{1^{14}\}$ \irrep\ of $U_{20}$. To find
+out how many states arise we set the group as for $U_{20}$ and issue the
+command in the DPMode
+$$\hbox{dim}[1\verb|^| !14]$$
+ and are informed that the dimension
+of $\{1^{14}\}$ is 38 760. What are the total spins associated with these
+states? To answer that question issue the command
+$$\hbox{br}5\ 2\ 10\hbox{gr}1[1\verb|^|!14]$$
+and \SCHUR\ responds with
+
+\centerline{Groups are U(2) * U(10)}
+$$\{10\ 4\}\{2\verb|^|4\ 1\verb|^|6 \} + \{95\}\{2\verb|^|5\ 1\verb|^|4 \} +
+\{86\}\{2\verb|^|6\ 1\verb|^|2 \}
+ + \{7\verb|^|2 \}\{2\verb|^|7 \}$$
+If we reset the groups with the command
+$$\hbox{gr}2\hbox{su}2\hbox{su}10$$
+and then\par
+\centerline{std last}
+\noindent we obtain the output
+
+\centerline{Groups are SU(2) * SU(10)}
+$$\{6\}\{1\verb|^|4\} + \{4\}\{2\verb|^|5\ 1\verb|^|4 \} 
++ \{2\}\{2\verb|^|6\ 1\verb|^|2 \} + \{0\}\{2\verb|^|7\}$$
+
+Recalling the isomorphism $SU_2 \sim SO_3$ we can obtain the spin $S$
+by dividing the one part label of the $SU_2$ \irreps\ by 2 alternatively
+we may issue the command\par
+\centerline{au gr1so3 last}
+\noindent giving the output
+
+\centerline{Groups are SO(3) * SU(10)}
+\begin{equation}
+\{3\}\{1\verb|^|4 \} + \{2\}\{2\verb|^|5\ 1\verb|^|4 \} +
+\{1\}\{2\verb|^|6\ 1\verb|^|2\ \}
++ \{0\}\{2\verb|^|7\ \}
+\end{equation}
+
+We can save this result for later use, if desired, by simply issuing the
+command\par
+\centerline{setv1 last}
+\noindent We can recover it anytime later by issuing the command\par
+\centerline{v1}
+\noindent but remember to reset the groups back to SO(3) * SU(10) first if
+the groups have in the meantime been changed.
+
+Computing the dimensions of the above $SU_{10}$ \irreps\ we find there are
+210 states with $S = 3$, 2310 with $S = 2$, 6930 with $S = 1$ and 4950 with
+$S = 0$. Thus the answer to our question is that there are 4950 singlet
+states.
+
+Let us now assume that the the core orbitals $(1s, 2s)$ are separated from
+the valence orbitals $(2p)$. This means that we can consider the orbitals
+as spanning irreps of $SU_{10} \supset SU_2^c \times SU_8^v$. For the
+singlet states of $N_2$ we need the decomposition of the \irrep\
+$\{2\verb|^|7 \}$ under $SU_{10} \supset SU_2^c \times SU_8^v$. To do this set
+the group for $SU_{10}$ and then issue the command\par
+$$\hbox{br}8\ 2\ 8\hbox{gr}1[2\verb|^|7]$$
+\SCHUR\ responds with the output\par
+
+\centerline{Groups are U(1) * SU(2) * SU(8)}
+\begin{equation}\{12 \}\{0\}\{2\verb|^|5 \} + \{2\}\{1\}\{2\verb|^|5 1\}
+ + \{-8\}\{2\}\{2\verb|^|6 \}
+ + \{-8\}\{0\}\{2\verb|^|5 1\verb|^|2 \}\end{equation}
+\begin{equation}  + \{-18  \}\{1\}\{2\verb|^|6 1\}  + \{-28  \}\{0\}\{2\verb|^|7 \}
+\phantom{xxxxxxxxxxxxxxxxxx}\label{eq:7.14}\end{equation}
+What are we to make of the $U_1$ \irreps? Had we branched the vector
+\irrep\ $\{1\}$ we would have obtained the decomposition
+\begin{equation}\{1\} \rightarrow \{8\}\{1\}\{0\} + \{-2\}\{0\}\{1\}\label{eq:7.15}\end{equation}
+Here the interpretation is clear the first \irrep\ is associated with
+a single electron in the core and none in the valence orbitals and the
+second {\it vice versa}. Let $n$, $n_c$ and $n_v$ be the total number of,
+the number of core, and number of valence electrons respectively. Noting
+the Eq.~\ref{eq:7.14} and that
+\begin{equation}n = n_c + n_v\label{eq:7.16}\end{equation}
+we readily conclude that if
+$k$ is the $U_1$ eigenvalue labelling the $U_1$ \irrep\ then
+\begin{equation}
+n_c = {{2n + k}\over{10}}\label{eq:7.17}
+\end{equation}
+
+
+If we issue the command
+
+\centerline{uonediv 10 gr1 uoneadd 28 gr1 last}
+
+\noindent where last is the output given in Eq.~\ref{eq:7.14} we obtain the output
+\begin{eqnarray}
+&&\{4\}\{0\}\{2\verb|^|5 \} + \{3\}\{1\}\{2\verb|^|5 1\} + \{2\}\{2\}\{2\verb|^|6\}\nonumber\\
+&&\quad + \{2\}\{0\}\{2^5 1\verb|^|2 \} + \{1\}\{1\}\{2\verb|^|6 1\}
++ \{0\}\{0\}\{2\verb|^|7 \}\label{eq:7.18}
+\end{eqnarray}
+
+where now for each \irrep\ the first label gives the number of electrons
+$n_c$ occupying core orbitals. The number of electrons $n_v$ occupying
+valence orbitals follows trivially from Eq.~\ref{eq:7.16}.
+
+The total spins $S_c$ and $S_v$ carried by the core and valence electrons
+can now be readily determined. Remembering that we are dealing with
+molecular singlet states we must necessarily have $S_c = S_v$. The first
+term in Eq.~\ref{eq:7.18} has $S_c = 0$ since it coreesponds  to total occupancy
+of the core. The second and fifth terms have $S_c = \textstyle{1\over2}$
+corresponding to single hole in the core for the second and a single
+electron in the core in the fifth. The sixth term corresponds to an
+empty core and hence $S_c = 0$. The third term and fourth term have two
+electrons in the core and thus we could expect $S_c = 0$ or $1$. But for
+the third term the core is orbital symmetric and hence the spin part
+must be antisymmetric leading to $S_c = 0$ whereas the opposite is the case
+for the fourth term and $S_c = 1$.
+
+In general the spins may be quickly determined by noting that for $n$
+electrons in orbital states classified by some  $SU_N$ the \irreps\ are
+all of the form
+\begin{equation}
+\{\lambda\} = \{2^{\textstyle{{n-2S}\over2}}1^{2S}\}\label{eq:7.19}
+\end{equation}
+
+where the length of the partition satisfies
+\begin{equation}
+\ell_\lambda = \textstyle{{{n + 2S}\over2}} \leq N\label{eq:7.20}
+\end{equation}
+
+and if $\ell_\lambda = N$ then there is the $SU_N$ equivalence
+\begin{equation}
+\{\lambda_1,\lambda_2,\ldots,\lambda_N\} \equiv
+\{\lambda_1 - \lambda_N,\lambda_2 - \lambda_N,\ldots,0\}\label{eq:7.21}
+\end{equation}
+
+Thus for 12 electrons in $SU_8$ we have possible \irreps\ of the form
+$\{2^{6-S}\ 1^{2S}\}$ which for $S = 1$ corresponds to $\{2^5\ 1^2\}$
+and hence our assignment of $S_c = S_v = 1$ for the fourth term in
+Eq.~\ref{eq:7.18}.
+
+Now consider the case of the singlet states of $N_2$ with the core fully
+occupied. That leaves 8 electrons in valence orbitals associated with
+the $\{2^5\}$ \irrep\ of $SU_8$. \SCHUR\ gives the dimension of that
+\irrep\ as 1176 and thus we have 1176 singlet states associated with the
+two atoms which we will distinguish by the letters $a$ and $b$. If we now
+perform the branching $SU_8 \rightarrow U_1 \times SU_4^a \times SU_4^b$
+and then use the commands {\bf uoned}iv and {\bf uonea}dd, as before, we
+obtain the \SCHUR\ output
+
+\begin{myverbatim}
+DP>
+br8 4 4 gr1[2^5]
+Groups are   U(1) * SU(4) * SU(4)
+      {24 }{0}{2} + {16 }{1^3 }{21} + {8}{2^3 }{2^2 }
+       + {8}{1^2 }{21^2 } + {0}{2^2 1}{2^2 1} + {0}{1}{1}
+       + {-8}{2^2 }{2^3 } + {-8}{21^2 }{1^2 }
+       + {-16  }{21}{1^3 } + {-24  }{2}{0}
+DP>
+uonediv 8 gr1 uoneadd 40 gr1 last
+      {8}{0}{2} + {7}{1^3 }{21} + {6}{2^3 }{2^2 }
+       + {6}{1^2 }{21^2 } + {5}{2^2 1}{2^2 1} + {5}{1}{1}
+       + {4}{2^2 }{2^3 } + {4}{21^2 }{1^2 }
+       + {3}{21}{1^3 } + {2}{2}{0}
+\end{myverbatim}
+
+\noindent where now the $U_1$ label gives the number of electrons in
+orbitals associated with atom $a$. The corresponding spins associated
+with the respective atoms again follow from Eqs.~\ref{eq:7.19}
+--~\ref{eq:7.21} to give the states
+
+\begin{eqnarray}
+&&\{0\}_8^{a,s}\{2\}_2^{b,s} + \{1^3\}_7^{a,d}\{21\}_3^{b,d}
++ \{2^3\}_6^{a,s}\{2^2\}_4^{b,s} + \{1^2\}_6^{a,t}\{21^2\}_4^{b,t}\nonumber\\
+&&\quad + \{2^2 1\}_5^{a,d}\{2^2 1\}_5^{b,d} +  \{1\}_5^{a,d}\{1\}_5^{b,d}
+ + \{2^2\}_4^{a,s}\{2^3\}_6^{b,s} + \{21^2\}_4^{a,t}\{1^2\}_6^{b,t}\nonumber\\
+&&\quad + \{21\}_3^{a,d}\{1^3\}_7^{b,d} + \{2\}_2^{a,s}\{0\}_8^{b,s}\label{eq:7.22}
+\end{eqnarray}
+
+where the electron numbers are given as subscripts and the superscript
+letters $s,\ d,\ t$ designate singlet, doublet and triplet spin states
+respectively.
+
+The preceding example gives a brief view of the application of \SCHUR\ to
+electronic states of molecules and the user is encouraged to explore
+such topics further.
+
+\section{Plethysms and Asymptopia}
+
+\noindent The user of almost any software package quickly learns its
+limitations. Some problems take too long to execute while others quickly
+exhaust all the memory available to the user. Many of these problems
+cannot be overcome simply by the acquisition of a larger and faster
+computer. They, in principle, become combinatorially explosive and even
+a better algorithm will not significantly improve the situation. In these
+cases alternative strategies have to be devised. For large problems we may
+no longer be interested in individual numbers but rather in their asymptotic
+behaviour. The future is more likely to be found in asymptopia rather than
+in utopia. Plethysms form an example of a combinatorially explosive
+situation which we will now briefly explore, for a very restricted case,
+by way of several open-ended user exercises.
+
+
+\noindent Suppose the rotation group $SO_3$ is embedded in the unitary
+group $U_{2j + 1}$ so that under $U_{2j + 1} \Rightarrow SO_3$ the vector
+representation $\{1\} \rightarrow [j]$. An arbitrary \irrep\  $\{\lambda\}$
+of $U_{2j + 1}$  decomposes into \irreps\ $[J]$ of $SO_3$ as
+\begin{equation}[j] \otimes \{\lambda\} = \sum_J c_J^{\{\lambda\}} [J]\label{eq:7.23}\end{equation}
+where the coefficients $c_J^{\{\lambda\}}$ are non-negative integers. These
+coefficients may be calculated using branching rule 7. In evaluating these
+coefficients \SCHUR\  uses a method involving polynomial division rather
+than the usual plethysm routines. It is worth noting the identity, for
+$SO_3$,
+\begin{equation}
+[j] \otimes \{1^n\} = [(2j - n + 1)/2] \otimes \{n\} \label{eq:7.24}
+\end{equation}
+
+as the symmetric plethysms are evaluated much faster than the corresponding
+antisymmetric $SO_3$ plethysms.
+
+Choose $j = 8$ and determine the decomposition of the $U_{2j + 1}$
+\irreps\  $\{n\}$ for values of $n \leq 13$ (Going to $n \geq 14$ will create
+problems for users of 16-bit computers as then many of the coefficients exceed {\it MaxInt}).
+Observe the strong tendency to a unimodal distribution of the
+$c_J^{\{\lambda\}}$ with respect to $J$. Can we approximate the form of the
+distribution?
+
+For sufficiently large $j$ and $w_\lambda$ we have
+\begin{equation}
+c_J^{\{\lambda\}} \sim A(J + {1\over2})\exp\left[- {{(J + {1\over2})^2}
+\over{2\sigma(j,\lambda)^2}}\right]\label{eq:7.25}
+\end{equation}
+
+Replacing summations by integration leads to
+\begin{eqnarray}\sum_J c_J^{\{\lambda\}}& \sim& A\int_0^\infty
+(J + {1\over2})\exp\left[- {{(J + {1\over2})^2}
+\over{2\sigma(j,\lambda)^2}}\right]dJ\nonumber\\
+& =& A\sigma(j,\lambda)^2\label{eq:7.26}
+\end{eqnarray}
+
+The left-hand-side of Eq.~\ref{eq:7.26} is the sum of the coefficients as computed
+by the \SCHUR\ command {\bf countc}.
+
+Likewise
+\begin{eqnarray}
+\sum_J (2J + 1)c_J^{\{\lambda\}} & \sim& A\sigma(j,\lambda)^3\sqrt{2\pi}\nonumber\\
+& =& Dim_\lambda\label{eq:7.27}
+\end{eqnarray}
+
+where $Dim_\lambda$ is the dimension of the \irrep\ $\{\lambda\}$ of
+$U_{2j + 1}$ furthermore
+\begin{eqnarray}
+\sum_J J(J + 1)(2J + 1)c_J^{\{\lambda\}} & \sim& A\sigma(j,\lambda)^3\sqrt{2\pi}
+(3\sigma(j,\lambda)^2 - {1\over4})\nonumber\\
+& =& j(j + 1)(2j + 1)I_2^{\{\lambda\}}\label{eq:7.28}
+\end{eqnarray}
+
+where $I_2^{\{\lambda\}}$ is the second-order Dynkyn index for the \irrep\
+$\{\lambda\}$ of $U_{2j + 1}$. The factor $j(j + 1)(2j + 1)$ appearing in
+the right-hand-side of Eq.~\ref{eq:7.28} arises from matching the normalisation of
+second-order Dynkin indexes for the two groups.
+
+Let $J_m$ denote the $SO_3$ \irrep\ $[J_m]$ associated with
+the maximal coefficient $c_{J_m}^{\{\lambda\}}$. We find
+
+\begin{equation}
+J_m \sim \sigma(j,\lambda) - {1\over2} \qquad c_{J_m}^{\{\lambda\}} \sim A
+\sigma(j,\lambda)\exp(-{1\over2})\label{eq:7.29}
+\end{equation}
+
+Use of the above results leads to
+\begin{equation}
+\sigma(j,\lambda) \sim \sqrt{{{j(j + 1)(2j + 1) I_2^{\{\lambda\}}}
+\over{3 Dim_\lambda}}}\label{eq:7.30}
+\end{equation}
+
+Thus all the parameters defining the distribution can be directly calculated
+by \SCHUR\ within the group $SU_{2j + 1}$. But how closely does the
+distribution given in Eq.~\ref{eq:7.25} approximate the exact calculations by
+\SCHUR? That is left as an exercise for the user. Perhaps the user can
+obtain a better approximation and explore the many aspects of the
+asymptotic distribution of the coefficients generated by \SCHUR.
+
+\vfill
+
+\tabskip=1em plus3em minus1em
+\halign to\hsize{#\hskip4cm&\vtop{\parindent=0pt \hsize=8cm
+\hangindent.5em\strut#\strut}\cr
+&{\sl If your experiment needs statistics you ought to have done a
+better experiment}\cr
+&{\rm --- Ernest Rutherford} {\it 1851--1937}\cr}
+\tabskip=0pt
+
+\vfill
