@@ -1,6 +1,7 @@
 # ifndef Apropos_H
 # define Apropos_H 1
 
+# include <strings.h>
 # include <string.h>
 # include "standard.h"
 # include "define.h"

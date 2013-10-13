@@ -70,9 +70,9 @@ sp2nk (ocharptr * list, int n, int k)
 	  pp = k / 2;
 	  slist = spseries (nn, k);
 	  if (tempt->val.A[1] == 0)
-	    restrict (&slist, 1, 'e');
+	    schur_restrict (&slist, 1, 'e');
 	  else if (tempt->val.A[1] == 1)
-	    restrict (&slist, 1, 'o');
+	    schur_restrict (&slist, 1, 'o');
 	  tlist = slist;
 	  while (tlist != NULL)
 	    {
@@ -115,8 +115,8 @@ sp2spun (termptr * list, int k, int n, int m)
 
   g = n / 2;
   temp = spun (&(*list), k, g);
-  restrict (&temp, k, 'l');
-  restrict (&temp, m, 'w');
+  schur_restrict (&temp, k, 'l');
+  schur_restrict (&temp, m, 'w');
   snu (&mtemp);
   mtemp->mult = 1;
   mtemp->val = nolls;
@@ -128,7 +128,7 @@ sp2spun (termptr * list, int k, int n, int m)
   ldisp (&temp);
   temp = useseries ('d', mtemp, false, true, n);
   ldisp (&mtemp);
-  restrict (&temp, g, 'l');
+  schur_restrict (&temp, g, 'l');
   R242 = temp;
   return R242;
 }
@@ -157,7 +157,7 @@ spun (termptr * list, int k, int n)
   list1 = (termptr) signseq (&(*list), k, m, tag, ppp, false);
   list2 = rseries (m, 'd');
   temp = louter2 (list1, list2, m);
-  restrict (&temp, w1, 'w');
+  schur_restrict (&temp, w1, 'w');
   ldisp (&list1);
   ldisp (&list2);
   add (&newlist, &temp);
@@ -321,7 +321,7 @@ sprun (ocharptr * list, int n)
   if (wtfrm (&(*list)->val) == 0)
     r = r - 1;
   slist = spun (&nlist, k, t);
-  restrict (&slist, r, 'w');
+  schur_restrict (&slist, r, 'w');
   plist = louter2 (eta, slist, t);
   ldisp (&slist);
   dispsfn (&nlist);
@@ -1701,7 +1701,7 @@ snchar (termptr class, int leng)
       temp->next = NULL;
       templist = (termptr) powersumtosfn (temp);
       dispsfn (&temp);
-      restrict (&templist, leng, 'l');
+      schur_restrict (&templist, leng, 'l');
       dummy = louter2 (newlist, templist, leng);
       ldisp (&newlist);
       ldisp (&templist);
@@ -1724,7 +1724,7 @@ gensfnlist (int n)
   sfn1->val.A[1] = n;
   tempsfn = useseries ('f', sfn1, true, false, k);
   dispsfn (&sfn1);
-  restrict (&tempsfn, -n, 'w');
+  schur_restrict (&tempsfn, -n, 'w');
   return tempsfn;
 }
 
@@ -1766,7 +1766,7 @@ swapgroups (prodtype list, int gr1, int gr2)
 	}
       swapgroupname (gr1, gr2);
       top = list;
-      psort (&top, true);
+      schur_psort (&top, true);
     }
   else
     {
@@ -1926,7 +1926,7 @@ soncun (termptr * list, int k, int n)
   list1 = (termptr) signseq (&(*list), k, m, 'a', ppp, false);
   list2 = rseries (m, 'b');
   temp = louter2 (list1, list2, m);
-  restrict (&temp, w1, 'w');
+  schur_restrict (&temp, w1, 'w');
   ldisp (&list1);
   ldisp (&list2);
   add (&newlist, &temp);
@@ -1961,7 +1961,7 @@ soncbrun (ocharptr * list, int n)
   if (wtfrm (&(*list)->val) == 0)
     r = r - 1;
   slist = soncun (&nlist, k, t);
-  restrict (&slist, r, 'w');
+  schur_restrict (&slist, r, 'w');
   plist = louter2 (eta, slist, t);
   ldisp (&slist);
   dispsfn (&nlist);

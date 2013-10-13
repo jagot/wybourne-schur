@@ -74,7 +74,7 @@ DisplayHelp(void)
   printf("-d : start in debug mode\n");
   printf("-h : display this help\n");
   printf("-q : a bit more quiet, may be useful for shell scripts\n");
-  printf("-s filename : read filename as a script for SCHUR\n");
+  printf("-f filename : read filename as a script for SCHUR\n");
   printf("-v : display version and stop\n");
 
   printf("\nPlease report bugs to\n");
@@ -95,7 +95,6 @@ main (int argc, char *argv[])
 {  
   char c;
   int option_index = 0;
-  bool quiet;
 
   const char* script_filename = NULL;
 

@@ -30,7 +30,7 @@ if test -r $SRC; then
 
 	  if diff -w $fic.exp $fic.res >$fic.diff ; then
 	    rm $fic.{cmds,res,exp,diff}
-	    rm $localfic $localfic.log
+	    rm $localfic 
 	    echo OK
 	  else
 	    cat $fic.diff

@@ -66,8 +66,8 @@ scalarinner (int n, int k)
   sfn->val.A[1] = n;
   sfn1 = useseries ('f', sfn, true, false, n);
   dispsfn (&sfn);
-  restrict (&sfn1, -n, 'w');
-  restrict (&sfn1, k, 'l');
+  schur_restrict (&sfn1, -n, 'w');
+  schur_restrict (&sfn1, k, 'l');
   while (sfn1 != NULL)
     {
       register termptr W3 = &(*sfn1);
@@ -323,7 +323,7 @@ restrict2 (termptr * list, int limitx, char action, bool exactComparison)
 }
 
 void
-restrict (termptr * list, int limitx, char action)
+schur_restrict (termptr * list, int limitx, char action)
 {
   bool okx;
   int f, av, l, wt, mu, rankk;
@@ -520,7 +520,7 @@ prestrict (prodtype * list, int limitx, char action)
 	  ptr1 = ptr1->next;
 	}
     }
-  psort (&(*list), true);
+  schur_psort (&(*list), true);
 }
 
 void
@@ -712,7 +712,7 @@ crunchup (prodtype pr, int n)
     }
   nprod = nprod - 1;
   putgroup (currgrp);
-  psort (&pr, true);
+  schur_psort (&pr, true);
   return pr;
 }
 
@@ -2522,7 +2522,7 @@ pwrestrict (prodtype list, int wt, int pno, char ch)
       dispprod (&temp);
       list = list->next;
     }
-  psort (&newlist, true);
+  schur_psort (&newlist, true);
   return newlist;
 }
 

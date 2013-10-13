@@ -247,7 +247,7 @@ getsfn (text * fyle, string0 * buffg, int *p)
       readint (&(*buffg), &(*p), &n);
       sfn2 = getsfn (&(*fyle), &(*buffg), &(*p));
       sfn1 = sfncopy (sfn2);
-      restrict (&sfn2, n, 'w');
+      schur_restrict (&sfn2, n, 'w');
       srjctindex = srjctindex - 1;
       sfn3 = sfnmult (-1, sfn2);
       sfn = ladd (sfn1, sfn3);
@@ -400,14 +400,14 @@ getsfn (text * fyle, string0 * buffg, int *p)
     {
       readint (&(*buffg), &(*p), &n);
       sfn = getsfn (&(*fyle), &(*buffg), &(*p));
-      restrict (&sfn, n, 'f');
+      schur_restrict (&sfn, n, 'f');
       srjctindex = srjctindex - 1;
     }
   else if (interp ("frobenius", word, 4))
     {
       readint (&(*buffg), &(*p), &n);
       sfn = getsfn (&(*fyle), &(*buffg), &(*p));
-      restrict (&sfn, n, 'x');
+      schur_restrict (&sfn, n, 'x');
       srjctindex = srjctindex - 1;
     }
   else if (interp ("m_to_fsymmfn", word, 6))
@@ -433,13 +433,13 @@ getsfn (text * fyle, string0 * buffg, int *p)
   else if (interp ("rm_oddrksfnsonly", word, 7))
     {
       sfn = getsfn (&(*fyle), &(*buffg), &(*p));
-      restrict (&sfn, 1, 'p');
+      schur_restrict (&sfn, 1, 'p');
       srjctindex = srjctindex - 1;
     }
   else if (interp ("rm_oddwtinlist", word, 7))
     {
       sfn = getsfn (&(*fyle), &(*buffg), &(*p));
-      restrict (&sfn, 1, 'e');
+      schur_restrict (&sfn, 1, 'e');
       srjctindex = srjctindex - 1;
     }
   else if (interp ("exitmode", word, 4))
@@ -537,7 +537,7 @@ getsfn (text * fyle, string0 * buffg, int *p)
     {
       readint (&(*buffg), &(*p), &n);
       sfn = getsfn (&(*fyle), &(*buffg), &(*p));
-      restrict (&sfn, n, 'l');
+      schur_restrict (&sfn, n, 'l');
       srjctindex = srjctindex - 1;
     }
   else if (interp ("makewtofsfnton", word, 4))
@@ -597,14 +597,14 @@ getsfn (text * fyle, string0 * buffg, int *p)
     {
       sfn = getsfn (&(*fyle), &(*buffg), &(*p));
       n = 0;
-      restrict (&sfn, 1, 'q');
+      schur_restrict (&sfn, 1, 'q');
       srjctindex = srjctindex - 1;
     }
   else if (interp ("rm_evenwtinlist", word, 8))
     {
       sfn = getsfn (&(*fyle), &(*buffg), &(*p));
       n = 0;
-      restrict (&sfn, 1, 'o');
+      schur_restrict (&sfn, 1, 'o');
       srjctindex = srjctindex - 1;
     }
   else if (interp ("o_pfnproduct", word, 3))
@@ -999,7 +999,7 @@ getsfn (text * fyle, string0 * buffg, int *p)
     {
       readint (&(*buffg), &(*p), &n);
       sfn = getsfn (&(*fyle), &(*buffg), &(*p));
-      restrict (&sfn, n, 'w');
+      schur_restrict (&sfn, n, 'w');
       srjctindex = srjctindex - 1;
     }
   else if (interp ("mult_select", word, 6))
@@ -1029,7 +1029,7 @@ getsfn (text * fyle, string0 * buffg, int *p)
 	{
 	  sfn = getsfn (&(*fyle), &(*buffg), &(*p));
 	  n = -1;
-	  restrict (&sfn, n, word1[0]);
+	  schur_restrict (&sfn, n, word1[0]);
 	  srjctindex = srjctindex - 1;
 	}
       else
@@ -1724,7 +1724,7 @@ pmu (text * fyle, string0 * buffg, int *p, int ss)
     }
   newlist = list;
   newlist = prodexpand (newlist);
-  psort (&newlist, true);
+  schur_psort (&newlist, true);
   R323 = newlist;
   return R323;
 } // prodtype
@@ -1925,7 +1925,7 @@ pbranch (text * fyle, string0 * buffg, int *p)
 	      if (echo)
 		putgroup1 (currgrp, 1);
 	      /*echo = false; *//*1/1/98 */
-	      psort (&pr, true);
+	      schur_psort (&pr, true);
 	    }
 	  else
 	    inform ("Sorry -try again", cr);
@@ -2107,7 +2107,7 @@ rule (text * fyle, string0 * buffg, int *p)
       if ((op[jr] == 5) && (!mylist))
 	ldisp (&zeta);
       pstackhandle (sublist);
-      psort (&sublist, true);
+      schur_psort (&sublist, true);
       R326 = sublist;
     } else { 			// if not sum
       series = false;
@@ -2222,7 +2222,7 @@ rule (text * fyle, string0 * buffg, int *p)
 	  top = top->next;
 	}
       ldisp (&plist);
-      psort (&prd, true);
+      schur_psort (&prd, true);
       R326 = prd;
     }
   return R326;
@@ -2262,7 +2262,7 @@ pautom (text * fyle, string0 * buffg, int *p)
 	  newlist = ptr;
 	  newlist = prodexpand (newlist);
 	  pdisp (&ptr);
-	  psort (&newlist, true);
+	  schur_psort (&newlist, true);
 	}
     }
   if (echo)
@@ -2353,7 +2353,7 @@ readprod (text * fyle, string0 * buffg, int *p, prodtype * plist)
     (*p) = (*p) + 1;
   if (((leftb == rightb) && (leftb != 0)) && (k != bcol))
     {
-      psort (&sublist, true);
+      schur_psort (&sublist, true);
       (*plist) = sublist;
       sublist = NULL;
     }

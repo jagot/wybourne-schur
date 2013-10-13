@@ -244,7 +244,8 @@ readacard (text * fyle, string0 * buffx, int *p)
   *p = 1;
 
   memset (buffx->A, ' ', bcol);
-  use_readline = (use_readline && isatty (fileno (stdin)));
+  //use_readline = (use_readline && isatty (fileno (stdin)));
+  use_readline = (use_readline && isatty (STDIN_FILENO));
 
   i = 1;
   if (fnex && prompt[0] == '\0')	//we are reading a user-defined function and not enter

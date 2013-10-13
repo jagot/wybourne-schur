@@ -689,7 +689,7 @@ ibranch (text * fyle, string0 * buff, int *p)
 			  pr = top;
 			  /*su1crunch(&pr); */
 			  pr = pmodify (pr);
-			  psort (&pr, true);
+			  schur_psort (&pr, true);
 			  if (orderlist)
 			    pr = preverselist (pr);
 			  putprod (pr);

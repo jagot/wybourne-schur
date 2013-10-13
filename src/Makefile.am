@@ -24,4 +24,4 @@ schur_SOURCES = define.h dim.h Getl.h g.h gr.h m.h q1.h q2.h r.h s0.h s1.h s2.h 
 		schur.c
 		
 schur_LDADD = $(LIBREADLINE)
-AM_CFLAGS =  -Wall -Wmissing-prototypes -Wno-parentheses -DDATADIR=\"$(pkgdatadir)\" -DOSTYPE=\"$(build_os)\"
+AM_CFLAGS =  -Wall -Wmissing-prototypes -Wno-parentheses  -DDATADIR=\"$(pkgdatadir)\" -DOSTYPE=\"$(build_os)\"

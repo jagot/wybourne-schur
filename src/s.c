@@ -52,10 +52,10 @@ spseries (int n, int k)
   termptr list, temp;
 
   temp = seriesx ('f', setlimit, full);
-  restrict (&temp, k, 'l');
+  schur_restrict (&temp, k, 'l');
   list = lconjgte (temp);
-  restrict (&list, n, 'f');
-  restrict (&list, k, 'z');
+  schur_restrict (&list, n, 'f');
+  schur_restrict (&list, k, 'z');
   temp = lconjgte (list);
   R165 = temp;
   return R165;
@@ -68,7 +68,7 @@ rseries (int n, char tag)
   termptr temp;
 
   temp = seriesx (tag, setlimit, full);
-  restrict (&temp, n, 'l');
+  schur_restrict (&temp, n, 'l');
   R166 = temp;
   return R166;
 }

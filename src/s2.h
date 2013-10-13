@@ -4,7 +4,7 @@ void partsrep(ocharptr *, int, int);
 
 void categrze(termptr *, termarray *);
 
-void restrict(termptr *, int, char);
+void schur_restrict(termptr *, int, char);
 void restrict2(termptr *, int, char, bool);
 void rrestrict(ocharptr *, int, char);
 void prestrict(prodtype *, int, char);

@@ -1055,7 +1055,7 @@ supqu1br (ocharptr irrep, int n, int m, int n2, int m2, int ss)
       spinn = irrep->spin;
       zeta = skcompat (irrep->val);
       if ((ss == 0))
-	restrict (&zeta, -m, 'w');
+	schur_restrict (&zeta, -m, 'w');
       while (zeta != NULL)
 	{
 	  tzeta = zeta;

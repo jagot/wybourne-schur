@@ -443,7 +443,7 @@ pmodify (prodtype p1)
     p11 = p1;
     if (osptest)
         p11 = prodexpand (p11);
-    psort (&p11, true);
+    schur_psort (&p11, true);
     group = currgrp.A[1 - 1].name;
     return p11;
 }

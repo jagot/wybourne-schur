@@ -407,7 +407,7 @@ osort (ocharptr * head, bool reverse)
 
 
 void
-psort (prodtype * head, bool reverse)
+schur_psort (prodtype * head, bool reverse)
 {
   prodtype lastptr, sortedlist, test, temp, tail;
   int ord;
@@ -1727,7 +1727,7 @@ prodcopy (prodtype prd)
     }
   lastptr = head;
   head = head->next;
-  psort (&head, true);
+  schur_psort (&head, true);
   dispprod (&lastptr);
   return head;
 }
@@ -1999,7 +1999,7 @@ prodadd (prodtype a, prodtype b)
     }
   lastptr = head;
   head = head->next;
-  psort (&head, true);
+  schur_psort (&head, true);
   dispprod (&lastptr);
   return head;
 }

@@ -168,22 +168,22 @@ signseq (termptr * list, int k, int n, char tag, bool ppp, bool song)
 
       slist = sfnmult (mm, plist);
       ldisp (&plist);
-      restrict (&slist, nn, 'l');
+      schur_restrict (&slist, nn, 'l');
       if ((!song))
 	{
 	  if (((tag == 'c') || ((bool) ((k) & 1) && (tag == 'a'))))
 	    {
 	      if ((assoc == star))
-		restrict (&slist, 1, 'q');
+		schur_restrict (&slist, 1, 'q');
 	      else if ((assoc == nostar))
-		restrict (&slist, 1, 'p');
+		schur_restrict (&slist, 1, 'p');
 	    }
 	  if ((tag == 'g'))
 	    {
 	      if ((assoc == star))
-		restrict (&slist, 1, 'o');
+		schur_restrict (&slist, 1, 'o');
 	      else
-		restrict (&slist, 1, 'e');
+		schur_restrict (&slist, 1, 'e');
 	    }
 	}
       snu (&ones);
@@ -202,7 +202,7 @@ signseq (termptr * list, int k, int n, char tag, bool ppp, bool song)
       ldisp (&temp);
       dispsfn (&ones);
       stndise (&tlist);
-      restrict (&tlist, nn, 'l');
+      schur_restrict (&tlist, nn, 'l');
 
       sort (&tlist, true);
     }
@@ -890,7 +890,7 @@ plethfactor (termptr list, termptr tterm)
 		  dispsfn (&temp1);
 		  temp1 = temp0;
 		  temp0 = louter (temp1, dummy);
-		  restrict (&temp0, plwt, 'w');
+		  schur_restrict (&temp0, plwt, 'w');
 		  ldisp (&temp1);
 		  ldisp (&dummy);
 		  i = i + 1;
@@ -1148,7 +1148,7 @@ listplethterm (termptr list, termptr tterm, bool suppress)
 	  pres = louter (res, ptr);
 	  ldisp (&ptr);
 	  ldisp (&res);
-	  restrict (&pres, plwt, 'w');
+	  schur_restrict (&pres, plwt, 'w');
 	  if (pres != NULL)
 	    merge (&dres, &pres, true, true);
 	  /* } */

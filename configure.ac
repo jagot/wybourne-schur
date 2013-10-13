@@ -20,7 +20,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
-AC_INIT(SCHUR, 6.08, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr)
+AC_INIT(SCHUR, 6.09, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr)
 AC_CONFIG_HEADER([config.h])
 
 # Checks for programs.
@@ -79,7 +79,7 @@ AC_CONFIG_FILES([schur.iss
 		 help/Makefile
 		 tests/Makefile
 		 ])
-AC_SUBST(CFLAGS,["-g -O3 -fno-inline-functions"])
+AC_SUBST(CFLAGS,["-g -O3 -std=c99"])
 
 AC_CANONICAL_BUILD
 

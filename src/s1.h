@@ -3,7 +3,7 @@ void qup(termptr *);
 int qlen(frame);
 int qqlen(frame);
 
-void psort(prodtype *,bool);
+void schur_psort(prodtype *,bool);
 void Qsort(termptr *,bool);
 void sort(termptr *,bool);
 void osort(ocharptr *,bool);

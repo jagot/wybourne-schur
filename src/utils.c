@@ -24,6 +24,7 @@
 
 # include <stdio.h>
 # include <strings.h>
+# include <string.h>
 # include <stdarg.h>
 # include "standard.h"
 # include "define.h"
@@ -42,6 +43,14 @@ locase (char ch)
     return ((unsigned) (ch) + 'a' - 'A');
   else
     return ch;
+}
+
+char *
+strdup(char *old)
+{
+  size_t len = strlen(old) + 1; 
+  char *new = malloc(len); 
+  return new ? memcpy(new, old, len) : NULL;
 }
 
 void
@@ -83,10 +92,12 @@ inform (char *message, char comm)
 
   if ((ptr2 = rindex (ptr, ';')) != NULL)
     *ptr2 = '\0';
-  print (ptr);
-  fflush (output.fp);
-  if (comm == cr)
-    print ("\n");
+  if (! quiet) {
+  	print (ptr);
+  	fflush (output.fp);
+  	if (comm == cr)
+    		print ("\n");
+  }
   echo = true;
   free (ptr);
 }

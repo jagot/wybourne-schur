@@ -1135,7 +1135,7 @@ fullx (int n)
   sfn->val.A[1] = n;
   sfn1 = useseries ('f', sfn, true, false, p);
   dispsfn (&sfn);
-  restrict (&sfn1, -n, 'w');
+  schur_restrict (&sfn1, -n, 'w');
   limit (&sfn1, 1);
   R232 = sfn1;
   return R232;
@@ -1743,9 +1743,9 @@ genunlist (ocharptr plrep, groop grp, bool zeroone)
 
   temp = seriesx ('m', plwt, full);
   if (zeroone)
-    restrict (&temp, 1, 'e');
+    schur_restrict (&temp, 1, 'e');
   else
-    restrict (&temp, 1, 'o');
+    schur_restrict (&temp, 1, 'o');
   newlist = sfntochrc (temp, false, ' ');
   ldisp (&temp);
   clist = unpleth (newlist, plrep, grp);

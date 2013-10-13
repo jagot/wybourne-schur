@@ -29,7 +29,7 @@
 #include <dirent.h>
 #include <errno.h>
 #include <strings.h>
-
+#include <string.h>
 
 #include "dim.h"
 #include "type.h"

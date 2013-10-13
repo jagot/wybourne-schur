@@ -104,7 +104,7 @@ tspncprod (ocharptr left, ocharptr right, int n)
 
   modspnsfn (&ds, nnn, kk + ll);
   restx = setlimit - pr - pl;
-  restrict (&ds, restx, 'w');
+  schur_restrict (&ds, restx, 'w');
 
   if ((bool) ((ll) & 1))
     tag = 'g';
@@ -124,7 +124,7 @@ tspncprod (ocharptr left, ocharptr right, int n)
 
   restx = setlimit - pr;
   modspnsfn (&nu, nnn, kk + ll);
-  restrict (&nu, restx, 'w');
+  schur_restrict (&nu, restx, 'w');
   if ((bool) ((kk) & 1))
     tag = 'g';
   else
@@ -142,7 +142,7 @@ tspncprod (ocharptr left, ocharptr right, int n)
   nuu = signseq (&dummyy, kk, nnn, tag, ppp, false);
   modspnsfn (&nuu, nnn, kk + ll);
   restx = setlimit - pl;
-  restrict (&nuu, restx, 'w');
+  schur_restrict (&nuu, restx, 'w');
   nud = louter2 (nu, nuu, nnn);
   modspnsfn (&nud, nnn, kk + ll);
   ldisp (&nu);
@@ -150,7 +150,7 @@ tspncprod (ocharptr left, ocharptr right, int n)
   dispsfn (&dummy);
   dispsfn (&dummyy);
   munu = louter2 (ds, nud, nnn);
-  restrict (&munu, setlimit, 'w');
+  schur_restrict (&munu, setlimit, 'w');
   ldisp (&ds);
   ldisp (&nud);
   modspnsfn (&munu, nnn, kk + ll);
@@ -562,7 +562,7 @@ pkronk (prodtype p1, prodtype p2)
 	  p22 = p2;
 	  p11 = p11->next;
 	}
-      psort (&sublist, true);
+      schur_psort (&sublist, true);
       R274 = sublist;
       sublist = NULL;
     }
@@ -669,7 +669,7 @@ contract (prodtype pr, int n, int m, char *wrd)
   nprod = nprod - 1;
   putgroup (currgrp);
   top = pr;
-  psort (&top, true);
+  schur_psort (&top, true);
   R275 = top;
   return R275;
 }
@@ -1724,7 +1724,7 @@ spncprod (ocharptr left, ocharptr right, int n)
       ldisp (&ds);
       ldisp (&nu);
       munu = louter2 (mu, nud, nnn);
-      restrict (&munu, restx, 'w');
+      schur_restrict (&munu, restx, 'w');
       dispsfn (&mu);
       ldisp (&nud);
       nud = munu;
@@ -2474,7 +2474,7 @@ soncprod (ocharptr left, ocharptr right, int n)
   mu->val.A[maxdim] = 0;
   ds = rseries (nnn, 'b');
   restx = setlimit - pr - pl;
-  restrict (&ds, restx, 'w');
+  schur_restrict (&ds, restx, 'w');
   /*if (ll & 1)
     tag = 'a'; */
   snu (&templist);
@@ -2488,7 +2488,7 @@ soncprod (ocharptr left, ocharptr right, int n)
     ppp = false;
   nu = signseq (&dummy, ll, nnn, 'a', ppp, false);
   restx = setlimit - pr;
-  restrict (&nu, restx, 'w');
+  schur_restrict (&nu, restx, 'w');
   snu (&templ);
   templ->mult = left->mult;
   templ->val = left->val;
@@ -2500,14 +2500,14 @@ soncprod (ocharptr left, ocharptr right, int n)
     ppp = false;
   nuu = signseq (&dummyy, kk, nnn, 'a', ppp, false);
   restx = setlimit - pl;
-  restrict (&nuu, restx, 'w');
+  schur_restrict (&nuu, restx, 'w');
   nud = louter2 (nu, nuu, nnn);
   ldisp (&nu);
   ldisp (&nuu);
   dispsfn (&dummy);
   dispsfn (&dummyy);
   munu = louter2 (ds, nud, nnn);
-  restrict (&munu, setlimit, 'w');
+  schur_restrict (&munu, setlimit, 'w');
   ldisp (&ds);
   ldisp (&nud);
   nudd = munu;

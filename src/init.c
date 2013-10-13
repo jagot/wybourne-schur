@@ -31,6 +31,7 @@
 # include <sys/types.h>
 # include <dirent.h>
 # include <limits.h>
+# include <strings.h>
 
 # include "standard.h"
 # include "define.h"

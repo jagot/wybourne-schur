@@ -39,7 +39,7 @@ bool	logging, f4load, e6g2load, e6load, e7load, e7e6load,e6f4load,
 	digits, gotline,  bell, qfn, orderlist,
 	pow_note, redu, tex, nreduce, xreduce, sslab,
 	qspecial, poly, qtest, color, pfn, dimb, sb_conj, sb_ListOutput,
-	ibm, mmono, homo, elem, forg, psum, debug_schur, sb_prog;
+	ibm, mmono, homo, elem, forg, psum, debug_schur, sb_prog, quiet;
 
 text	f4file, e6file, e6g2file, u27e6, su56e7, e7file,e6f4,f4g2,so26f4,
 	e7e6file, su248e8, e8file, file1, file2, e8so16,e6su3g2,e8f4g2,

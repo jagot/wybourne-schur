@@ -44,6 +44,7 @@
 
 /* string functions */
 char locase(char );
+char *strdup(char *); /* not defined in C99 */
 void strcpylowercase(char *, char *);
 void strcpyuppercase(char *, char*);
 int charval(char);
