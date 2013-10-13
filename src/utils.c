@@ -45,6 +45,7 @@ locase (char ch)
     return ch;
 }
 
+#ifndef __GNUC__
 char *
 strdup(char *old)
 {
@@ -52,6 +53,7 @@ strdup(char *old)
   char *new = malloc(len); 
   return new ? memcpy(new, old, len) : NULL;
 }
+#endif
 
 void
 strcpylowercase (char *dest, char *src)

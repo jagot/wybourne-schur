@@ -24,7 +24,10 @@ AC_INIT(SCHUR, 6.09, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr)
 AC_CONFIG_HEADER([config.h])
 
 # Checks for programs.
-AC_PROG_CC
+#define ac_cv_prog_cc_c99
+AC_PROG_CC_C99
+AC_USE_SYSTEM_EXTENSIONS(_GNU_SOURCE)
+
 # for automake (tests validation checks)
 AC_CHECK_PROGS(LEX, flex lex, "./missing flex")
 AC_PROG_LEX
@@ -79,7 +82,7 @@ AC_CONFIG_FILES([schur.iss
 		 help/Makefile
 		 tests/Makefile
 		 ])
-AC_SUBST(CFLAGS,["-g -O3 -std=c99"])
+AC_SUBST(CFLAGS,["-g -O3"])
 
 AC_CANONICAL_BUILD
 

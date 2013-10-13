@@ -43,8 +43,10 @@
 # define boolstr(b) ( b ? "true" : "false" )
 
 /* string functions */
+#ifndef __GNUC__
+char *strdup(char *); 
+#endif
 char locase(char );
-char *strdup(char *); /* not defined in C99 */
 void strcpylowercase(char *, char *);
 void strcpyuppercase(char *, char*);
 int charval(char);
