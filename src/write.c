@@ -198,7 +198,7 @@ wrttlst2 (text * fyle, int *qq, char a, char b, termptr list,
 
 	    }
 	}
-	*qq += fprintf (fyle->fp, intertotal);
+	*qq += fprintf (fyle->fp, "%s",intertotal);
 	list = ptr->next;
     }
 }
@@ -405,7 +405,7 @@ writer2 (text * fyle, int *qq, char a, char b, ocharptr list, bool vdu)
 
 	    }
 	}
-	*qq += fprintf (fyle->fp, intertotal);
+	*qq += fprintf (fyle->fp, "%s", intertotal);
 
 	ptrlist = ptrlist->next;
     }
@@ -620,7 +620,7 @@ writeprod2 (text * fyle, int *qq, prodtype pr, bool vdu)
 
 	    }
 	}
-	*qq += fprintf (fyle->fp, intertotal);
+	*qq += fprintf (fyle->fp, "%s", intertotal);
 
 	ptr = ptr->next;
     }
