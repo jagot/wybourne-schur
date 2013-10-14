@@ -56,7 +56,6 @@
 # include "g.h"
 # include "dimensions.h"
 # include "tableaux.h"
-# include "g.h"
 # include "s0.h"
 
 prodtype discardedprds, pcurrent;

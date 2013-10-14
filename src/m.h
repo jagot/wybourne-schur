@@ -1,25 +1,18 @@
-void  stdpq(ocharptr *, int, int, int);
+void stdpq(ocharptr *, int, int, int);
 
 void modsonc(ocharptr *, int);
-
 void modspnr(ocharptr *, int);
-
-void modspnsfn(termptr *,int, int);
+void modspnsfn(termptr *, int);
 
 void spncmodify(ocharptr *,int);
 
 void nstndise(termptr *,int);
-
 void stndise(termptr *);
-
 void qstndise(termptr *);
-
 void ostndise(ocharptr *);
-
 void f4stndise(ocharptr *);
 
 prodtype pmodify(prodtype);
-
 ocharptr gmodify(ocharptr, groop);
 
 void anselect(ocharptr *, int);

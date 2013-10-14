@@ -167,9 +167,8 @@ spun (termptr * list, int k, int n)
 }
 
 ocharptr
-metaplet (ocharptr * list, int n, int k)
+metaplet (int n, int k)
 {
-  register ocharptr R244;
   ocharptr newlist, temp, con, cov;
   termptr slist, tlist;
   int pp, t, nn;
@@ -207,8 +206,7 @@ metaplet (ocharptr * list, int n, int k)
       tlist = W3->next;
     }
   ldisp (&slist);
-  R244 = newlist;
-  return R244;
+  return newlist;
 }
 
 ocharptr
@@ -458,7 +456,7 @@ so4su2su2 (ocharptr irrep)
 }
 
 ocharptr
-sp2nsu2son (ocharptr irrep, int n)
+sp2nsu2son (ocharptr irrep)
 {
   register ocharptr R251;
   ocharptr list, newlist, cu, co, tco;
@@ -853,7 +851,7 @@ dobranch (ocharptr * help, ocharptr * help1, int brno, int n,
 	    (*help1) = NULL;
 	  }
 	else
-	  (*help1) = sp2nsu2son ((*help), n);
+	  (*help1) = sp2nsu2son ((*help));
 	break;
       case 12:
 	if ((bool) ((n) & 1))
@@ -1003,7 +1001,7 @@ dobranch (ocharptr * help, ocharptr * help1, int brno, int n,
 	    (*help1) = NULL;
 	  }
 	else
-	  (*help1) = metaplet (&(*help), n, m);
+	  (*help1) = metaplet (n, m);
 	break;
       case 40:
 	(*help1) = g2brnch ((*help));

@@ -4,7 +4,7 @@ void sympdim(int, frame, bframe *);
 void dimnunit(int, ocharptr, bframe *);
 void dimnsymp(int, ocharptr, bframe *);
 void dimnso3(ocharptr, bframe *);
-void dimnorth(int, ocharptr, bool, bframe *);
+void dimnorth(int, ocharptr, bframe *);
 void dimnalt(int, ocharptr, bframe *);
 void dimnsymm(int, ocharptr, bframe *);
 void dimne6(ocharptr, bframe *);

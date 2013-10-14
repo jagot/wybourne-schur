@@ -137,7 +137,7 @@ multToString (char *s, int mult, bool start)
 }
 
 void
-wrttlst2 (text * fyle, int *qq, int col, char a, char b, termptr list,
+wrttlst2 (text * fyle, int *qq, char a, char b, termptr list,
 	  bool vdu)
 {
     bool startx;
@@ -205,8 +205,7 @@ wrttlst2 (text * fyle, int *qq, int col, char a, char b, termptr list,
 
 
 void
-writer2 (text * fyle, int *qq, int col, char a, char b, caystype cays,
-	 ocharptr list, bool vdu)
+writer2 (text * fyle, int *qq, char a, char b, ocharptr list, bool vdu)
 {
     char key, spinchar;
     bool startx;
@@ -413,7 +412,7 @@ writer2 (text * fyle, int *qq, int col, char a, char b, caystype cays,
 }
 
 void
-writeprod2 (text * fyle, int *qq, prodtype pr, int col, bool vdu)
+writeprod2 (text * fyle, int *qq, prodtype pr, bool vdu)
 {
     bool startx ;
     int z = 0,			// modified by FB, was uninitialized

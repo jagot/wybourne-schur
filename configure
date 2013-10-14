@@ -666,6 +666,7 @@ build_os
 build_vendor
 build_cpu
 build
+AST_NESTED_FUNCTIONS
 LIBOBJS
 LIBREADLINE
 LEXLIB
@@ -4461,7 +4462,7 @@ $as_echo "#define realloc rpl_realloc" >>confdefs.h
 fi
 
 
-for ac_func in strdup strerror strstr strncmp strncasecmp vfprintf
+for ac_func in strerror strstr strncmp strncasecmp vfprintf
 do :
   as_ac_var=`$as_echo "ac_cv_func_$ac_func" | $as_tr_sh`
 ac_fn_c_check_func "$LINENO" "$ac_func" "$as_ac_var"
@@ -4472,6 +4473,33 @@ _ACEOF
 
 fi
 done
+
+
+{ $as_echo "$as_me:${as_lineno-$LINENO}: checking for -fnested-functions" >&5
+$as_echo_n "checking for -fnested-functions... " >&6; }
+cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+int
+main ()
+{
+auto void foo(void); void foo(void) {}
+  ;
+  return 0;
+}
+_ACEOF
+if ac_fn_c_try_compile "$LINENO"; then :
+  { $as_echo "$as_me:${as_lineno-$LINENO}: result: no" >&5
+$as_echo "no" >&6; }
+  AST_NESTED_FUNCTIONS=
+else
+  { $as_echo "$as_me:${as_lineno-$LINENO}: result: required" >&5
+$as_echo "required" >&6; }
+  AST_NESTED_FUNCTIONS=-fnested-functions
+
+fi
+rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
+
 
 
 ac_config_files="$ac_config_files schur.iss schur.spec schur.doxygen Makefile src/Makefile dat/Makefile help/Makefile tests/Makefile"

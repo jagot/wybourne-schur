@@ -365,7 +365,7 @@ dimnso3 (ocharptr charlist, bframe * dimn)
     }
 }
 void
-dimnorth (int n, ocharptr charlist, bool sp, bframe * dimn)
+dimnorth (int n, ocharptr charlist, bframe * dimn)
 {
   bframe subdimn;
 
@@ -1079,12 +1079,12 @@ dimngrp (int n, ocharptr charlist, bframe * dimn)
 	  break;
 	case son:
 	  if (n != 3)
-	    dimnorth (n, charlist, true, &(*dimn));
+	    dimnorth (n, charlist, &(*dimn));
 	  else
 	    dimnso3 (charlist, &(*dimn));
 	  break;
 	case on:
-	  dimnorth (n, charlist, false, &(*dimn));
+	  dimnorth (n, charlist, &(*dimn));
 	  break;
 	case sn:
 	  dimnsymm (n, charlist, &(*dimn));

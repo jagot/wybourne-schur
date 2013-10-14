@@ -2027,7 +2027,7 @@ f4modify (ocharptr * chrc, int adjust)
 }
 
 void
-modspnsfn (termptr * list, int n, int k)
+modspnsfn (termptr * list, int k)
 {
     termptr xlist, newlist, tlist;
     register termptr W133;

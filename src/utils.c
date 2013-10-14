@@ -381,7 +381,7 @@ sumOfPartition (frame * part, unsigned n)
 unsigned
 maxOfPartition (frame * part)
 {
-  unsigned int i = 0, m = 0;
+  int i = 0, m = 0;
 
   if (part->length > maxdim)
     part->length = len (part);

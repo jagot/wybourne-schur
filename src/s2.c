@@ -1944,13 +1944,13 @@ putchrc (text * fyle, ocharptr chrc, bool vdu)
 {
   int qq;
   char a = '{', b = '}';	// was uninitialized. FB
-  caystype caes;
+  //caystype caes;
   if (!iosup)
     {
-      if (ggroup.name == e6)
+      /*if (ggroup.name == e6)
 	caes = pe6;
       else
-	caes = norm;
+	caes = norm;*/
       switch ((int) (ggroup.name))
 	{
 	case sung:
@@ -1994,12 +1994,12 @@ putchrc (text * fyle, ocharptr chrc, bool vdu)
 	  Caseerror (Line);
 	}
       qq = 1;
-      writer2 (&(*fyle), &qq, tcol, a, b, caes, chrc, vdu);
+      writer2 (&(*fyle), &qq, a, b, chrc, vdu);
       Putchr ('\n', (*fyle));
       if (logging)
 	{
 	  qq = 1;
-	  writer2 (&logfile, &qq, pcol, a, b, caes, chrc, false);
+	  writer2 (&logfile, &qq, a, b, chrc, false);
 	  Putchr ('\n', logfile);
 	}
     }
@@ -2014,17 +2014,17 @@ putsfn (text * fyle, termptr sfn, bool vdu)
     {
       qq = 1;
       if ((nreduce == true))
-	wrttlst2 (&(*fyle), &qq, tcol, '<', '>', sfn, vdu);
+	wrttlst2 (&(*fyle), &qq, '<', '>', sfn, vdu);
       else
-	wrttlst2 (&(*fyle), &qq, tcol, '{', '}', sfn, vdu);
+	wrttlst2 (&(*fyle), &qq, '{', '}', sfn, vdu);
       Putchr ('\n', (*fyle));
       if (logging)
 	{
 	  qq = 1;
 	  if ((nreduce == true))
-	    wrttlst2 (&logfile, &qq, tcol, '<', '>', sfn, false);
+	    wrttlst2 (&logfile, &qq, '<', '>', sfn, false);
 	  else
-	    wrttlst2 (&logfile, &qq, tcol, '{', '}', sfn, false);
+	    wrttlst2 (&logfile, &qq, '{', '}', sfn, false);
 	  Putchr ('\n', logfile);
 	}
     }
@@ -2037,9 +2037,9 @@ putprod (prodtype pr)
 
   if (!iosup)
     {
-      writeprod2 (&output, &qq, pr, tcol, true);
+      writeprod2 (&output, &qq, pr, true);
       if (logging)
-	writeprod2 (&logfile, &qq, pr, pcol, false);
+	writeprod2 (&logfile, &qq, pr, false);
       print ("\n");
     }
 }

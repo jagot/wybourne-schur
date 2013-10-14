@@ -25,4 +25,8 @@ extern void Getl(text *);
 
 # define Trunc(m)	((int)(m))
 # define UpperCase(m)   ((m>='a' && m <='z') ? (m-'a'+'A') : m)
+
+/* This is used when gcc complains too much about unused parameter */
+#define UNUSED(x) (void)(x)
+
 #endif /* !STANDARD_H */

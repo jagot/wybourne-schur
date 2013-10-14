@@ -1250,10 +1250,8 @@ sp_pleth (ocharptr list1, ocharptr list2, groop grp)
   return R234;
 }
 
-
-
 ocharptr
-g2pleth (ocharptr list1, ocharptr list2, groop grp)
+g2pleth (ocharptr list1, ocharptr list2)
 {
   register ocharptr R235;
   ocharptr list, newlist, tlist;
@@ -1310,7 +1308,7 @@ unpleth (ocharptr list1, ocharptr list2, groop grp)
 ocharptr
 gpleth (ocharptr chrc1, ocharptr chrc2, groop grp)
 {
-  register ocharptr R237 = NULL;
+  register ocharptr tempo = NULL;
   ocharptr chrc;
 
   echo = false;
@@ -1342,34 +1340,34 @@ gpleth (ocharptr chrc1, ocharptr chrc2, groop grp)
       {
       case un:
       case sung:
-	R237 = unpleth (chrc, chrc2, grp);
+	tempo = unpleth (chrc, chrc2, grp);
 	odisp (&chrc);
 	break;
       case spn:
       case on:
-	R237 = sp_pleth (chrc, chrc2, grp);
+	tempo = sp_pleth (chrc, chrc2, grp);
 	odisp (&chrc);
 	break;
       case spnc:
-	R237 = spncpleth (chrc1, chrc2, grp);
+	tempo = spncpleth (chrc1, chrc2, grp);
 	break;
       case sonc:
-	R237 = soncpleth (chrc1, chrc2, grp);
+	tempo = soncpleth (chrc1, chrc2, grp);
 	break;
       case son:
 	if (!(bool) ((grp.rank) & 1))
 	  {
 	    print ( "Even rank SO(n) not implemented\n");
-	    R237 = NULL;
+	    tempo = NULL;
 	  }
 	else
 	  {
-	    R237 = sp_pleth (chrc, chrc2, grp);
+	    tempo = sp_pleth (chrc, chrc2, grp);
 	    odisp (&chrc);
 	  }
 	break;
       case g2:
-	R237 = g2pleth (chrc, chrc2, grp);
+	tempo = g2pleth (chrc, chrc2);
 	odisp (&chrc);
 	break;
       case f4:
@@ -1381,17 +1379,17 @@ gpleth (ocharptr chrc1, ocharptr chrc2, groop grp)
       case ospnm:
       case sn:
 	inform ("not implemented", cr);
-	R237 = NULL;
+	tempo = NULL;
 	break;
       case nill:
-	R237 = NULL;
+	tempo = NULL;
 	break;
       default:
 	Caseerror (Line);
       }
   }
   echo = true;
-  return R237;
+  return tempo;
 }
 
 
@@ -2213,7 +2211,7 @@ soncpleth (ocharptr chrc1, ocharptr chrc2, groop grp)
   while (wrep <= (plwt - pk - 1))
     {
       temp = chrccopy (unreplist);
-      sprlist = gensorunlist (unreplist, wrep, pk, false, grp);
+      sprlist = gensorunlist (unreplist, wrep, pk, grp);
       tempun = chrccopy (sprlist);
       oadd (&newlist, &sprlist);
       odisp (&sprlist);
@@ -2275,7 +2273,7 @@ gensonrlist (ocharptr repp, int kappa, groop grp)
 }
 
 ocharptr
-gensorunlist (ocharptr gunlist, int wrep, int kappa, bool sspin, groop grp)
+gensorunlist (ocharptr gunlist, int wrep, int kappa, groop grp)
 {
   register ocharptr R276;
   ocharptr newlist, tlist, tgun;

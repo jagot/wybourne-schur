@@ -143,6 +143,7 @@ command_generator (const char *text, int state)
 char **
 Command_completion (const char *text, int start, int end)
 {
+  UNUSED(start),UNUSED(end);
   char **matches;
 
   matches = (char **) NULL;

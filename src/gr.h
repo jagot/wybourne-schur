@@ -7,14 +7,14 @@ termptr spun(termptr *,int ,int);
 ocharptr sprun(ocharptr *,int);
 ocharptr lsprun(ocharptr *,int);
 
-ocharptr metaplet(ocharptr *,int ,int);
+ocharptr metaplet(int ,int);
 
 ocharptr lspnrsp2on(ocharptr *,int);
 ocharptr spnrsp2on(ocharptr *,int);
 
 ocharptr so4so3(ocharptr);
 ocharptr so4su2su2(ocharptr);
-ocharptr sp2nsu2son(ocharptr, int);
+ocharptr sp2nsu2son(ocharptr);
 
 void fixgroups(prodtype *, int ,int);
 void fixsubgroup(int *,int *,int *,int *, int *);

@@ -71,7 +71,19 @@ AC_TYPE_SIZE_T
 AC_FUNC_ERROR_AT_LINE
 AC_FUNC_MALLOC
 AC_FUNC_REALLOC
-AC_CHECK_FUNCS([strdup strerror strstr strncmp strncasecmp vfprintf])
+AC_CHECK_FUNCS([strerror strstr strncmp strncasecmp vfprintf])
+
+AC_MSG_CHECKING(for -fnested-functions)
+AC_COMPILE_IFELSE(
+  dnl Prototype needed due to http://gcc.gnu.org/bugzilla/show_bug.cgi?id=36774
+  [AC_LANG_PROGRAM([], [auto void foo(void); void foo(void) {}])],
+  AC_MSG_RESULT(no)
+  [AST_NESTED_FUNCTIONS=],
+  AC_MSG_RESULT(required)
+  [AST_NESTED_FUNCTIONS=-fnested-functions]
+)
+
+AC_SUBST(AST_NESTED_FUNCTIONS)
 
 AC_CONFIG_FILES([schur.iss
 		 schur.spec 

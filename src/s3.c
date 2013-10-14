@@ -102,7 +102,7 @@ tspncprod (ocharptr left, ocharptr right, int n)
      mu->val.A[maxdim] = 0; */
   ds = rseries (nnn, 'd');
 
-  modspnsfn (&ds, nnn, kk + ll);
+  modspnsfn (&ds, kk + ll);
   restx = setlimit - pr - pl;
   schur_restrict (&ds, restx, 'w');
 
@@ -123,7 +123,7 @@ tspncprod (ocharptr left, ocharptr right, int n)
   nu = signseq (&dummy, ll, nnn, tag, ppp, false);
 
   restx = setlimit - pr;
-  modspnsfn (&nu, nnn, kk + ll);
+  modspnsfn (&nu, kk + ll);
   schur_restrict (&nu, restx, 'w');
   if ((bool) ((kk) & 1))
     tag = 'g';
@@ -140,11 +140,11 @@ tspncprod (ocharptr left, ocharptr right, int n)
   else
     ppp = false;
   nuu = signseq (&dummyy, kk, nnn, tag, ppp, false);
-  modspnsfn (&nuu, nnn, kk + ll);
+  modspnsfn (&nuu, kk + ll);
   restx = setlimit - pl;
   schur_restrict (&nuu, restx, 'w');
   nud = louter2 (nu, nuu, nnn);
-  modspnsfn (&nud, nnn, kk + ll);
+  modspnsfn (&nud, kk + ll);
   ldisp (&nu);
   ldisp (&nuu);
   dispsfn (&dummy);
@@ -153,7 +153,7 @@ tspncprod (ocharptr left, ocharptr right, int n)
   schur_restrict (&munu, setlimit, 'w');
   ldisp (&ds);
   ldisp (&nud);
-  modspnsfn (&munu, nnn, kk + ll);
+  modspnsfn (&munu, kk + ll);
   nudd = munu;
   while (nudd != NULL)
     {

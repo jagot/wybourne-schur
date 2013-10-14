@@ -1442,7 +1442,7 @@ getprod (text * fyle, string0 * buffg, int *p)
     }
   else if (interp ("branch", word, 2))
     {
-      prd2 = pbranch (&(*fyle), &(*buffg), &(*p));
+      prd2 = pbranch ( &(*buffg), &(*p));
       if (prd2 !=NULL) {
          prd = pmodify (prd2);
          prjctindex--;
@@ -1811,7 +1811,7 @@ gettrans (text * fyle, string0 * buffg, int *p)
 } // gettrans
 
 prodtype
-pbranch (text * fyle, string0 * buffg, int *p)
+pbranch (string0 * buffg, int *p)
 {
   register prodtype R325;
   char word[MAXSTRING];

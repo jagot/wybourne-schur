@@ -36,8 +36,7 @@
 termptr
 rib_to_s (termptr rib)
 {
-	int k;
-	unsigned n=rib->val.length;
+	unsigned k,n=rib->val.length;
 	unsigned sum=0;
 	term lambda,mu;
 

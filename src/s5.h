@@ -43,7 +43,7 @@ termptr fullsa(int);
 ocharptr sp_pleth(ocharptr, ocharptr, groop);
 ocharptr unpleth(ocharptr, ocharptr, groop);
 ocharptr gpleth(ocharptr, ocharptr, groop);
-ocharptr g2pleth(ocharptr, ocharptr, groop);
+ocharptr g2pleth(ocharptr, ocharptr);
 ocharptr g2p(ocharptr);
 
 void sigmap(frame, frame, frame *, int *);
@@ -81,7 +81,7 @@ ocharptr star(ocharptr, groop);
 ocharptr soncpleth(ocharptr,ocharptr, groop);
 
 ocharptr gensonrlist(ocharptr, int, groop);
-ocharptr gensorunlist(ocharptr, int, int, bool, groop);
+ocharptr gensorunlist(ocharptr, int, int, groop);
 
 void mseries(lbframe *);
 void pseries(lbframe *);
