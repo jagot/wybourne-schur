@@ -236,7 +236,7 @@ error (int errn, int posn) {
 	  (void) strcpy (errmsg, "no log file");
 	  break;
 	case BAD_CONJUGATE:
-	  (void) strcpy (errmsg, "bad conjugate.");
+	  (void) sprintf(errmsg, "part too big >%d.",maxdim);
 	  break;
 	case BAD_OUTER_SKEW:
 	  (void) strcpy (errmsg, "bad outer/skew.");
@@ -263,7 +263,7 @@ error (int errn, int posn) {
 	  (void) strcpy (errmsg, "bad irrep?");
 	  break;
 	case PART_TOO_BIG:
-	  (void) strcpy (errmsg, "part > 127?");
+	  (void) sprintf (errmsg, "Part too big (max=%d).", maxdim-1);
 	  break;
 	case LINE_TOO_LONG:
 	  (void) sprintf (errmsg, "line too long (limit is %d char.)", bcol);

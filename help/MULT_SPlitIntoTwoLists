@@ -13,7 +13,7 @@
 	  -> mult_sp last
 	SFN>
 	  -> status
-	digits:T reverse:F more:F TeX:F debug:F setlimit:12 pwt:200 logging:F
+	digits:T reverse:F more:F TeX:F debug:F setlimit:12 pwt:201 logging:F
 	     .........10........20........30........40........50
 	 fns:_________._________._________._________._________.
 	svar:_________.______78_._________._________._________. Schur Function mode

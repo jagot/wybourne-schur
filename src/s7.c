@@ -471,15 +471,15 @@ multpart (termptr list, int pn)
   while (list != NULL)
 
     {
-      register termptr W32 = &(*list);
+      register termptr tempo = list;
       i = 1;
       l = len (&list->val);
       while (i <= l)
 	{
-	  q = W32->val.A[i] * pn;
-	  if (q > 128)
+	  q = tempo->val.A[i] * pn;
+	  if (q >=maxdim)
 	    error (PART_TOO_BIG, p);
-	  W32->val.A[i] = q;
+	  tempo->val.A[i] = q;
 	  i = i + 1;
 	}
       list = list->next;

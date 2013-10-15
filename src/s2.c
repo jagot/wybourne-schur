@@ -1131,15 +1131,13 @@ outerx (int c, frame alpha, frame beta, int maxx)
     termptr result;
     result = NULL;
     delta = nolls;
-    /*wa=maxOfPartition(&alpha)
-       wb=maxOfPartition(&beta);
-       if ((wa+wb) >= maxdim-1)
-       {
-       print ("Error : outer product cannot be made : partitions are too big\n");
-       return NULL;
-       } */
     wa = wtfrm (&alpha);        /* this seems to be need by inverseries */
     wb = wtfrm (&beta);
+    if ((wa+wb) >= maxdim) {
+       print ("Error : outer product cannot be made : partitions are too big (max sum=%d)\n", maxdim-1);
+       return NULL;
+    }
+
     if ((wa + wb) <= plwt) {
         la = len (&alpha);
         lb = len (&beta);
@@ -1159,8 +1157,7 @@ outerx (int c, frame alpha, frame beta, int maxx)
             result->next = NULL;
         } else
             result = outerskew (c, alpha, beta, nolls, la, lb, maxx);
-    } else 
-	    print("Error, sum of weights of partitions is too big (max=%d)\n",plwt);
+    } 
     return result;
 }
 
@@ -1180,10 +1177,8 @@ outer (frame first, frame last)
 {
     if (((wtfrm (&first) + wtfrm (&last)) <= plwt))
         return outer2 (first, last, plwt) /*maxdim) */ ;
-    else {
-	  print("Error, sum of partitions' weights (%d) is too big (max=%d)\n",plwt);
+    else 
         return NULL;
-    }
 }
 
 termptr

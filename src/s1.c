@@ -1518,7 +1518,7 @@ conjgte (frame * f)
   partc = 1;
   rho = nolls;
   saveheight = f->A[1];
-  if (f->A[1] < maxdim - 1)
+  if (saveheight < maxdim)
     while (f->A[partc] != 0)
       {
 	edge = f->A[partc];
