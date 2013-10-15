@@ -223,7 +223,7 @@ putSum (FILE * f, int sum, unsigned short cellSize, unsigned short width)
     char str[MAXSTRING];
 
     sprintf (str, "%d", sum);
-    fprintf (f, str);
+    fprintf (f, "%s", str);
     spaces (f, (cellSize + 1) * width + 1 - strlen (str));
 }
 

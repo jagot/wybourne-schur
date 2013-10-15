@@ -4504,7 +4504,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
 
 ac_config_files="$ac_config_files schur.iss schur.spec schur.doxygen Makefile src/Makefile dat/Makefile help/Makefile tests/Makefile"
 
-CFLAGS="-g -O3"
+CFLAGS="-g3"
 
 
 ac_aux_dir=

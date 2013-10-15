@@ -65,7 +65,7 @@ FrontPage (FILE * out)
   mydisplay
     ("| Please report bugs to                                                       |");
   mydisplay
-    ("|                     {Franck.Butelle,Frederic.Toumazet}@lipn.univ-paris13.fr |");
+    ("|                                Franck.Butelle@lipn.fr & toumazet@univ-mlv.fr|");
   mydisplay
     ("+-----------------------------------------------------------------------------+");
 

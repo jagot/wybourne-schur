@@ -2098,7 +2098,7 @@ readfnset (text * fyle, fnptrs * fu)
     if (debug_schur) {
       memcpy (word, buffx.A, bcol);
       word[bcol - 1] = '\0';
-      fprintf (output.fp, word);
+      fprintf (output.fp, "%s", word);
     }
     fprintf (output.fp, "\n");
     readword (&buffx, &k, word);
