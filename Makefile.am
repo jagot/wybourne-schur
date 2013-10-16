@@ -40,14 +40,14 @@ deb:
 # needs cygwin and InnoSetup 5 
 INNOSETUP=/cygdrive/c/Program\ Files/Inno\ Setup\ 5/ISCC
 WINDIR=/cygdrive/c/__tmp_SCHUR
-windows:
+win:
 	$(RM) -rf $(WINDIR) 2>/dev/null
 	mkdir -p $(WINDIR)/doc
 	mkdir -p $(WINDIR)/usr/share/terminfo
 	./configure --prefix="$(WINDIR)"
 	make clean
-	make manual/schur_manual.pdf
 	make install
+	make manual/schur_manual.pdf
 	cp Windows/*.dll $(WINDIR)/bin
 	cp manual/schur_manual.pdf $(WINDIR)/doc
 	cp AUTHORS       $(WINDIR)/doc/Authors.txt
