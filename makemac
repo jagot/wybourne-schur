@@ -1,0 +1,34 @@
+#!/bin/bash
+
+# Creation of an OS X installer for SCHUR
+
+# Get version number.
+VERSION=`grep PACKAGE_VERSION config.h |cut -d '"' -f 2`
+# Get directory of this file.
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Make two directories, one for compiling (osxbuild) and one for gathering all files (osxdist).
+cd $DIR
+rm -r osxbuild 2> /dev/null
+rm -r osxdist 2> /dev/null
+mkdir osxbuild
+mkdir osxdist
+
+# Compile
+./configure --prefix="$DIR/osxbuild"
+make clean
+make install
+make manual/schur_manual.pdf
+
+# Make the OS X installer.
+pkgbuild --root osxbuild/ --identifier Schur --version $VERSION --install-location /usr/local/ osxdist/SchurInstaller.pkg
+# Copy some other files.
+cp manual/schur_manual.pdf osxdist/SchurManual.pdf
+cp AUTHORS osxdist/Authors.txt
+cp help/LICENSE osxdist/License.txt
+cp ChangeLog osxdist/ChangeLog.txt
+# Create an Install.txt file.
+echo "After running SchurInstaller.pkg, you can run Schur from the command line in the terminal by typing 'schur'." > osxdist/Install.txt
+
+# Package the above files (*.txt, the manual, and the installer) into an DMG file.
+hdiutil create -volname Schur -srcfolder osxdist -ov -format UDZO schur.$VERSION.dmg
