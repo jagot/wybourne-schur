@@ -39,27 +39,27 @@ deb:
 # Creation of a windows installer for SCHUR
 # needs cygwin and InnoSetup 5 
 INNOSETUP=/cygdrive/c/Program\ Files/Inno\ Setup\ 5/ISCC
-DESTDIR=/cygdrive/c/__tmp_SCHUR
+WINDIR=/cygdrive/c/__tmp_SCHUR
 windows:
-	$(RM) -rf $(DESTDIR) 2>/dev/null
-	mkdir -p $(DESTDIR)/doc
-	mkdir -p $(DESTDIR)/usr/share/terminfo
-	./configure --prefix="$(DESTDIR)"
+	$(RM) -rf $(WINDIR) 2>/dev/null
+	mkdir -p $(WINDIR)/doc
+	mkdir -p $(WINDIR)/usr/share/terminfo
+	./configure --prefix="$(WINDIR)"
 	make clean
 	make manual/schur_manual.pdf
 	make install
-	cp Windows/*.dll $(DESTDIR)/bin
-	cp manual/schur_manual.pdf $(DESTDIR)/doc
-	cp AUTHORS       $(DESTDIR)/doc/Authors.txt
-	cp help/LICENSE  $(DESTDIR)/doc/License.txt
-	cp Changelog     $(DESTDIR)/doc/Changelog.txt
-	cp -a /usr/share/terminfo/* $(DESTDIR)/usr/share/terminfo
-	cp Windows/schur.ico schur.iss $(DESTDIR)
-	cd $(DESTDIR)
+	cp Windows/*.dll $(WINDIR)/bin
+	cp manual/schur_manual.pdf $(WINDIR)/doc
+	cp AUTHORS       $(WINDIR)/doc/Authors.txt
+	cp help/LICENSE  $(WINDIR)/doc/License.txt
+	cp Changelog     $(WINDIR)/doc/Changelog.txt
+	cp -a /usr/share/terminfo/* $(WINDIR)/usr/share/terminfo
+	cp Windows/schur.ico schur.iss $(WINDIR)
+	cd $(WINDIR)
 	$(INNOSETUP) schur.iss
-	mv $(DESTDIR)/public/SCHUR*.exe /
+	mv $(WINDIR)/public/SCHUR*.exe /
 	cd /
-	$(RM) -rf $(DESTDIR)
+	$(RM) -rf $(WINDIR)
 
 
 # Creation of an OS X installer for SCHUR
