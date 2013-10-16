@@ -2,8 +2,6 @@
 
 # Creation of an OS X installer for SCHUR
 
-# Get version number.
-VERSION=`grep PACKAGE_VERSION config.h |cut -d '"' -f 2`
 # Get directory of this file.
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
@@ -19,6 +17,9 @@ mkdir osxdist
 make clean
 make install
 make manual/schur_manual.pdf
+
+# Get version number.
+VERSION=`grep PACKAGE_VERSION config.h |cut -d '"' -f 2`
 
 # Make the OS X installer.
 pkgbuild --root osxbuild/ --identifier Schur --version $VERSION --install-location /usr/local/ osxdist/SchurInstaller.pkg
