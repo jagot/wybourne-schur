@@ -6,6 +6,12 @@ o321,0
 o321,1
 o21,-2
 o-21,-21
+o !100 , !100
+o !199 , 1
+conj last
+conj 1^!200
+conj last
+mult_p 20 !10
 setsv1 o21,-21
 sv1
 o sv1,21
