@@ -1,8 +1,7 @@
-2013-10-14 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>
+2013-10-17 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>
 	* version 6.09 :
-	* some code cleaning
-	* compile on mac Os X (thanks to
-	teake.nutma@aei.mpg.dteake.nutma@aei.mpg.de)
+	* some code cleaning and corrections
+	* compile on mac Os X (thanks to teake.nutma@aei.mpg.de)
 	* option -q (quiet) a bit more quiet ! 
 
 2013-01-11 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>

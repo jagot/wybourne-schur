@@ -55,8 +55,7 @@ win:
 	cp Changelog     $(WINDIR)/doc/Changelog.txt
 	cp -a /usr/share/terminfo/* $(WINDIR)/usr/share/terminfo
 	cp Windows/schur.ico schur.iss $(WINDIR)
-	cd $(WINDIR)
-	$(INNOSETUP) schur.iss
+	cd $(WINDIR); $(INNOSETUP) schur.iss
 	mv $(WINDIR)/public/SCHUR*.exe /
 	cd /
 	$(RM) -rf $(WINDIR)

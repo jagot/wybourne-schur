@@ -3,7 +3,7 @@
 AppCopyright=B.G.Wybourne,F.Butelle,R.King,F.Toumazet
 AppName=SCHUR
 AppVerName=SCHUR @VERSION@
-LicenseFile=doc\LICENSE
+LicenseFile=doc\License.txt
 ;CreateAppDir=false
 DefaultDirName={pf}\SCHUR
 ; AllowNoIcons=true
@@ -26,6 +26,7 @@ Source: bin\*.dll; DestDir: {app}\bin
 Source: schur.ico; DestDir: {app}\share
 Source: share\schur\dat\*; DestDir: {app}\share\schur\dat
 Source: doc\schur_manual.pdf; DestDir: {app}\share\schur\doc
+Source: doc\Authors.txt; DestDir: {app}\share\schur\doc
 Source: usr\share\terminfo\6c\*; DestDir: {app}\usr\share\terminfo\6c
 Source: usr\share\terminfo\61\*; DestDir: {app}\usr\share\terminfo\61
 Source: usr\share\terminfo\63\*; DestDir: {app}\usr\share\terminfo\63
