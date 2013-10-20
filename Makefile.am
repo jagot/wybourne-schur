@@ -65,18 +65,17 @@ win:
 # Make two directories, one for compiling (osxbuild) and one for gathering all files (OSXDIST)
 # Get directory of this file.
 #DIR="$( cd "$( dirname "$0" )" && pwd )"
-DIR=$(CURDIR)
 OSXDIST=osxdist
 osx:
 	$(RM) -rf osxbuild 2> /dev/null
 	$(RM) -rf $(OSXDIST) 2> /dev/null
 	mkdir osxbuild
 	mkdir $(OSXDIST)
-	./configure --prefix="$(DIR)/osxbuild" CC='gcc -mmacosx-version-min=10.4'
+	./configure --prefix="$(CURDIR)/osxbuild" CC='$(CC) -mmacosx-version-min=10.4'
 	make clean
 	make install
 	make manual/schur_manual.pdf
-	pkgbuild --root osxbuild/ --identifier Schur --version $(VERSION) --install-location /usr/local $(OSXDIST)/SchurInstaller.pkg
+	pkgbuild --root osxbuild/ --identifier Schur --version $(VERSION) --install-location /usr/local --scripts osxscripts $(OSXDIST)/SchurInstaller.pkg
 	cp manual/schur_manual.pdf $(OSXDIST)/SchurManual.pdf
 	cp AUTHORS      $(OSXDIST)/Authors.txt
 	cp help/LICENSE $(OSXDIST)/License.txt

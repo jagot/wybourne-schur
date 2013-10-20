@@ -1,0 +1,14 @@
+#!/bin/bash
+
+LBE2=/usr/lib/libedit.2.dylib
+LBE3=/usr/lib/libedit.3.dylib
+
+if [ ! -f $LBE3 ];
+then
+   if [ -f $LBE2 ];
+   then
+       sudo ln -s $LBE2 $LBE3
+   fi
+fi
+
+echo "export SCHURLIB=/usr/local/share/schur" >> ~/.bash_profile
