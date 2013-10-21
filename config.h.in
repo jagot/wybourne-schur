@@ -9,7 +9,7 @@
 /* Define to 1 if you have the `m' library (-lm). */
 #undef HAVE_LIBM
 
-/* No readline */
+/* Define if you have libreadline */
 #undef HAVE_LIBREADLINE
 
 /* Define to 1 if your system has a GNU libc compatible `malloc' function, and

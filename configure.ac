@@ -19,13 +19,14 @@
 #                                               -*- Autoconf -*-
 # Process this file with autoconf to produce a configure script.
 
-AC_PREREQ(2.59)
+AC_PREREQ(2.60)
 AC_INIT(SCHUR, 6.09, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr)
 AC_CONFIG_HEADER([config.h])
 
 # Checks for programs.
 #define ac_cv_prog_cc_c99
-AC_PROG_CC_C99
+#AC_PROG_CC_C99
+AC_PROG_CC([gcc llvm-gcc])
 AC_USE_SYSTEM_EXTENSIONS(_GNU_SOURCE)
 
 # for automake (tests validation checks)
@@ -36,27 +37,47 @@ AC_PROG_LEX
 AC_CHECK_LIB(m,sqrt)
 # AC_CHECK_LIB(ncurses, initscr)
 
+# Default is using readline 
+# may use libedit if asked, but they are mutually exclusive with readline
+AC_ARG_WITH([libedit],
+	    AS_HELP_STRING([--with-libedit],[enable support for libedit]),
+	    [with_libedit=yes ; with_readline=no],
+	    [with_libedit=no])
+
 AC_ARG_WITH([readline],
-   [AS_HELP_STRING([--without-readline],
-   [disable support for readline: no history, no command completion])],
-   [],
-   [with_readline=yes])
+   AS_HELP_STRING([--without-readline],
+   [disable support for readline: no history, no command completion]),
+   [with_readline=no],
+   [with_readline=yes ; with_libedit=no])
 
 LIBREADLINE=
 AS_IF([test "x$with_readline" != xno],
-   [AC_CHECK_LIB([readline], [main],
-	[AC_SUBST([LIBREADLINE], ["-lreadline -lncurses"]) 
-	 AC_DEFINE([HAVE_LIBREADLINE], [1], [Define if you have libreadline])
-	 AC_CHECK_HEADERS(readline/history.h readline/readline.h,[],
+    AC_MSG_CHECKING(for readline, (with_readline=$with_readline))
+    AC_CHECK_LIB([readline], [main],
+	AC_SUBST([LIBREADLINE], ["-lreadline -lncurses"]) 
+	AC_DEFINE([HAVE_LIBREADLINE], [1], [Define if you have libreadline])
+	AC_CHECK_HEADERS(readline/history.h readline/readline.h,[],
                  AC_MSG_FAILURE([Sorry readline needed (sometimes known as
                                librealine-devel) use --without-readline to disable]))
-	],
-	[AC_MSG_FAILURE([readline test failed (--without-readline to disable)]) 
+	,
+	AC_MSG_FAILURE([readline test failed (--without-readline to disable)]) 
 		AC_DEFINE([HAVE_LIBREADLINE], [0], [No readline])
-	],
+	,
         [])
-   ])
+   )
 
+AS_IF([test "x$with_libedit" = xyes],
+	     [AC_MSG_CHECKING(for libedit (with_readline=$with_readline))
+	     PKG_CHECK_MODULES(LIBEDIT, libedit,
+	      [AC_SUBST([LIBREADLINE], [${LIBEDIT_LIBS}])
+	       AC_DEFINE([HAVE_LIBREADLINE], [1], [Define if you have libreadline])
+	      ],
+	      [AC_MSG_FAILURE([libedit test failed])
+	       AC_DEFINE([HAVE_LIBREADLINE], [0], [No readline])
+	      ]
+	     )]
+	     ,[]
+     )
 
 # Checks for header files.
 AC_HEADER_STDC
@@ -97,6 +118,9 @@ AC_CONFIG_FILES([schur.iss
 AC_SUBST(CFLAGS,["-g -O3"])
 
 AC_CANONICAL_BUILD
+
+# to be able to use $(MKDIR_P) in Makefile.am
+AC_PROG_MKDIR_P
 
 AC_CONFIG_COMMANDS([default],[
 	echo "***************************************"

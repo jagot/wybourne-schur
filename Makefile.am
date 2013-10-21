@@ -19,16 +19,16 @@ documentation:
 
 RPMTOPDIR= ~/tmp/rpm
 rpm: dist
-	mkdir -p $(RPMTOPDIR)/BUILD
-	mkdir -p $(RPMTOPDIR)/RPMS
-	mkdir -p $(RPMTOPDIR)/SOURCES
-	mkdir -p $(RPMTOPDIR)/SPECS
-	mkdir -p $(RPMTOPDIR)/SRPMS
+	$(RM) -rf $(RPMTOPDIR)
+	$(MKDIR_P) $(RPMTOPDIR)/BUILD
+	$(MKDIR_P) $(RPMTOPDIR)/RPMS
+	$(MKDIR_P) $(RPMTOPDIR)/SOURCES
+	$(MKDIR_P) $(RPMTOPDIR)/SPECS
+	$(MKDIR_P) $(RPMTOPDIR)/SRPMS
 	cp $(distdir).tar.gz $(RPMTOPDIR)/SOURCES
 	cp schur.spec $(RPMTOPDIR)/SPECS
 	rpmbuild -ba --sign $(RPMTOPDIR)/SPECS/schur.spec
 	mv $(RPMTOPDIR)/RPMS/`arch`/*.rpm ..
-	$(RM) -rf $(RPMTOPDIR)/
 
 deb: 
 	cd debian ; #sed -e 's/VERSION/'$(VERSION)'/' control.in > control ;\
@@ -40,10 +40,10 @@ deb:
 # needs cygwin and InnoSetup 5 
 INNOSETUP=/cygdrive/c/Program\ Files/Inno\ Setup\ 5/ISCC
 WINDIR=/cygdrive/c/__tmp_SCHUR
-win:
+win32:
 	$(RM) -rf $(WINDIR) 2>/dev/null
-	mkdir -p $(WINDIR)/doc
-	mkdir -p $(WINDIR)/usr/share/terminfo
+	$(MKDIR_P) $(WINDIR)/doc
+	$(MKDIR_P) $(WINDIR)/usr/share/terminfo
 	./configure --prefix="$(WINDIR)"
 	make clean
 	make install
@@ -64,6 +64,7 @@ win:
 # Creation of an OS X installer for SCHUR
 # Make two directories, one for compiling (osxbuild) and one for gathering all files (OSXDIST)
 # Get directory of this file.
+# Works with gcc, llvm-gcc 
 #DIR="$( cd "$( dirname "$0" )" && pwd )"
 OSXDIST=osxdist
 osx:

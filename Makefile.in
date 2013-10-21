@@ -226,6 +226,8 @@ LDFLAGS = @LDFLAGS@
 LEX = @LEX@
 LEXLIB = @LEXLIB@
 LEX_OUTPUT_ROOT = @LEX_OUTPUT_ROOT@
+LIBEDIT_CFLAGS = @LIBEDIT_CFLAGS@
+LIBEDIT_LIBS = @LIBEDIT_LIBS@
 LIBOBJS = @LIBOBJS@
 LIBREADLINE = @LIBREADLINE@
 LIBS = @LIBS@
@@ -241,6 +243,9 @@ PACKAGE_TARNAME = @PACKAGE_TARNAME@
 PACKAGE_URL = @PACKAGE_URL@
 PACKAGE_VERSION = @PACKAGE_VERSION@
 PATH_SEPARATOR = @PATH_SEPARATOR@
+PKG_CONFIG = @PKG_CONFIG@
+PKG_CONFIG_LIBDIR = @PKG_CONFIG_LIBDIR@
+PKG_CONFIG_PATH = @PKG_CONFIG_PATH@
 SET_MAKE = @SET_MAKE@
 SHELL = @SHELL@
 STRIP = @STRIP@
@@ -304,8 +309,8 @@ WINDIR = /cygdrive/c/__tmp_SCHUR
 # Creation of an OS X installer for SCHUR
 # Make two directories, one for compiling (osxbuild) and one for gathering all files (OSXDIST)
 # Get directory of this file.
+# Works with gcc, llvm-gcc 
 #DIR="$( cd "$( dirname "$0" )" && pwd )"
-DIR = $(CURDIR)
 OSXDIST = osxdist
 all: config.h
 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
@@ -842,26 +847,26 @@ documentation:
 	mkdir Doxygen
 	doxygen schur.doxygen
 rpm: dist
-	mkdir -p $(RPMTOPDIR)/BUILD
-	mkdir -p $(RPMTOPDIR)/RPMS
-	mkdir -p $(RPMTOPDIR)/SOURCES
-	mkdir -p $(RPMTOPDIR)/SPECS
-	mkdir -p $(RPMTOPDIR)/SRPMS
+	$(RM) -rf $(RPMTOPDIR)
+	$(MKDIR_P) $(RPMTOPDIR)/BUILD
+	$(MKDIR_P) $(RPMTOPDIR)/RPMS
+	$(MKDIR_P) $(RPMTOPDIR)/SOURCES
+	$(MKDIR_P) $(RPMTOPDIR)/SPECS
+	$(MKDIR_P) $(RPMTOPDIR)/SRPMS
 	cp $(distdir).tar.gz $(RPMTOPDIR)/SOURCES
 	cp schur.spec $(RPMTOPDIR)/SPECS
 	rpmbuild -ba --sign $(RPMTOPDIR)/SPECS/schur.spec
 	mv $(RPMTOPDIR)/RPMS/`arch`/*.rpm ..
-	$(RM) -rf $(RPMTOPDIR)/
 
 deb: 
 	cd debian ; #sed -e 's/VERSION/'$(VERSION)'/' control.in > control ;\
 	sed -e 's/VERSION/'$(VERSION)'/' changelog.in > changelog ; cd ..
 	EMAIL=franck.butelle@lipn.fr dch "new version"
 	dpkg-buildpackage -rfakeroot -sgpg 
-win:
+win32:
 	$(RM) -rf $(WINDIR) 2>/dev/null
-	mkdir -p $(WINDIR)/doc
-	mkdir -p $(WINDIR)/usr/share/terminfo
+	$(MKDIR_P) $(WINDIR)/doc
+	$(MKDIR_P) $(WINDIR)/usr/share/terminfo
 	./configure --prefix="$(WINDIR)"
 	make clean
 	make install
@@ -882,11 +887,11 @@ osx:
 	$(RM) -rf $(OSXDIST) 2> /dev/null
 	mkdir osxbuild
 	mkdir $(OSXDIST)
-	./configure --prefix="$(DIR)/osxbuild" CC='gcc -mmacosx-version-min=10.4'
+	./configure --prefix="$(CURDIR)/osxbuild" CC='$(CC) -mmacosx-version-min=10.4'
 	make clean
 	make install
 	make manual/schur_manual.pdf
-	pkgbuild --root osxbuild/ --identifier Schur --version $(VERSION) --install-location /usr/local $(OSXDIST)/SchurInstaller.pkg
+	pkgbuild --root osxbuild/ --identifier Schur --version $(VERSION) --install-location /usr/local --scripts osxscripts $(OSXDIST)/SchurInstaller.pkg
 	cp manual/schur_manual.pdf $(OSXDIST)/SchurManual.pdf
 	cp AUTHORS      $(OSXDIST)/Authors.txt
 	cp help/LICENSE $(OSXDIST)/License.txt
