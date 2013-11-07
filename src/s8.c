@@ -106,8 +106,14 @@ common (modes md, char *instr8c, string0 buffer8, int *px8)
       readword (&buffer8, &(*px8), wd);
       apropos (wd);
     }
-  else if (interp ("columns", instr8c, 3))
+  else if (interp ("columns", instr8c, 3)) {
+	  int savecolumns=columns;
     readint (&buffer8, &(*px8), &columns);
+    if (columns==0) {
+	    columns=savecolumns;
+	    fprintf(output.fp, "columns=%d\n",columns);
+    }
+  }
   else if (interp ("entervar", instr8c, 3))
     enter ();
   else if (interp ("fn", instr8c, 2))
@@ -169,8 +175,14 @@ common (modes md, char *instr8c, string0 buffer8, int *px8)
     boole (buffer8, &(*px8), &bell);
   else if (interp ("sb_conj", instr8c, 6))
     boole (buffer8, &(*px8), &sb_conj);
-  else if (interp ("sb_cut", instr8c, 5))
+  else if (interp ("sb_cut", instr8c, 5)) {
+	  int savecutoff=cutoff;
     readint (&buffer8, &(*px8), &cutoff);
+    if (cutoff==0) {
+	    cutoff=savecutoff;
+	    fprintf(output.fp, "cutoff=%d\n",cutoff);
+    }
+  }
   else if (interp ("sb_debug", instr8c, 8))
     boole (buffer8, px8, &debug_schur);
   else if (interp ("sb_dimension", instr8c, 6))
@@ -217,10 +229,22 @@ common (modes md, char *instr8c, string0 buffer8, int *px8)
 /* was used to parameter sound duration 
   else if (interp ("set_plen", instr8c, 8)) 
     readint (&buffer8, &(*px8), &plen); */
-  else if (interp ("set_pwt", instr8c, 6))
+  else if (interp ("set_pwt", instr8c, 6)) {
+	  int saveplwt=plwt;
     readint (&buffer8, &(*px8), &plwt);
-  else if (interp ("setlimit", instr8c, 6))
+    if (plwt==0) {
+	    plwt=saveplwt;
+	    fprintf (output.fp, "pwt=%d\n",plwt);
+    }
+  }
+  else if (interp ("setlimit", instr8c, 6)) {
+	  int savelimit=setlimit;
     readint (&buffer8, &(*px8), &setlimit);
+    if (setlimit==0) {
+	    setlimit=savelimit;
+	    fprintf (output.fp, "setlimit=%d\n",setlimit);
+    }
+  }
   else if (interp ("statusofschur", instr8c, 4))
     statuscom (md);
   /*else

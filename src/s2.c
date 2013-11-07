@@ -1842,8 +1842,10 @@ putprod (prodtype pr)
     int qq = 1;
 
     if (!iosup) {
+        //writeprod (&output, pr, tcol, true);
         writeprod2 (&output, &qq, pr, true);
         if (logging)
+            //writeprod (&logfile, pr, tcol, false);
             writeprod2 (&logfile, &qq, pr, false);
         print ("\n");
     }

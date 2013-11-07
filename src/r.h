@@ -27,10 +27,10 @@ void readword(string0 *, int *, char *);
 void readfnset(text *, fnptrs *);
 void readlist(text *,string0 *,int *,termptr *, bool);
 
-void wrtfrme(text *, frame);
+//void wrtfrme(text *, frame);
 //void writer(text *, int *,int, char, char, caystype , ocharptr, bool);
-void wrttlst(text *, int *,int, char, char, termptr, bool);
-void writeprod(text *, prodtype, int, bool);
+//void wrttlst(text *, int *,int, char, char, termptr, bool);
+//void writeprod(text *, prodtype, int, bool);
 
 int csize(ocharptr);
 int tsize(termptr);

@@ -52,9 +52,10 @@ subdir = .
 DIST_COMMON = $(srcdir)/Makefile.in $(srcdir)/Makefile.am \
 	$(top_srcdir)/configure $(am__configure_deps) \
 	$(srcdir)/config.h.in mkinstalldirs $(srcdir)/schur.iss.in \
-	$(srcdir)/schur.spec.in $(srcdir)/schur.doxygen.in AUTHORS \
-	COPYING ChangeLog INSTALL NEWS README TODO compile \
-	config.guess config.sub depcomp install-sh missing ylwrap
+	$(srcdir)/schur.spec.in $(srcdir)/schur.doxygen.in \
+	$(top_srcdir)/manual/schur_manf.tex.in AUTHORS COPYING \
+	ChangeLog INSTALL NEWS README TODO compile config.guess \
+	config.sub depcomp install-sh missing ylwrap
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
@@ -63,7 +64,8 @@ am__CONFIG_DISTCLEAN_FILES = config.status config.cache config.log \
  configure.lineno config.status.lineno
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
 CONFIG_HEADER = config.h
-CONFIG_CLEAN_FILES = schur.iss schur.spec schur.doxygen
+CONFIG_CLEAN_FILES = schur.iss schur.spec schur.doxygen \
+	manual/schur_manf.tex
 CONFIG_CLEAN_VPATH_FILES =
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
@@ -370,6 +372,8 @@ schur.iss: $(top_builddir)/config.status $(srcdir)/schur.iss.in
 schur.spec: $(top_builddir)/config.status $(srcdir)/schur.spec.in
 	cd $(top_builddir) && $(SHELL) ./config.status $@
 schur.doxygen: $(top_builddir)/config.status $(srcdir)/schur.doxygen.in
+	cd $(top_builddir) && $(SHELL) ./config.status $@
+manual/schur_manf.tex: $(top_builddir)/config.status $(top_srcdir)/manual/schur_manf.tex.in
 	cd $(top_builddir) && $(SHELL) ./config.status $@
 install-man1: $(man_MANS)
 	@$(NORMAL_INSTALL)

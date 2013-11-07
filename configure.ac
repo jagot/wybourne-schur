@@ -20,7 +20,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.60)
-AC_INIT(SCHUR, 6.09, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr)
+AC_INIT(SCHUR, 6.09, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr,,http://schur.sourceforge.net)
 AC_CONFIG_HEADER([config.h])
 
 # Checks for programs.
@@ -114,8 +114,9 @@ AC_CONFIG_FILES([schur.iss
 		 dat/Makefile
 		 help/Makefile
 		 tests/Makefile
+		 manual/schur_manf.tex
 		 ])
-AC_SUBST(CFLAGS,["-g -O3"])
+AC_SUBST(CFLAGS,["-O3"])
 
 AC_CANONICAL_BUILD
 

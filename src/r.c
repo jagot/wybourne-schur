@@ -269,7 +269,7 @@ readacard (text * fyle, string0 * buffx, int *p)
       return;
     }
   } else if ((fnex && prompt[0] != '\0') || fyle->fp == stdin) {
-	  char *resu;
+    char *resu;
     if (use_readline) {
       if (prompt[0] != '\0')
 	ptr = readline (prompt);
@@ -286,7 +286,7 @@ readacard (text * fyle, string0 * buffx, int *p)
       else
 	printf ("%s", displayModes[mode]);
       ptr = (char *) malloc (sizeof (char) * bcol + 1);
-      resu=fgets (ptr, bcol + 1, stdin);
+      resu = fgets (ptr, bcol + 1, stdin);
       if (strlen (ptr) > bcol) {
 	error (LINE_TOO_LONG, bcol);
 	ptr[bcol - 1] = '\0';
@@ -294,8 +294,8 @@ readacard (text * fyle, string0 * buffx, int *p)
       if (resu != NULL && ptr[strlen (ptr) - 1] == '\n') {
 	ptr[strlen (ptr) - 1] = '\0';
       }
-      if (resu==NULL)
-	      ptr=NULL;
+      if (resu == NULL)
+	ptr = NULL;
     }
     if (ptr != NULL && *ptr != '\0') {
       if (use_readline)
@@ -305,7 +305,7 @@ readacard (text * fyle, string0 * buffx, int *p)
       }
       strcpy (buffx->A, stripwhite (ptr));
       buffx->A[strlen (buffx->A)] = ' ';	// strange but needed
-    } 
+    }
 
     if (ptr == NULL)		// Ctrl-D = end.
       strcpy (buffx->A, "end ");
@@ -331,8 +331,8 @@ readacard (text * fyle, string0 * buffx, int *p)
       error (LINE_TOO_LONG, bcol);
     buffx->A[i] = '\0';
     if (feof (fyle->fp))
-	    strcpy (buffx->A, "end ");
-      //buffx->A[0] = ' ';
+      strcpy (buffx->A, "end ");
+    //buffx->A[0] = ' ';
   }
 
   if (echo && logging) {
@@ -529,8 +529,8 @@ readpart (string0 * buffx, int *p, frame * partr)
 	partr->A[i] = j;
       else {			// added by FB 
 	/*fprintf (stderr,
-		 "Parts greater than %d or lower than %d are ignored (%d)\n",
-		 maxdim, -maxdim, j);*/
+	   "Parts greater than %d or lower than %d are ignored (%d)\n",
+	   maxdim, -maxdim, j); */
 	j = 1;
 	test = true;
       }
@@ -798,7 +798,7 @@ readlist (text * fyle, string0 * buffx, int *p, termptr * list, bool tidy)
   }
 }
 
-
+/*
 void
 wrtfrme (text * fyle, frame x)
 {
@@ -874,6 +874,7 @@ wrtfrme (text * fyle, frame x)
       Putchr ('0', (*fyle));
   }
 }
+*/
 
 int
 csize (ocharptr list)
@@ -1510,6 +1511,7 @@ tsize (termptr list)
   return R138;
 }
 
+/*
 void
 wrttlst (text * fyle, int *qq, int col, char a, char b, termptr list,
 	 bool vdu)
@@ -1655,6 +1657,7 @@ wrttlst (text * fyle, int *qq, int col, char a, char b, termptr list,
   else
     Putchr ('\n', (*fyle));
 }
+*/
 
 int
 psize (ocharptr list)
@@ -1761,7 +1764,7 @@ psize (ocharptr list)
   return R139;
 }
 
-
+/*
 void
 writeprod (text * fyle, prodtype pr, int col, bool vdu)
 {
@@ -1783,14 +1786,17 @@ writeprod (text * fyle, prodtype pr, int col, bool vdu)
   spinchar = 's';
   sline = 1;
   tcolumns = 0;
-  (void) fprintf ((*fyle).fp, "    "), Putl ((*fyle), 0);
-  qq = 4;
+  qq = fprintf ((*fyle).fp, "    "), Putl ((*fyle), 0);
   top = pr;
   if (pr == NULL) {
     (void) fprintf ((*fyle).fp, "zero"), Putl ((*fyle), 0);
     qq = qq + 4;
   }
   startx = true;
+  if (tex) {
+    fprintf ((*fyle).fp, "\\begin{tabular}{*{%d}{l}}\n$", columns),
+      Putl ((*fyle), 1);
+  }
   while ((pr != NULL) && (key != esc)) {
     register prodtype W28 = &(*pr);
 
@@ -1816,13 +1822,13 @@ writeprod (text * fyle, prodtype pr, int col, bool vdu)
     if (((qq + cs < col) && (!tex)) || (tex && (tcolumns <= columns))) {
       if (startx) {
 	if (tex)
-	  (void) fprintf ((*fyle).fp, "\\+$"), Putl ((*fyle), 0);
+	   (void) fprintf ((*fyle).fp, "\\+$"), Putl ((*fyle), 0); 
 	if (((W28->mult < 0) && !tex))
-	  (void) fprintf ((*fyle).fp, " -"), Putl ((*fyle), 0);
+	  qq +=fprintf ((*fyle).fp, " -"), Putl ((*fyle), 0);
 	else
 	  cs = cs - 3;
 	if (((W28->mult < 0) && tex))
-	  (void) fprintf ((*fyle).fp, " - \\"), Putl ((*fyle), 0);
+	  (void) fprintf ((*fyle).fp, " -\\ "), Putl ((*fyle), 0);
 	startx = false;
       } else {
 	if (tex)
@@ -1832,17 +1838,17 @@ writeprod (text * fyle, prodtype pr, int col, bool vdu)
 	    (void) fprintf ((*fyle).fp, "&$"), Putl ((*fyle), 0);
 	if (tex)
 	  if (W28->mult < 0)
-	    (void) fprintf ((*fyle).fp, " - \\"), Putl ((*fyle), 0);
+	    (void) fprintf ((*fyle).fp, " -\\ "), Putl ((*fyle), 0);
 	  else
-	    (void) fprintf ((*fyle).fp, " + \\"), Putl ((*fyle), 0);
+	    (void) fprintf ((*fyle).fp, " +\\ "), Putl ((*fyle), 0);
 	if (((!tex) && (W28->mult < 0)))
-	  (void) fprintf ((*fyle).fp, " -"), Putl ((*fyle), 0);
+	  qq +=fprintf ((*fyle).fp, " - "), Putl ((*fyle), 0);
 	if (((!tex) && (W28->mult > 0)))
-	  (void) fprintf ((*fyle).fp, " +"), Putl ((*fyle), 0);
+	  qq += fprintf ((*fyle).fp, " + "), Putl ((*fyle), 0);
       }
       if (abs (W28->mult) != 1)
-	(void) fprintf ((*fyle).fp, "%1d", abs (W28->mult)),
-	  Putl ((*fyle), 0);
+	fprintf ((*fyle).fp, "%1d", abs (W28->mult)), Putl ((*fyle), 0);
+
       for (j = 1; j <= nprod; j++) {
 	texx = false;
 	switch ((int) (currgrp.A[j - 1].name)) {
@@ -1944,7 +1950,7 @@ writeprod (text * fyle, prodtype pr, int col, bool vdu)
 	     || (currgrp.A[1 - 1].name == sonc))) {
 	  if (((W28->prods.A[j - 1]->spin) && tex))
 	    Putchr ('s', (*fyle));
-	  (void) fprintf ((*fyle).fp, "%1d(",	// modified by FB was %1d;(
+	  (void) fprintf ((*fyle).fp, "%1d;(",	// modified by FB was %1d;(
 			  W28->prods.A[j - 1]->val.A[maxdim]),
 	    Putl ((*fyle), 0);
 	}
@@ -2023,9 +2029,9 @@ writeprod (text * fyle, prodtype pr, int col, bool vdu)
 	    (void) fprintf ((*fyle).fp, "\\%c", b), Putl ((*fyle), 0);
 	  else
 	    Putchr (b, (*fyle));
-	  if (((W28->prods.A[j - 1]->lab != ' ') && (tex == false)))
+	  if ((W28->prods.A[j - 1]->lab != ' ') && !tex)
 	    Putchr (W28->prods.A[j - 1]->lab, (*fyle));
-	  if (((W28->prods.A[j - 1]->lab != ' ') && tex))
+	  if ((W28->prods.A[j - 1]->lab != ' ') && tex)
 	    if ((W28->prods.A[j - 1]->lab == '#'))
 	      (void) fprintf ((*fyle).fp, "\\#"), Putl ((*fyle), 0);
 	    else
@@ -2074,14 +2080,15 @@ writeprod (text * fyle, prodtype pr, int col, bool vdu)
   pr = top;
   if ((vdu && (!tex)))
     Putchr (cr, (*fyle)), Putchr ('\n', (*fyle));
-  else if (tex)
-    (void) fprintf ((*fyle).fp, "\\cr\n"), Putl ((*fyle), 1);
-  else
+  else if (tex) {
+    fprintf ((*fyle).fp, "\\cr\n"), Putl ((*fyle), 1);
+    fprintf ((*fyle).fp, "\\end{tabular}\n"), Putl ((*fyle), 1);
+  } else
     Putchr ('\n', (*fyle));
   G144_cays = F145;
-}
+}*/
 
-/* read a user-defined function from disk and store it in fu */
+/* read a user-defined function and store it in fu */
 void
 readfnset (text * fyle, fnptrs * fu)
 {

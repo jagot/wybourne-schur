@@ -584,7 +584,7 @@ PACKAGE_TARNAME='schur'
 PACKAGE_VERSION='6.09'
 PACKAGE_STRING='SCHUR 6.09'
 PACKAGE_BUGREPORT='Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr'
-PACKAGE_URL=''
+PACKAGE_URL='http://schur.sourceforge.net'
 
 # Factoring default headers for most tests.
 ac_includes_default="\
@@ -1401,6 +1401,7 @@ Use these variables to override the choices made by `configure' or to help
 it to find libraries and programs with nonstandard names/locations.
 
 Report bugs to <Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr>.
+SCHUR home page: <http://schur.sourceforge.net>.
 _ACEOF
 ac_status=$?
 fi
@@ -4385,9 +4386,9 @@ rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext
 
 
 
-ac_config_files="$ac_config_files schur.iss schur.spec schur.doxygen Makefile src/Makefile dat/Makefile help/Makefile tests/Makefile"
+ac_config_files="$ac_config_files schur.iss schur.spec schur.doxygen Makefile src/Makefile dat/Makefile help/Makefile tests/Makefile manual/schur_manf.tex"
 
-CFLAGS="-g -O3"
+CFLAGS="-O3"
 
 
 ac_aux_dir=
@@ -5775,7 +5776,8 @@ $config_headers
 Configuration commands:
 $config_commands
 
-Report bugs to <Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr>."
+Report bugs to <Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr>.
+SCHUR home page: <http://schur.sourceforge.net>."
 
 _ACEOF
 cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
@@ -5919,6 +5921,7 @@ do
     "dat/Makefile") CONFIG_FILES="$CONFIG_FILES dat/Makefile" ;;
     "help/Makefile") CONFIG_FILES="$CONFIG_FILES help/Makefile" ;;
     "tests/Makefile") CONFIG_FILES="$CONFIG_FILES tests/Makefile" ;;
+    "manual/schur_manf.tex") CONFIG_FILES="$CONFIG_FILES manual/schur_manf.tex" ;;
     "default") CONFIG_COMMANDS="$CONFIG_COMMANDS default" ;;
     "depfiles") CONFIG_COMMANDS="$CONFIG_COMMANDS depfiles" ;;
 

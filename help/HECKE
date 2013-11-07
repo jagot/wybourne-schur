@@ -6,10 +6,11 @@
                a single PARTITION, entered without any enclosing brackets, 
 	       whose parts give the cycle structure and whose weight is n.
 	       Prior to using HECKE the group must be set as U(n)*U(1), where
-	       n is the order of the Hecke algebra. (See pages 88-91 of the 
-	       SCHUR manual for some additional details). In the output the 
-	       partitions associated with U(n) correspond to the irrep labels 
-	       of H_n(q), while the irrep of U(1) gives the exponents of q.
+	       n is the order of the Hecke algebra. (See chapter Advanced 
+	       Tutorials in the SCHUR manual for some additional details). In
+	       the output the partitions associated with U(n) correspond to
+	       the irrep labels of H_n(q), while the irrep of U(1) gives the
+	       exponents of q.
      Example:-DP>
            -> gr2u6u1
 	Groups are U(6) * U(1)
