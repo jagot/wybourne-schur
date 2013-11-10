@@ -8,18 +8,22 @@
 \section{Help Files}
 
 \noindent Most of the information given in Appendix A can be obtained
-online by inputting the command ?filename where the minimal filename is the
+online by inputting the command {\tt ?filename} where the minimal filename is the
 set of boldface uppercase letters associated with the command name as
-indicated in the table below. The user may input the filename in upper,
+indicated in the table in Annex~A. The user may input the filename in upper,
 lower, or mixed case using letters up to the full command name. Thus the
-commands ?abs, ?AbS, ?AbSoLuTeV  will all result in a display on the screen
-of the
-helpfile associated with the command ABSoluteValue. The helpfiles are pure
+commands {\tt ?abs}, {\tt ?AbS}, {\tt ?AbSoLuTeV}  will all result in a display on the screen
+of the helpfile associated with the command ABSoluteValue. 
+
+The command {\tt apropos keyword} searches this keyword in the description of the help files and
+displays the result.
+
+The helpfiles are pure
 ASCII files and hence the user may add helpfiles of his/her own provided
 these are placed in the {\tt help} directory and their filenames do not conflict
 with existing filenames.
 
-\input AllCommandsLaTeX
+%\input AllCommandsLaTeX
 
 %\section{Function Files}
 %
@@ -53,15 +57,15 @@ with existing filenames.
 
 \section{Setting up directories}
 
-\noindent Installing \SCHUR,  three directory structures will be
-created on your system. These should be named SCHUR, HELP and
-DAT. The executable file SCHUR.EXE should be placed in the
-directory SCHUR while the files *.DAT are placed in the directory
-DAT. The HELP files are then placed in the directory HELP.
+\noindent Installing \SCHUR,  two directory structures will be
+created on your system. These should be named  {\tt help} and
+{\tt dat}. 
+The files *.DAT are placed in the directory
+DAT. The HELP files are then placed in the directory {\tt help}.
 \SCHUR\  normally expects to find any userdefined functions of your creation
-in the directory SCHUR. If you choose to place them in a separate directory
+in the directory where \SCHUR is executed. If you choose to place them in a separate directory
 such as UFN then when you use the commands relating to functions
-you will need to give the path e.g. {\bf readfn1'\bs UFN\bs myfn.fn'}. A
+you will need to give the path e.g. {\bf readfn1'/UFN/myfn.fn'}. A
 similar situation holds for loading and saving with the commands
 {\bf save} and {\bf load}.
 

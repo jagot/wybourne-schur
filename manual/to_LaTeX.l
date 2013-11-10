@@ -43,6 +43,8 @@ typedef struct command
 } command;
 command CommandTab;
 
+FILE *listCommands;
+
 %}
 SPACES	[ \t\n\r]*
 MODE	("DP"|"REP"|"SFN")
@@ -53,9 +55,11 @@ MODE	("DP"|"REP"|"SFN")
 			      abbrev(trim(yytext),abrv,remind);
 			      if (debug)
 				      fprintf(stderr,"abrv=%s, remind=%s\n",abrv,remind);
-  printf ("\\markright{{\\bf %s}%s}",abrv,remind);
+
+  fprintf (listCommands,"%s;%s\n",abrv,remind);
+
+  printf ("\\markright{{\\bfseries %s}%s}",abrv,remind);
   printf ("\\index{%s%s@{\\bf %s}%s}",abrv,remind,abrv,remind);
-  //printf ("\\halign to\\hsize{#\\hfil&#\\hfil&\\vtop{\\parindent=0pt\\hsize=8cm\\hangindent.5em\\strut#\\strut}\\cr\n");
   printf ("\\begin{longtable}{l@{\\extracolsep{\\fill}}p{0.83\\textwidth}}\n");
   printf("\\multicolumn{2}{l}{{\\bf %s}%s}\\cr",abrv,remind);
   printf("\\hline\\endfirsthead\n");
@@ -321,6 +325,12 @@ main(int argc,char *argv[]) {
       debug=1;
       i++;
     }
+
+    if ((listCommands=fopen("listCommands.txt","a"))==NULL) {
+	fprintf(stderr,"can't write on listCommands.txt\n");
+	exit(1);
+    }
+
     if ((yyin=fopen(argv[i],"r"))==NULL) {
       fprintf(stderr,"can't read %s (%s)\n", argv[1], strerror(errno));
       exit(1);
@@ -337,6 +347,6 @@ main(int argc,char *argv[]) {
     fprintf(f, "{\"%s\", \"%s\", %s, %s},\n",
     CommandTab.name, CommandTab.shortname, CommandTab.name, CommandTab.modes);
      
-     fclose(f);
+     fclose(f);fclose(listCommands);
     return(0);
 }
