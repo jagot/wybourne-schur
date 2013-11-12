@@ -13,6 +13,7 @@ schur_SOURCES = define.h dim.h Getl.h g.h gr.h m.h q1.h q2.h r.h s0.h s1.h s2.h 
 		ReadWrite.h ReadWrite.c\
 		Scanck.h Scanck.c \
 		skew.h skew.c \
+		outerskew.h outerskew.c outerskew_inc.c\
 		label.h label.c \
 		FrontPage.h FrontPage.c\
 		savecomList.h savecomList.c\

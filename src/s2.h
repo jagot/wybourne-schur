@@ -1,3 +1,5 @@
+#ifndef S2_H
+#define S2_H 1
 void partssfn(termptr *, int, int);
 
 void partsrep(ocharptr *, int, int);
@@ -43,7 +45,6 @@ termptr leqwt(termptr);
 
 int frank(frame);
 
-termptr outerskew(int, frame, frame, frame,int, int, int);
 termptr outerx(int, frame ,frame , int);
 termptr outer(frame, frame);
 termptr outer2( frame ,frame , int);
@@ -91,3 +92,6 @@ termptr sfnmon(termptr *, termptr *, int);
 termptr complement(termptr, int, int);
 
 termptr sumsquares(termptr);
+
+#define SEGPTRMAX 64
+#endif // S2_H

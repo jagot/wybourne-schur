@@ -20,14 +20,12 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.60)
-AC_INIT(SCHUR, 6.09, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr,,http://schur.sourceforge.net)
+AC_INIT(SCHUR, 6.10a, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr,,http://schur.sourceforge.net)
 AC_CONFIG_HEADER([config.h])
 
 # Checks for programs.
-#define ac_cv_prog_cc_c99
-#AC_PROG_CC_C99
-AC_PROG_CC([gcc llvm-gcc])
-AC_USE_SYSTEM_EXTENSIONS(_GNU_SOURCE)
+AC_PROG_CC_STDC
+# AC_USE_SYSTEM_EXTENSIONS(_GNU_SOURCE)
 
 # for automake (tests validation checks)
 AC_CHECK_PROGS(LEX, flex lex, "./missing flex")
@@ -36,6 +34,14 @@ AC_PROG_LEX
 # Checks for libraries.
 AC_CHECK_LIB(m,sqrt)
 # AC_CHECK_LIB(ncurses, initscr)
+
+# Checks for header files.
+AC_HEADER_STDC
+AC_CHECK_HEADERS([malloc.h stdlib.h string.h unistd.h strings.h values.h stdarg.h getopt.h])
+# Checks for typedefs, structures, and compiler characteristics.
+AC_C_CONST
+AC_HEADER_STDBOOL
+AC_TYPE_SIZE_T
 
 # Default is using readline 
 # may use libedit if asked, but they are mutually exclusive with readline
@@ -61,32 +67,23 @@ AS_IF([test "x$with_readline" != xno],
                                librealine-devel) use --without-readline to disable]))
 	,
 	AC_MSG_FAILURE([readline test failed (--without-readline to disable)]) 
-		AC_DEFINE([HAVE_LIBREADLINE], [0], [No readline])
+	AC_DEFINE([HAVE_LIBREADLINE], [0], [No readline])
 	,
         [])
    )
 
 AS_IF([test "x$with_libedit" = xyes],
-	     [AC_MSG_CHECKING(for libedit (with_readline=$with_readline))
-	     PKG_CHECK_MODULES(LIBEDIT, libedit,
+     [AC_MSG_CHECKING(for libedit (with_readline=$with_readline))
+     PKG_CHECK_MODULES([LIBEDIT], libedit,
 	      [AC_SUBST([LIBREADLINE], [${LIBEDIT_LIBS}])
-	       AC_DEFINE([HAVE_LIBREADLINE], [1], [Define if you have libreadline])
-	      ],
+	      AC_DEFINE([HAVE_LIBREADLINE], [1], [Define if you have libreadline])]
+	      ,
 	      [AC_MSG_FAILURE([libedit test failed])
-	       AC_DEFINE([HAVE_LIBREADLINE], [0], [No readline])
-	      ]
+	      AC_DEFINE([HAVE_LIBREADLINE], [0], [No readline])]
 	     )]
 	     ,[]
      )
 
-# Checks for header files.
-AC_HEADER_STDC
-AC_CHECK_HEADERS([malloc.h stdlib.h string.h unistd.h strings.h values.h stdarg.h getopt.h])
-
-# Checks for typedefs, structures, and compiler characteristics.
-AC_C_CONST
-AC_HEADER_STDBOOL
-AC_TYPE_SIZE_T
 
 # Checks for library functions.
 AC_FUNC_ERROR_AT_LINE
@@ -98,10 +95,19 @@ AC_MSG_CHECKING(for -fnested-functions)
 AC_COMPILE_IFELSE(
   dnl Prototype needed due to http://gcc.gnu.org/bugzilla/show_bug.cgi?id=36774
   [AC_LANG_PROGRAM([], [auto void foo(void); void foo(void) {}])],
-  AC_MSG_RESULT(no)
+  AC_MSG_RESULT(parameter not needed)
+  AC_DEFINE([HAVE_NESTED_FUNCTIONS], [1], [Have nested functions])
   [AST_NESTED_FUNCTIONS=],
-  AC_MSG_RESULT(required)
   [AST_NESTED_FUNCTIONS=-fnested-functions]
+  AC_LINK_IFELSE(
+	[AC_LANG_PROGRAM([], [auto void foo(void); void foo(void) {}])],
+  	AC_MSG_RESULT(required)
+	AC_DEFINE([HAVE_NESTED_FUNCTIONS], [1], [Have nested functions])
+	,
+	AC_MSG_RESULT(do not have nested functions)
+  	[AST_NESTED_FUNCTIONS=]
+	AC_DEFINE([HAVE_NESTED_FUNCTIONS], [0], [No nested functions])
+  )
 )
 
 AC_SUBST(AST_NESTED_FUNCTIONS)

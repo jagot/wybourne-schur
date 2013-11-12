@@ -1,6 +1,7 @@
 %This file creates the complete SCHUR manual as a single MANUAL.DVI file.
-\documentclass[a4paper,10pt,twoside]{book}
-\usepackage{pslatex}
+\documentclass[a4,10pt,twoside]{book}
+\usepackage{caption}
+%\usepackage{pslatex}
 \usepackage{color}
 \definecolor{rltred}{rgb}{0.75,0,0}
 \definecolor{rltgreen}{rgb}{0,0.5,0}
@@ -31,6 +32,8 @@
 \begin{document}
 \input schur_manf
 \tableofcontents
+
+\listoftables
 
 \input schur_man1
 \input schur_man2

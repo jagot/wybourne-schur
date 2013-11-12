@@ -35,8 +35,9 @@
 // for cslabel
 #include "label.h"
 
-// for outerskew :-(
+// for outerskew
 #include "s2.h"
+#include "outerskew.h"
 #include "skew.h"
 
 bool

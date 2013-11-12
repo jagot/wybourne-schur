@@ -54,26 +54,31 @@ used to clarify heavily nested sequences of commands.
 In order to shorten the length of commands a number of abbreviations have
 been used. These are given in the table below.
 
-\begin{center}
 
-\begin{tabular}{|c|c|c|}
+\begin{table}[htb]
+\begin{center}
+\caption{Abbreviations used in \SCHUR\label{table:abbrev}}%
+\begin{tabular}{ccc}
 \hline
-ch = change,& conv = convert,& e = elementary \cr
-fn = function& grN = group number,& h = homogeneous \cr
-i = inner,& int = integer&m = monomial\cr
-o = outer,& op = operator,& p = power sum\cr
-p = pfn,& q = qfn ,& rd = reduce\cr
-rk = rank,& rm = remove&rp = replace\cr
-s = sfn,& sb = setboolean,& std = standardise\cr
-wr = write,& wt = weight&\\
+\cr
+ch = change& conv = convert& e = elementary \cr
+fn = function& grN = group number& h = homogeneous \cr
+i = inner& int = integer&m = monomial\cr
+o = outer& op = operator,& p = power sum\cr
+p = pfn& q = qfn & rd = reduce\cr
+rk = rank& rm = remove&rp = replace\cr
+s = sfn& sb = setboolean& std = standardise\cr
+wr = write& wt = weight&\\
 \hline
 \end{tabular}
 \end{center}
+\end{table}
 
 A complete list of all the commands in \SCHUR\  is given in the following
 table:
 
 %\input AllCommandsLaTeX
+
 \input{schur_tableA}
 
 \pagestyle{myheadings}
@@ -81,8 +86,6 @@ table:
 %for longtable
 \setlength\LTleft{0pt}
 \setlength\LTright{0pt}
-
 \input helpFilesLaTeX
 
 \pagestyle{plain}
-

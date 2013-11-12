@@ -34,6 +34,6 @@
 	{43} +{421} +{3^2 1} +{32^2} +{321^2} +{2^3 1}
 	SFN>
 
-NOTES: No verification is made on what is typed inside a function 
-so be careful. Moreover if you call another function inside a function,
-no return is made to the caller function.
+NOTES:No verification is made on what is typed inside a function 
+so be careful. Moreover if you call another function inside a
+function, no return is made to the caller function.

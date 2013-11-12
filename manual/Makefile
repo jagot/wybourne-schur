@@ -17,19 +17,17 @@ helpFilesLaTeX.tex listCommands.txt : ../help/[A-Z]* to_LaTeX to_LaTeX_All.sh
 	$(RM) listCommands.txt
 	./to_LaTeX_All.sh > helpFilesLaTeX.tex
 
-schur_tableA.tex : listCommands.txt
+schur_tableA.tex : listCommands.txt to_tableA.sh
 	./to_tableA.sh < listCommands.txt > schur_tableA.tex
-
-schur_manual.ind : ${SOURCESLATEX} schur_manual.idx
-	makeindex schur_manual.idx
 
 schur_manual.idx : ${SOURCESLATEX}
 	pdflatex schur_manual.tex
+	makeindex schur_manual.idx
 
-schur_manual.pdf : ${SOURCESLATEX} schur_manual.ind
+schur_manual.pdf : ${SOURCESLATEX} schur_manual.idx
 	pdflatex schur_manual.tex
 	pdflatex schur_manual.tex
 
 distclean clean :
-	rm -f *.dvi *.log *.aux *.out *.ilg *.idx *.ind helpFiles.tex helpFilesLaTeX.tex to_tex to_LaTeX listCommands.txt schur_tableA.tex
+	rm -f *.dvi *.log *.aux *.out *.ilg *.idx *.ind *.lot helpFilesLaTeX.tex to_LaTeX listCommands.txt schur_tableA.tex
 

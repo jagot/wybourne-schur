@@ -56,11 +56,11 @@
 \newtheorem{theorem}{Theorem}[chapter]
 
 \def\endboxedverbatim{%
-    \endverbatim
-    \unskip\setbox0=\lastbox %%%DPC%%%
-  \egroup
+\endverbatim
+\unskip\setbox0=\lastbox %%%DPC%%%
+\egroup
 
-\vrule width 1pt\hskip 0.5cm {\box0}
+\vrule width 1pt\hskip 0.4cm {\box0}
 }
 
 \newenvironment{myverbatim}{\boxedverbatim}{\endboxedverbatim}

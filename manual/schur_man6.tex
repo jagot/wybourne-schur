@@ -22,29 +22,12 @@ and the novice will need to refer to the appropriate entries as he or
 she proceeds through the tutorial. In most cases the abbreviated forms
 of the commands are used.
 In order to shorten the length of commands a number of other abbreviations
-have been used. These are given in the table below.
-We also repeat here the table of commands as given
-in Appendix A, with the abbreviated forms being printed in boldface letters.
-
-\begin{center}
-\begin{tabular}{|c|c|c|}
-\hline
-ch = change,& conv = convert,& e = elementary \cr
-fn = function& grN = group number,& h = homogeneous \cr
-i = inner,& int = integer&m = monomial\cr
-o = outer,& op = operator,& p = power sum\cr
-p = pfn,& q = qfn ,& rd = reduce\cr
-rk = rank,& rm = remove&rp = replace\cr
-s = sfn,& sb = setboolean,& std = standardise\cr
-wr = write,& wt = weight&\cr
-\hline
-\end{tabular}
-\end{center}
-
-\pagebreak[4]
-
+have been used. These are given in the table~\ref{table:abbrev}.
+%We also repeat here the table of commands as given
+%in Appendix A, with the abbreviated forms being printed in boldface letters.
+%\pagebreak[4]
 %\input AllCommandsLaTeX
-\input{schur_tableA}
+%\input{schur_tableA}
 
 \section{Tutorial 1. : Getting Started in the SFNmode}
 
@@ -52,17 +35,37 @@ wr = write,& wt = weight&\cr
 input/output in \SCHUR\ and to explore features of the SFNmode.
 We assume you have loaded the files supplied into the appropriate
 directories. To start up a \SCHUR\ session simply go to the appropriate
-directory in your setup and enter the command {\bf SCHUR} to activate the
-SCHUR.EXE file. (You'll probably want to set up a SCHUR.BAT file to
-handle your start-up). Your screen should now be exhibiting information
+directory in your setup and enter the command {\bf schur} to run the executable
+file.  Your screen should now be exhibiting information
 similar to that below with a flashing cursor below \verb|DP>|.
 
+%\pagebreak[4]
+\begin{footnotesize}
 \begin{myverbatim}
++-----------------------------------------------------------------------------+
+|                            SCHUR 6.09                                       |
+| Copyright (C) 1996 Brian G. Wybourne,                                       |
+|               2006 Franck BUTELLE, Steven M. Christensen,                   |
+|                    Ronald C. KING & Frederic TOUMAZET                       |
+| SCHUR comes with ABSOLUTELY NO WARRANTY. This is free software, and you are |
+| welcome to redistribute it under certain conditions; type ?LICENSE for      |
+| details.  - If you wish to exit, enter END or QUIT                          |
+|           - If you wish to obtain help: HELP or ?cmd or APROPOS search      |
+| Please report bugs to                                                       |
+|                                Franck.Butelle@lipn.fr & toumazet@univ-mlv.fr|
++-----------------------------------------------------------------------------+
+                              *** Status ***
+digits:T reverse:F more:F TeX:F debug:F setlimit:12 pwt:201 logging:F
+     .........10........20........30........40........50
+ fns:_________._________._________._________._________.
+ var:_________._________._________._________._________. Direct Product mode
+                              *------------*
 (If you wish to EXIT, enter 'END')
 (If you wish to obtain HELP, enter '?help')
 DPrep Mode (with function)
 DP>
 \end{myverbatim}
+\end{footnotesize}
 
 \noindent Notice the very important message telling you how to exit \SCHUR\
 and how to obtain HELP information.  Let us put \SCHUR\ into the

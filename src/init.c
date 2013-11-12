@@ -314,7 +314,7 @@ initialise (void)
 	    }
 	  else {
 	    fprintf (stderr,
-		     "Sorry, I can't find any valid data directory - try to use SCHURLIB env. variable\n");
+		     "Sorry, I can't find any valid data directory (%s) - try to use SCHURLIB env. variable\n", dataPath);
 	    exit (EXIT_FAILURE);
           }
 	}

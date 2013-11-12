@@ -844,7 +844,7 @@ dist-hook: manual/schur_manual.pdf
 	$(RM) -rf $(distdir)/dat/.svn
 
 manual/schur_manual.pdf:
-	cd manual; sed -e 's/VERSION/'$(VERSION)'/' schur_manf.tex.in > schur_manf.tex ; make all; cd ..
+	cd manual; make
 
 #doxygen documentation	
 documentation:

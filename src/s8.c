@@ -256,9 +256,12 @@ common (modes md, char *instr8c, string0 buffer8, int *px8)
     helpcom (buffer8, 0);
   else if (interp ("pause", instr8c, 3))
     {
-      (void) fprintf (output.fp, "to continue strike any key"), Putl (output,
+      int key;
+
+      fprintf (output.fp, "to continue strike any key"), Putl (output,
 								      0);
-      /*key = */ Getchr (input), Getl (&input);
+      key= Getchr (input); UNUSED(key);
+      Getl (&input);
     }
   else if (interp ("supressoutputtoscreen", instr8c, 3))
     boole (buffer8, &(*px8), &iosup);

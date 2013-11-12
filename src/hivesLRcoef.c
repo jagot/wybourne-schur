@@ -23,7 +23,6 @@
 # include <stdio.h>
 # include <strings.h>
 # include <stdlib.h>
-# include <stdbool.h>
 
 # include "hivesLRcoef.h"
 

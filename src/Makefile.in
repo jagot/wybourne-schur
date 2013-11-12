@@ -70,9 +70,10 @@ am_schur_OBJECTS = g.$(OBJEXT) Getl.$(OBJEXT) gr.$(OBJEXT) \
 	s5.$(OBJEXT) s6.$(OBJEXT) s7.$(OBJEXT) s8.$(OBJEXT) \
 	s.$(OBJEXT) apropos.$(OBJEXT) branch.$(OBJEXT) utils.$(OBJEXT) \
 	mymalloc.$(OBJEXT) sets_mgmt.$(OBJEXT) ReadWrite.$(OBJEXT) \
-	Scanck.$(OBJEXT) skew.$(OBJEXT) label.$(OBJEXT) \
-	FrontPage.$(OBJEXT) savecomList.$(OBJEXT) tableaux.$(OBJEXT) \
-	write.$(OBJEXT) FillCommandTab.$(OBJEXT) hivesLRcoef.$(OBJEXT) \
+	Scanck.$(OBJEXT) skew.$(OBJEXT) outerskew.$(OBJEXT) \
+	outerskew_inc.$(OBJEXT) label.$(OBJEXT) FrontPage.$(OBJEXT) \
+	savecomList.$(OBJEXT) tableaux.$(OBJEXT) write.$(OBJEXT) \
+	FillCommandTab.$(OBJEXT) hivesLRcoef.$(OBJEXT) \
 	rib_to_s.$(OBJEXT) schur.$(OBJEXT)
 schur_OBJECTS = $(am_schur_OBJECTS)
 am__DEPENDENCIES_1 =
@@ -247,6 +248,7 @@ schur_SOURCES = define.h dim.h Getl.h g.h gr.h m.h q1.h q2.h r.h s0.h s1.h s2.h 
 		ReadWrite.h ReadWrite.c\
 		Scanck.h Scanck.c \
 		skew.h skew.c \
+		outerskew.h outerskew.c outerskew_inc.c\
 		label.h label.c \
 		FrontPage.h FrontPage.c\
 		savecomList.h savecomList.c\
@@ -363,6 +365,8 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/label.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/m.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mymalloc.Po@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/outerskew.Po@am__quote@
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/outerskew_inc.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/q1.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/q2.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/r.Po@am__quote@

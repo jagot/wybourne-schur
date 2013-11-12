@@ -4,9 +4,14 @@ cat <<THEBEGINNING
 \noindent\begin{small}
 \setlength\LTleft{0pt}\setlength\LTright{0pt}
 \begin{longtable}{@{\extracolsep{\fill}}lll}
-\multicolumn{3}{c}{Table A.1 All the commands in \SCHUR.}\cr
-\hline\endfirsthead
-\multicolumn{3}{c}{Table A.1 All the commands in \SCHUR\ (continued).}\cr
+\caption{All the commands in \SCHUR.}\label{table:AllCommands}\cr
+\hline
+\cr
+\endfirsthead
+\multicolumn{3}{c}%
+{\tablename\ \thetable{} -- continued from previous page}\cr
+\hline
+\cr
 \endhead
 THEBEGINNING
 
