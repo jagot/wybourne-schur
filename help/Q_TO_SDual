@@ -8,6 +8,6 @@ Q_TO_SDual
              Q-functions.
     Example:-SFN>
 	->q_to_sd 31
-	-{4} +{31}
+	- {4} + {31}
 	SFN>
 

@@ -7,12 +7,12 @@
               is computed for all partititons of length k.       
     Example:-REP>
            ->gr S4
-             Group is S(4)
+	Group is S(4)
              REP>
           -> scalari4,3
-             4{4} + 2{31} + 3{2^2 } + 2{21^2 } + {1^4 }
+	4{4} + 2{31} + 3{2^2} + 2{21^2} + {1^4}
              REP>
            ->scalari4,-3
-             {4} + {31} + {2^2 } + {21^2 }
+	{4} + {31} + {2^2} + {21^2}
              REP>
 

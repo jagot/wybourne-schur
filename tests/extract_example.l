@@ -91,7 +91,7 @@ MODE	("DP"|"REP"|"SFN"|"BRM")
 					if (strncmp(index,"enter ",6)==0)
 					{
 						index[strlen(index)-1]='\0';
-						fprintf(resultFile,"%s",index);
+						fprintf(resultFile,"%s ",index);
 						if (debug)
 						  fprintf(stderr,"enter ...\n");
 					}

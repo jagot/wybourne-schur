@@ -1750,7 +1750,7 @@ putprop (ocharptr chrc, bool ptod)
 	case e7:
 	case e8:
 	  dynky = dynklbl (W190->rank, chrc);
-	  print ("<dynkin label>");
+	  print ("<dynkin label> ");
 	  qq = 16;
 	  wrtdlst (&output, &qq, tcol, order, dynky);
 	  if (logging)
@@ -1795,7 +1795,7 @@ putprop (ocharptr chrc, bool ptod)
 	    case sn:
 	    case l168:
 	      dimngrp (W190->rank, chrc, &dimn);
-	      print ( "dimension=");
+	      print ( "dimension = ");
 	      qq = 12;
 	      wrtbigno (&output, &qq, &dimn);
 	      if (logging)
@@ -2038,7 +2038,7 @@ dimnprop (ocharptr chrc)
 	case e8:
 	case l168:
 	  dimngrp (W192->rank, chrc, &dimn);
-	  print ( "dimension=");
+	  print ( "dimension = ");
 	  qq = 12;
 	  wrtbigno (&output, &qq, &dimn);
 	  if (logging)

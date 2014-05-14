@@ -9,10 +9,10 @@
              a semicolon `;' between the partition entries for a and b.
     Example:-DP>
            ->gr2u6u4
-	Groups are U(6)*U(4)
+	Groups are U(6) * U(4)
 	DP>
            ->[conv_s_to_r mix 32,421 * conv_s_to_r mix 1,21]
-	{32;421} {1;21}
+	{32;421}{1;21}
 	DP>
 	   ->repm
 	REP mode
@@ -22,5 +22,5 @@
 	Group is SU(6)
 	REP>
            ->conv_s_to_r mix 32+2.21,43-2^3
-	{32;43} - {32;2^3 } + 2{21;43} - 2{21;2^3 }
+	{32;43} - {32;2^3} + 2{21;43} - 2{21;2^3}
 	REP>

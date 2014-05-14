@@ -28,10 +28,10 @@
            ->fn1
 	Schur Function Mode
 	enter sv1
-           ->21
+	->21
 	enter sv2
-           ->2^2
-	{43} +{421} +{3^2 1} +{32^2} +{321^2} +{2^3 1}
+	->2^2
+	{43} + {421} + {3^2 1} + {32^2} + {321^2} + {2^3 1}
 	SFN>
 
 NOTES:No verification is made on what is typed inside a function 

@@ -11,19 +11,11 @@
 * trap signal 
 	- to interrupt long calculation and be able to save current state...
 
-* SB_LISToutput must be reworked to be able to save variables with context
-
-* TeX / LaTeX output 
-	- For the moment there is a boolean : TeX output or not, 
-	it must be changed in a variable (normal, TeX, LaTeX) - so the command 
-	may become something like SET_OUTput normal|TeX|LaTeX|List... the last one will
-	then remove the need for the SB_LISToutput command.
-
 * Maple, SAGE, etc. output
 	Some code exists for Maple output, but it must be checked
 
 * library form
-	convert schur in a library.
+	convert schur in a library (at least partially).
 
 * Graphical interface
 	to be OS independant may use a web browser and consider Schur as a kind of local web server
@@ -35,8 +27,5 @@
 
 * include manual directory into autoconf system 
 	- not important, partially done
-
-* Be compatible with ISO C compiler 
-	- if not able to compile nested functions, use some trick (pointer to a struct to carry parameters)
 
 * Introduce some priorities in this TODO list !
