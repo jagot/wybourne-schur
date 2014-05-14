@@ -9,11 +9,11 @@
 	Group is G(2)
 	REP>
 	   ->d_to_p 12
-	<<partition>>      (41)
+	<<partition>> (41)
 	REP>
 	  -> gr e8
 	Group is E(8)
 	REP>
           -> d_to_p 021+2.10^61
-	<<partition>>      (10 3^5 2) +2(51^7 )
+	<<partition>> (10 3^5 2) + 2(51^7)
 	REP>

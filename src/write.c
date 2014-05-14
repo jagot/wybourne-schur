@@ -124,6 +124,7 @@ multToString (char *s, int mult, bool start)
     i = c;
     s += c;
   }
+
   if (mult <= -1) {
     if (tex)
       c = sprintf (s, "-\\ ");
@@ -132,6 +133,7 @@ multToString (char *s, int mult, bool start)
     s += c;
     i += c;
   }
+
   if (!start && mult >= 1) {
     if (tex)
       c = sprintf (s, "+\\ ");

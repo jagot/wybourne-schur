@@ -34,5 +34,5 @@
 	Groups are   U(5) * Sp(4) * SO(6)
 	DP>
 	   -> [conv_s_to_r mixed 21,31*43*conv_s_to_r spin label - o2,1]
-	{21;31}<43>[s;3]- +{21;31}<43>[s;21]-
+	{21;31}<43>[s;3]- + {21;31}<43>[s;21]-
 	DP>

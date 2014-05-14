@@ -5,7 +5,7 @@
                their multiplicity, and returns TermCount.
     Example:- SFN>
            ->outer21,21
-	{42} +{41^2} +{3^2} +2{321} +{31^3} +{2^3} +{2^2 1^2}
+	{42} + {41^2} + {3^2} + 2{321} + {31^3} + {2^3} + {2^2 1^2}
 	SFN>
            ->countt last
 	TermCount = 7

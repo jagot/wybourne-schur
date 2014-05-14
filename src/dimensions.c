@@ -1868,7 +1868,7 @@ putprop (ocharptr chrc, bool ptod)
 	    case e7:
 	    case e8:
 	      d2index (W190->rank, chrc, &dindex);
-	      print ( "2nd-dynkin=");
+	      print ( "2nd-dynkin = ");
 	      if (logging)
                {int saveqq=qq+13;
                  wrtbigno (&logfile, &saveqq, &dindex);
@@ -1977,7 +1977,7 @@ putdindex (ocharptr chrc)
 	case e7:
 	case e8:
 	  d2index (W191->rank, chrc, &dindex);
-	  print ("2nd-dynkin=");
+	  print ("2nd-dynkin = ");
 	  qq = 13;
 	  wrtbigno (&output, &qq, &dindex);
 	  if (logging)

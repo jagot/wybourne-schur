@@ -495,11 +495,11 @@ ssummult (termptr list)
         bigadd (resultx, temp, &resultx);
         list = W39->next;
     }
-    (void) fprintf (output.fp, "CoeffSum ="), Putl (output, 1);
+    (void) fprintf (output.fp, "CoeffSum = "), Putl (output, 1);
     wrtbigno (&output, &qq, &resultx);
     Putchr ('\n', output);
     if (logging) {
-        (void) fprintf (logfile.fp, "CoeffSum ="), Putl (logfile, 1);
+        (void) fprintf (logfile.fp, "CoeffSum = "), Putl (logfile, 1);
         wrtbigno (&logfile, &qq, &resultx);
         Putchr ('\n', logfile);
     }
@@ -523,11 +523,11 @@ summult (ocharptr list)
         bigadd (resultx, temp, &resultx);
         list = W35->next;
     }
-    (void) fprintf (output.fp, "CoeffSum ="), Putl (output, 1);
+    (void) fprintf (output.fp, "CoeffSum = "), Putl (output, 1);
     wrtbigno (&output, &qq, &resultx);
     Putchr ('\n', output);
     if (logging) {
-        (void) fprintf (logfile.fp, "CoeffSum ="), Putl (logfile, 1);
+        (void) fprintf (logfile.fp, "CoeffSum = "), Putl (logfile, 1);
         wrtbigno (&logfile, &qq, &resultx);
         Putchr ('\n', logfile);
     }
@@ -552,11 +552,11 @@ psummult (prodtype list)
         bigadd (resultx, temp, &resultx);
         list = W40->next;
     }
-    (void) fprintf (output.fp, "CoeffSum ="), Putl (output, 1);
+    (void) fprintf (output.fp, "CoeffSum = "), Putl (output, 1);
     wrtbigno (&output, &qq, &resultx);
     Putchr ('\n', output);
     if (logging) {
-        (void) fprintf (logfile.fp, "CoeffSum ="), Putl (logfile, 1);
+        (void) fprintf (logfile.fp, "CoeffSum = "), Putl (logfile, 1);
         wrtbigno (&logfile, &qq, &resultx);
         Putchr ('\n', logfile);
     }

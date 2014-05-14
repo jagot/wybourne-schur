@@ -1,3 +1,9 @@
+2014-05-13 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>
+        * version 6.10 :
+	* output of big partitions corrected (an old standing bug)
+	* reintroduce sb_listOutput that can save vars in a file in a list format which may be
+	easier to parse for external applications
+
 2013-10-17 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>
 	* version 6.09 :
 	* some code cleaning and corrections

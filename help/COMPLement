@@ -12,5 +12,5 @@
 	       to SKew M^N,EXPR, complete with multiplicities.
     Example:-SFN>
            ->compl 6, 4, 321 -2.2+31^5
-	-2{4^5 2} +{4^3 321} +{3^5 1}
+	- 2{4^5 2} + {4^3 321} + {3^5 1}
 	SFN>

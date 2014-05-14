@@ -314,7 +314,7 @@ ndynk (text * fyle, string0 * buff, int *p, int tipe)
       if (n <= 1)
 	print (" trace %1d\n", n);
       else
-	print ("%1d**%1d *trace %1d", norml, n - 1, n);
+	print ("%1d**%1d*trace %1d", norml, n - 1, n);
       break;
     default:
       Caseerror (Line);
@@ -1069,7 +1069,7 @@ repmode (void)
 	{
 	  readlist (&input, &buffz, &kkz, &dynks, false);
 	  group = ggroup.name;
-	  inform ("<<partition>>;", cont);
+	  inform ("<<partition>> ;", cont);
 	  chrc = partlbl (ggroup.rank, dynks);
 	  putchrc (&output, chrc, true);
 	  odisp (&chrc);

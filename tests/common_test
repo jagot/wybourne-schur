@@ -28,7 +28,7 @@ if test -r $SRC; then
 	    /bin/rm testfile.tst
 	  fi
 
-	  if diff -w $fic.exp $fic.res >$fic.diff ; then
+	  if diff -b  $fic.exp $fic.res >$fic.diff ; then
 	    rm $fic.{cmds,res,exp,diff}
 	    rm $localfic 
 	    echo OK
