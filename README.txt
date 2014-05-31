@@ -1,7 +1,7 @@
 This is SCHUR, an interactive program for calculating properties of Lie
 groups and symmetric functions.
 
-Current version is 6.10.
+Current official release is 6.10. This directory is dedicated to a new release.
 
 See readme.html for details.
 

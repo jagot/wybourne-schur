@@ -72,7 +72,7 @@ osx:
 	$(RM) -rf $(OSXDIST) 2> /dev/null
 	mkdir osxbuild
 	mkdir $(OSXDIST)
-	./configure --prefix="$(CURDIR)/osxbuild" CC='$(CC) -mmacosx-version-min=10.4'
+	./configure --prefix="$(CURDIR)/osxbuild"  CC='$(CC) -mmacosx-version-min=10.4'
 	make clean
 	make install
 	make manual/schur_manual.pdf

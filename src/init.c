@@ -312,9 +312,11 @@ initialise (void)
 		  exit (EXIT_FAILURE);
 	      }
 	    }
-	  else {
+	  else if (opendir (DEFAULTDATADIR) !=NULL)
+	  	strcpy(dataPath,DEFAULTDATADIR);
+	  else{
 	    fprintf (stderr,
-		     "Sorry, I can't find any valid data directory (%s) - try to use SCHURLIB env. variable\n", dataPath);
+		     "Sorry, I can't find any valid data directory (%s or %s) - try to use SCHURLIB env. variable\n", dataPath, DEFAULTDATADIR);
 	    exit (EXIT_FAILURE);
           }
 	}
