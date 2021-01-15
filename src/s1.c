@@ -1198,6 +1198,7 @@ coeffset (termptr * list, int c, char action)
 	{
 	case '-':		//added by FB to accelerate some computation
 	  ptr->mult = -ptr->mult;
+	  break;
 	case '*':
 	  ptr->mult = ptr->mult * c;
 	  break;

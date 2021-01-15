@@ -211,6 +211,7 @@ $(MYTESTS) : Makefile.am trim extract_example
 specialTests : 
 	@echo "#!/bin/bash" > $@
 	@echo "$(srcdir)/specialTest $(top_srcdir) $(top_builddir)/src/schur${EXEEXT}" >> $@
+	@chmod +x $(srcdir)/specialTest
 	@chmod +x $@ || echo distcheck called
 
 TESTS = $(MYTESTS) specialTests
