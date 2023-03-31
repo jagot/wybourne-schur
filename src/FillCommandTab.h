@@ -20,7 +20,7 @@
 } command; 
 
 command CommandTab[MAXNBCOMMANDS];*/
-char *CommandTab[MAXNBCOMMANDS];
+extern char *CommandTab[MAXNBCOMMANDS];
 
 void initialise_readline (void);
 int fillCommandTab(void);

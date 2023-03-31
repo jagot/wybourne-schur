@@ -1,5 +1,11 @@
+2023-03-31 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>
+	* version 6.11
+	* In GCC 10.x (from May 2020) and later versions, the default compilation mode uses 
+	* -fno-common whereas in prior versions the default mode used -fcommon ...
+	* Sources changed to follow the new behaviour and respect C standard 
+
 2014-05-15 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>
-        * version 6.10 
+	* version 6.10 
 	* output of big partitions corrected (an old standing bug)
 	* be more strict on non-regression checks
 	* reintroduce SB_LISToutput that save vars in a file in a list format which may be

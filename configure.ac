@@ -19,24 +19,26 @@
 #                                               -*- Autoconf -*-
 # Process this file with autoconf to produce a configure script.
 
-AC_PREREQ(2.60)
-AC_INIT(SCHUR, 6.10, Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr,,http://schur.sourceforge.net)
-AC_CONFIG_HEADER([config.h])
+AC_PREREQ([2.70])
+AC_INIT([SCHUR],[6.11],[Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr],[],[http://schur.sourceforge.net])
+AC_CONFIG_HEADERS([config.h])
 
 # Checks for programs.
-AC_PROG_CC_STDC
+AC_PROG_CC
 # AC_USE_SYSTEM_EXTENSIONS(_GNU_SOURCE)
 
 # for automake (tests validation checks)
 AC_CHECK_PROGS(LEX, flex lex, "./missing flex")
-AC_PROG_LEX
+AC_PROG_LEX(yywrap)
 
 # Checks for libraries.
 AC_CHECK_LIB(m,sqrt)
 # AC_CHECK_LIB(ncurses, initscr)
 
 # Checks for header files.
-AC_HEADER_STDC
+AC_CHECK_INCLUDES_DEFAULT
+AC_PROG_EGREP
+
 AC_CHECK_HEADERS([malloc.h stdlib.h string.h unistd.h strings.h values.h stdarg.h getopt.h])
 # Checks for typedefs, structures, and compiler characteristics.
 AC_C_CONST

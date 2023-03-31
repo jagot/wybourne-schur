@@ -42,6 +42,8 @@
 #include <readline/history.h>
 #endif
 
+char *CommandTab[MAXNBCOMMANDS];
+
 static int
 cmpstringp (const void *p1, const void *p2)
 {

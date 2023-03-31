@@ -39,8 +39,6 @@
 # include "type.h"
 
 # include "var.h"
-prodtype pcurrent;
-
 # include "utils.h"
 # include "s1.h"
 # include "s2.h"

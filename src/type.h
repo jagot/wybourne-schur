@@ -179,59 +179,52 @@ typedef struct
 } Tableau;
 
 /** \struct fn table of user-defined functions */
-struct
+typedef struct
 {
   fnptrs A[maxfn - 1 + 1];
-} fn;
+} fn_t;
 
 /** \struct svar Variables in sfn mode */
-struct
+typedef struct
 {
   termptr A[svarlimit - 1 + 1];
-} svar;
+} svar_t;
 
 /** \struct vari Variables in rep mode */
-struct
+typedef struct
 {
   ocharptr A[rvarlimit - 1 + 1];
-} vari;
+} vari_t;
 
 /** \struct pvar Variables in DP mode */
-struct
+typedef struct
 {
   prodtype A[pvarlimit - 1 + 1];
-} pvar;
+} pvar_t;
 
 /** \struct preject memory management: keep an eye on what to clean after computation 
 * of a command line \see stackhandle, collectgarbage */
-struct
+typedef struct
 {
   prodtype A[prjctlimit - 1 + 1];
-} preject;
+} preject_t;
 
 /** \struct reject memory management rep mode */
-struct
+typedef struct
 {
   ocharptr A[rjctlimit - 1 + 1];
-} reject;
-
-/** \struct reject memory management rep mode */
-struct
-{
-  ocharptr A[rjctlimit - 1 + 1];
-} reject2;
+} reject_t;
 
 /** \struct sreject memory management sfn mode */
-struct
+typedef struct
 {
   termptr A[srjctlimit - 1 + 1];
-} sreject;
+} sreject_t;
 
 #include "sets_mgmt.h"
 /** these sets are used to accelerate the checks on special characters*/
-struct
+typedef struct
 {
   setword S[MAXSETSIZE+1];
-} brackets, plus_minus_etc, numbers, numbersEtc, letterset;
-
+} setmaxsized_t;
 #endif /* ! TYPE_H */
