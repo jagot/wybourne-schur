@@ -58,8 +58,6 @@
 # include "tableaux.h"
 # include "s0.h"
 
-prodtype discardedprds, pcurrent;
-
 void
 getsset1 (text * fyle, string0 * buff, int *p, int *n)
 {

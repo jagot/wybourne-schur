@@ -27,4 +27,4 @@ schur_SOURCES = define.h dim.h Getl.h g.h gr.h m.h q1.h q2.h r.h s0.h s1.h s2.h 
 schur_LDADD = $(LIBREADLINE)
 
 # -fomit-frame-pointer make executable smaller and faster but forbid debugging.
-AM_CFLAGS =  -W -Wall -Wstrict-prototypes -Wmissing-prototypes -Wno-parentheses -Wredundant-decls $(AST_NESTED_FUNCTIONS) -DDATADIR=\"$(pkgdatadir)\" -DOSTYPE=\"$(build_os)\"
+AM_CFLAGS =  -W -Wall -Wstrict-prototypes -Wmissing-prototypes -Wno-parentheses -Wredundant-decls -fcommon $(AST_NESTED_FUNCTIONS) -DDATADIR=\"$(pkgdatadir)\" -DOSTYPE=\"$(build_os)\"

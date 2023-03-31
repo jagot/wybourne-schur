@@ -40,6 +40,7 @@
 # include "dim.h"
 # include "type.h"
 # include "var.h"
+# include "var_noextern.h"
 # include "utils.h"
 # include "s1.h"
 # include "g.h"
@@ -49,7 +50,6 @@
 **	Start of program definitions
 */
 
-prodtype discardedprds, pcurrent;
 
 /*Generates a list of prime numbers. Called by b.c. It will be used by bignums*/
 void

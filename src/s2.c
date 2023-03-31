@@ -45,7 +45,6 @@
 #include "outerskew.h"
 #include "s2.h"
 
-prodtype pcurrent;
 
 ocharptr
 scalarinner (int n, int k)

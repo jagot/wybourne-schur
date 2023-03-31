@@ -43,7 +43,6 @@
 # include "s.h"
 
 # define Line __LINE__
-prodtype discardedprds, pcurrent;
 
 termptr
 spseries (int n, int k)

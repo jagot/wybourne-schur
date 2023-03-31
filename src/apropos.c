@@ -3,7 +3,7 @@
  *
  * SCHUR - an interactive program for calculating properties of Lie
  * groups and symmetric functions.
- * Copyright (C) 2006  Franck BUTELLE, Frédéric Toumazet
+ * Copyright (C) 2006+  Franck BUTELLE, Frédéric Toumazet
  *
  * SCHUR is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by
