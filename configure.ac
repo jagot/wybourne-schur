@@ -20,7 +20,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ([2.70])
-AC_INIT([SCHUR],[6.11],[Franck.Butelle@lipn.univ-paris13.fr & toumazet@univ-mlv.fr],[],[http://schur.sourceforge.net])
+AC_INIT([SCHUR],[6.11],[Franck.Butelle@lipn.univ-paris13.fr & frederic.toumazet@univ-mlv.fr],[],[http://schur.sourceforge.net])
 AC_CONFIG_HEADERS([config.h])
 
 # Checks for programs.

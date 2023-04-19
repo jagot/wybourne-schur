@@ -1,3 +1,6 @@
+2023-04-19 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>
+    * correction email adress and add var_noextern.h
+
 2023-03-31 Franck Butelle <Franck.Butelle@lipn.univ-paris13.fr>
 	* version 6.11
 	* In GCC 10.x (from May 2020) and later versions, the default compilation mode uses 

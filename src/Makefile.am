@@ -1,5 +1,5 @@
 bin_PROGRAMS = schur
-schur_SOURCES = define.h dim.h Getl.h g.h gr.h m.h q1.h q2.h r.h s0.h s1.h s2.h s3.h s4.h s5.h s6.h s7.h s8.h s.h standard.h type.h var.h \
+schur_SOURCES = define.h dim.h Getl.h g.h gr.h m.h q1.h q2.h r.h s0.h s1.h s2.h s3.h s4.h s5.h s6.h s7.h s8.h s.h standard.h type.h var.h var_noextern.h\
 		g.c Getl.c gr.c \
 		dimensions.h dimensions.c \
 		bignums.h bignums.c \

@@ -78,7 +78,7 @@ DisplayHelp(void)
   printf("-v : display version and stop\n");
 
   printf("\nPlease report bugs to\n");
-  printf("Franck.Butelle@lipn.univ-paris13.fr and Frederic.Toumazet@lipn.univ-paris13.fr (you may use -d option when running schur to help us to find the error)\n");
+  printf("Franck.Butelle@lipn.univ-paris13.fr and Frederic.Toumazet@univ-mlv.fr (you may use -d option when running schur to help us to find the error)\n");
 }
 
 void 

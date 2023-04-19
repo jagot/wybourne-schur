@@ -5,10 +5,10 @@ Current official release is 6.11. This directory is dedicated to a new release.
 
 See readme.html for details.
 
-Quick Install with the .tar.gz version :
+Quick Install with the .tar.bz2 version :
 	- if you are root : ./configure ; make install
 	- else : ./configure --prefix some-directory ; make install
-	In the second case, you will to change directory to some-directory/bin
+	In the second case, you will have to change directory to some-directory/bin
 	to execute ./schur
 
 Compilation problems :
