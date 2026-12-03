@@ -38,7 +38,7 @@
 # include "utils.h"
 # include "init.h"
 # include "FrontPage.h"
-# include "../config.h"
+# include "config.h"
 
 //for dpmode(), repmode(), sfnmode()
 # include "s0.h"

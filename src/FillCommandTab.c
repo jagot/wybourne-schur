@@ -36,7 +36,7 @@
 #include "var.h"
 #include "FillCommandTab.h"
 
-#include "../config.h"
+#include "config.h"
 #ifdef HAVE_LIBREADLINE
 #include <readline/readline.h>
 #include <readline/history.h>

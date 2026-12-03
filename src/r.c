@@ -32,7 +32,7 @@
 #include "mymalloc.h"
 #include "sets_mgmt.h"
 #include "Scanck.h"
-#include "../config.h"
+#include "config.h"
 
 #ifdef HAVE_LIBREADLINE
 #include <readline/readline.h>

@@ -172,7 +172,7 @@ frbig (bframe big)
     num = 0;
 
     for (i = maxb; i >= 1; i--) {
-        num = base * num + big.A[i];
+        num = BIGBASE * num + big.A[i];
     }
     return num;
 }
@@ -191,9 +191,9 @@ bigadd (bframe p, bframe q, bframe * pq)
     i = 1;
     do {
         j = p.A[i] + q.A[i] + pq->A[i];
-        pq->A[i] = j % base;
+        pq->A[i] = j % BIGBASE;
         i = i + 1;
-        pq->A[i] = j / base;
+        pq->A[i] = j / BIGBASE;
     }
     while (!(i > maxw));
     maxw = maxl;
@@ -202,13 +202,13 @@ bigadd (bframe p, bframe q, bframe * pq)
     if (pq->A[maxw] < 0)
         for (i = 1; i <= maxw; i++) {
             if (pq->A[i] > 0) {
-                pq->A[i] = pq->A[i] - base;
+                pq->A[i] = pq->A[i] - BIGBASE;
                 pq->A[i + 1] = pq->A[i + 1] + 1;
             }
     } else
         for (i = 1; i <= maxw; i++) {
             if (pq->A[i] < 0) {
-                pq->A[i] = pq->A[i] + base;
+                pq->A[i] = pq->A[i] + BIGBASE;
                 pq->A[i + 1] = pq->A[i + 1] - 1;
             }
         }
@@ -241,20 +241,20 @@ cadd (bframe p, int q, bframe * pq)
 
     (*pq) = nulls;
     i = 1;
-    k = q % base;
+    k = q % BIGBASE;
     maxw = maxl;
     while ((p.A[maxw] == 0) && (maxw > 0))
         maxw = maxw - 1;
     while ((q != 0) || (i <= maxw)) {
         j = p.A[i] + k + pq->A[i];
         if (j < 0) {
-            j = j + base;
+            j = j + BIGBASE;
             pq->A[i + 1] = -1;
         }
-        pq->A[i] = j % base;
-        pq->A[i + 1] = pq->A[i + 1] + j / base;
-        q = q / base;
-        k = q % base;
+        pq->A[i] = j % BIGBASE;
+        pq->A[i + 1] = pq->A[i + 1] + j / BIGBASE;
+        q = q / BIGBASE;
+        k = q % BIGBASE;
         i = i + 1;
     }
 }
@@ -274,8 +274,8 @@ cmult (bframe m, int n, bframe * mn)
     }
     for (j = 1; j <= maxm; j++) {
         k = mn->A[j] + m.A[j] * n;
-        mn->A[j] = k % base;
-        mn->A[j + 1] = k / base;
+        mn->A[j] = k % BIGBASE;
+        mn->A[j + 1] = k / BIGBASE;
     }
 }
 
@@ -353,8 +353,8 @@ cdiv (bframe dividend, int divisor, bframe * quotient, int *remainder)
         while ((dividend.A[i] == 0) && (i > 0))
             i = i - 1;
         while (i != 0) {
-            quotient->A[i] = ((*remainder) * base + dividend.A[i]) / divisor;
-            (*remainder) = ((*remainder) * base + dividend.A[i]) % divisor;
+            quotient->A[i] = ((*remainder) * BIGBASE + dividend.A[i]) / divisor;
+            (*remainder) = ((*remainder) * BIGBASE + dividend.A[i]) % divisor;
             i = i - 1;
         }
     }
@@ -677,8 +677,8 @@ tobig (int num, bframe * bigno)
     (*bigno) = nulls;
     i = 1;
     do {
-        bigno->A[i] = num % base;
-        num = num / base;
+        bigno->A[i] = num % BIGBASE;
+        num = num / BIGBASE;
         i = i + 1;
     }
     while (!(num == 0));

@@ -1,8 +1,9 @@
 #!/bin/bash
 
-cd ../help
+cd "$(dirname "$0")"
+cat help.ini
 for i in  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z; do
-	temp=`ls $i* |grep -v Makefile|grep -v '~'`
+	temp=`ls $i* 2>/dev/null | grep -v "^HELP$" | grep -v "~"`
 	let count=0
 	str=""
 	for j in $temp; do

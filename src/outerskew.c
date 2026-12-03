@@ -13,12 +13,11 @@ typedef struct {
         termptr A[SEGPTRMAX - 1 + 1];
 } Tab_Segptr;
 
-/* Beware : in the following, there is dirty tricks to be able to cope
- * with compilers that do not allow nested functions */
+/* The helper functions share state through a file-static struct (nested
+ * functions are a GCC extension and not portable). */
 
 #define STRUCT_CONTENT frame rho;bool firsttime;int j;int i;Tableau tableau;Tab_Segptr segptrs
 
-#ifndef HAVE_NESTED_FUNCTIONS
   /* this  must be exactly the same content than below */ 
   typedef struct {
 	  STRUCT_CONTENT;
@@ -39,7 +38,6 @@ typedef struct {
   # define MYENV(m)  myEnv.m
   # define MYSTATIC  static
   # include "outerskew_inc.c"
-#endif // ! HAVE_NESTED_FUNCTIONS
 
 termptr
 outerskew (int coef, frame core, frame frme, frame offset, int corelen,
@@ -47,27 +45,12 @@ outerskew (int coef, frame core, frame frme, frame offset, int corelen,
 {
     register int i,j;
 
-#ifdef HAVE_NESTED_FUNCTIONS
-    // local functions' prototypes
-    auto int qcf (termptr);
-    auto void segsort (void);
-    auto void h_count (int);
-
-/* This is dirty, but when we have nested functions we do not want to go through a struct.
- * So this has to be the same as the above struct */
-    STRUCT_CONTENT;
-
-    # define MYENV(m) m
-    # define MYSTATIC
-    # include "outerskew_inc.c"
-#else
     MYENV(coef)=coef;
     MYENV(frme)=frme;
     MYENV(offset)=offset;
     MYENV(corelen)=corelen;
     MYENV(framelen)=framelen;
     MYENV(limitx)=limitx;
-#endif
 
     /* outerskew main part */
     if (MYENV(limitx) >= maxdim)

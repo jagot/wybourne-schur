@@ -102,7 +102,6 @@ initialise (void)
 {
   register int j1;
   register int i1;
-  char ostype[100] = OSTYPE;
 
   displayModes[sfnm] = "SFN> ";
   displayModes[brm] = "BRM> ";
@@ -112,12 +111,6 @@ initialise (void)
   // strcpy(redLine, "\x1B[31;40m"); red on black
   strcpy (colorsBegin, "\x1B[32;40m");	//green on black
   strcpy (colorsEnd, "\x1B[00m");	//back to normal
-  strcpy (ostype, OSTYPE);	//OSTYPE is a defined value created by ./configure
-  if (ostype == NULL || strncasecmp (ostype, "solaris", 7) == 0)	// pbs with sun terminals
-    {
-      colorsBegin[0] = '\0';
-      colorsEnd[0] = '\0';
-    }
 
   instr = mymalloc (MAXSTRING);
   genprime (&primes);
@@ -291,34 +284,27 @@ initialise (void)
   dataPath = getenv ("SCHURLIB");
   if (dataPath == NULL || strlen(dataPath)==0) {
       dataPath = (char *) malloc (sizeof (char) * 600);
-      if (opendir (DATADIR) != NULL)
-	strcpy (dataPath, DATADIR);
-      else {
-	  if (strcmp (ostype, "cygwin") == 0) {	//on windows try to access registry
-	      FILE *f;
-	      f =
-		fopen
-		("/proc/registry/HKEY_LOCAL_MACHINE/SOFTWARE/SCHUR/Settings/SCHURLIB",
-		 "r");
-	      if (f != NULL) {
-		  char tempo[500];
-		  fgets (tempo, 500, f);
-		  //sprintf (dataPath, "%s/share/schur", tempo);
-		  sprintf (dataPath, "/share/schur");
-		}
-	      else {
-		fprintf (stderr,
-			 "Sorry I can't find any data directory (windows problem ?)\n");
-		  exit (EXIT_FAILURE);
-	      }
+      /* Search order: installed data (DATADIR), then the source tree this
+       * binary was built from (SCHUR_SOURCE_DIR), then a conventional location. */
+      const char *candidates[] = { DATADIR, SCHUR_SOURCE_DIR, DEFAULTDATADIR };
+      size_t ic;
+      dataPath[0] = '\0';
+      for (ic = 0; ic < sizeof (candidates) / sizeof (candidates[0]); ic++)
+	{
+	  DIR *dir = opendir (candidates[ic]);
+	  if (dir != NULL)
+	    {
+	      closedir (dir);
+	      strcpy (dataPath, candidates[ic]);
+	      break;
 	    }
-	  else if (opendir (DEFAULTDATADIR) !=NULL)
-	  	strcpy(dataPath,DEFAULTDATADIR);
-	  else{
-	    fprintf (stderr,
-		     "Sorry, I can't find any valid data directory (%s or %s) - try to use SCHURLIB env. variable\n", dataPath, DEFAULTDATADIR);
-	    exit (EXIT_FAILURE);
-          }
+	}
+      if (dataPath[0] == '\0')
+	{
+	  fprintf (stderr,
+		   "Sorry, I can't find any valid data directory (%s, %s or %s) - try to use SCHURLIB env. variable\n",
+		   DATADIR, SCHUR_SOURCE_DIR, DEFAULTDATADIR);
+	  exit (EXIT_FAILURE);
 	}
     }
     else if (debug_schur)

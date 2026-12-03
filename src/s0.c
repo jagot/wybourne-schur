@@ -29,7 +29,7 @@
 # include "standard.h"
 # include "define.h"
 # include "ReadWrite.h"
-# include "../config.h"
+# include "config.h"
 
 /*
 **	Start of program definitions
