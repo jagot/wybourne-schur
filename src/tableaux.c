@@ -232,9 +232,8 @@ htablx (termptr list, FILE * f, int numb, bool conhk, bool vdu,
         bool displaySum)
 {
     termptr ptr, ptr1;
-    int minval, maxval, i, currentwidth, maxheight = 0, totalwidth =
-        0, hook;
-    unsigned line, nbpart, maxnbline;
+    int minval, maxval, i, currentwidth, maxheight = 0, hook;
+    unsigned line, maxnbline;
     char str[MAXSTRING];
     struct Sizestableau_t {
         struct Sizestableau_t *next;
@@ -248,9 +247,7 @@ htablx (termptr list, FILE * f, int numb, bool conhk, bool vdu,
     ptr = list;
     tableaux = NULL;
     ptrTableau = NULL;
-    nbpart = 0;
     while (ptr != NULL) {
-        nbpart++;
         ptrTemp =
             (struct Sizestableau_t *) malloc (sizeof (struct Sizestableau_t));
         ptrTemp->next = NULL;
@@ -280,7 +277,6 @@ htablx (termptr list, FILE * f, int numb, bool conhk, bool vdu,
         ptrTableau->height = i - 1;
         if (i - 1 > maxheight)
             maxheight = i - 1;
-        totalwidth += ptrTableau->width;
 
         sprintf (str, "%d", minval);
         ptrTableau->cellSize = strlen (str);

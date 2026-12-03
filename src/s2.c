@@ -1977,7 +1977,7 @@ getgroup (string0 * buffx, int p, bool msgs)
                     Caseerror (Line);
                 }
             }
-            if ((currgrp.A[j - 1].name == en))
+            if ((currgrp.A[j - 1].name == en)) {
                 if (((currgrp.A[j - 1].rank < 6)
                      || (currgrp.A[j - 1].rank > 8)))
                     errorx = true;
@@ -1994,6 +1994,7 @@ getgroup (string0 * buffx, int p, bool msgs)
                         break;
                     default:
                         Caseerror (Line);
+                    }
             } else if ((currgrp.A[j - 1].name == g2)
                        && (currgrp.A[j - 1].rank != 2))
                 errorx = true;
