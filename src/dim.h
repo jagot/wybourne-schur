@@ -1,8 +1,8 @@
 #ifndef DIM_H
 #define DIM_H 1 
 #include <stdlib.h>
-/* define base for big integers */
-# define base 100 
+/* define BIGBASE for big integers */
+# define BIGBASE 100 
 /* maximal length for partitions +1 */
 # define maxdim 201
 /* */

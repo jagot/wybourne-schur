@@ -26,9 +26,8 @@ grptype	group;
 modes	mode;
 char *displayModes[4],
 	prompt[500], 
-	colorsBegin[20], /*!< display text in color (depends on OSTYPE)*/
-	colorsEnd[20] ,  /*!< back on normal color */
-	ostype[100] ;	 /*!< to copy OSTYPE value defined by configure*/
+	colorsBegin[20], /*!< display text in color */
+	colorsEnd[20] ;  /*!< back on normal color */
 
 bool	logging, f4load, e6g2load, e6load, e7load, e7e6load,e6f4load,
 	e8load, e8soload, e8suload, e8e6load, e6soload, u27e6load,f4g2load,

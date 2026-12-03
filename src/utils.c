@@ -33,7 +33,7 @@
 # include "var.h"
 # include "mymalloc.h"
 # include "sets_mgmt.h"
-# include "../config.h"
+# include "config.h"
 # include "utils.h"
 
 char

@@ -2,7 +2,7 @@
 #define FRONTPAGE_H  1
 
 //for Version number
-#include "../config.h"
+#include "config.h"
 
 void FrontPage(FILE *);
 #endif
