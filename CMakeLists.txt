@@ -66,7 +66,11 @@ if(BUILD_TESTING)
   target_compile_definitions(extract_example PRIVATE VERSION="${PROJECT_VERSION}")
   add_executable(trim tests/trim.c)
 
-  # One test per help file that contains an example.
+  # One test per help file that contains an example, except those whose
+  # example only documents usage and cannot run standalone.
+  set(_skip_help
+    READFnFromDisk  # reads 'test.fn', which no example creates
+  )
   file(GLOB _help_files CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/help/*)
   foreach(f IN LISTS _help_files)
     get_filename_component(name ${f} NAME)
@@ -75,6 +79,9 @@ if(BUILD_TESTING)
     endif()
     file(STRINGS ${f} _ex LIMIT_COUNT 1 REGEX "Example")
     if(NOT _ex)
+      continue()
+    endif()
+    if(name IN_LIST _skip_help)
       continue()
     endif()
     add_test(NAME help.${name}

@@ -281,10 +281,9 @@ readacard (text * fyle, string0 * buffx, int *p)
 	return;
       }
     } else {
-      if (prompt != NULL)
-	printf ("%s", prompt);
-      else
-	printf ("%s", displayModes[mode]);
+      /* Note: only the (possibly empty) custom prompt is shown here; the mode
+       * prompt is deliberately not printed when input is not a terminal. */
+      printf ("%s", prompt);
       ptr = (char *) malloc (sizeof (char) * bcol + 1);
       resu = fgets (ptr, bcol + 1, stdin);
       if (strlen (ptr) > bcol) {

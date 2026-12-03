@@ -61,8 +61,7 @@ apropos (char *s)
 				 strlen ("Description:")) == 0)
 			     break;
 		;
-	      if (fil != NULL)
-		{
+	      {
 		  char *ptr = index (fil, '-');
 		  if (ptr == NULL)
 		    printf ("%s", fil);

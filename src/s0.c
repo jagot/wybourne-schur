@@ -873,7 +873,7 @@ sfnmode (void)
 	  readint (&buffz, &kkz, &n);
 	  p1 = getsfn (&input, &buffz, &kkz);
 	  readword (&buffz, &kkz, word);
-	  if (word != NULL && (UpperCase (word[0]) == 'T'))
+	  if (UpperCase (word[0]) == 'T')
 	    displaySum = true;
 	  htablx (p1, output.fp, n, false, true, displaySum);
 	  if (logging)
@@ -958,7 +958,7 @@ sfnmode (void)
 	  n = 0;
 	  p1 = getsfn (&input, &buffz, &kkz);
 	  readword (&buffz, &kkz, word);
-	  if (word != NULL && (UpperCase (word[0]) == 'T'))
+	  if (UpperCase (word[0]) == 'T')
 	    displaySum = true;
 
 	  htablx (p1, output.fp, n, true, true, displaySum);

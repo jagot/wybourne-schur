@@ -37,8 +37,6 @@ Fopen (char *n, int l, char *m)
     sprintf (tmp, "/tmp/ptc%d%c", getpid (), ch++);
   else {
       if (l < 0) l = strlen (n);
-	  	#pragma GCC diagnostic push
-		#pragma GCC diagnostic ignored "-Wstringop-truncation"
       strncpy (tmp, n, MAXFILENAME);
       for (s = &tmp[MAXFILENAME - 1];
 	       *s == ' ' || *s == '\0' || s - tmp > l; *s-- = '\0');
